@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IvmvOyuSS3lsQeST53njETgoUMMFPerQXM1bLznYoN8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2bihQU03WjTKTJptGcjygiyrKaJLWtTPUBMAtf7kLrE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free and Pro · Texfinity</title>
@@ -95,7 +95,7 @@
       <h2>Pro</h2>
       <div class="price">€20<span>once</span></div>
       <p>Everything in Free, plus 130 animated effects, 3D models, skyboxes, sounds, plugins, Upscale, Showcase and more. Yours for good, with every future update.</p>
-      <button class="btn main" id="addPro">Add to cart</button>
+      <button class="btn main" id="addPro" data-sfx="own">Add to cart</button>
     </div>
   </div>
 
@@ -140,13 +140,18 @@ document.getElementById('rows').innerHTML=ROWS.map(r=>r[0]==='g'?'<div class="mg
 // number the ticks top to bottom, then pop them in once the table is on screen
 document.querySelectorAll('#rows .yes').forEach((el,i)=>el.style.setProperty('--i',i));
 const mx=document.querySelector('.matrix');
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){mx.classList.add('go');o.disconnect()}},{rootMargin:'0px 0px -15% 0px'}).observe(mx);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){mx.classList.add('go');o.disconnect();
+  // a soft tick with each ✓ as it pops, a little higher each time (only once you've clicked something)
+  document.querySelectorAll('#rows .yes').forEach((el,i)=>Sfx.play('hat',{vol:.2,pitch:.8+i*.04,jitter:0,delay:.12+i*.045,ifUnlocked:true}))}},{rootMargin:'0px 0px -15% 0px'}).observe(mx);
+sfxHover(document.querySelector('.plan.pro'),'amethyst',.35); // the shine sweeping across Pro, with an amethyst chime
+Sfx.preload(['orb','levelup','hat','amethyst']);
 
 const add=document.getElementById('addPro'),lvl=document.getElementById('lvl');let lt;
 function syncBtn(){if(Cart.has('pro')){add.textContent='In cart · Open store';add.dataset.go='1'}else{add.textContent='Add to cart';delete add.dataset.go}}
 add.onclick=()=>{
-  if(add.dataset.go){location.href='/store';return}
+  if(add.dataset.go){Sfx.play('click',{vol:.5});Sfx.play('toast_out',{vol:.4});location.href='/store';return}
   Cart.add('pro');syncBtn();
+  Sfx.play('orb',{vol:.5});Sfx.play('levelup',{vol:.4,delay:.25}); // picking up XP, then the "Level up" pop-up
   lvl.classList.remove('show');void lvl.offsetWidth;lvl.classList.add('show');clearTimeout(lt);lt=setTimeout(()=>lvl.classList.remove('show'),2600);
 };
 syncBtn();

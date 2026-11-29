@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qpeTgwU9Ruw2zg0vt/a44pccMbyz9YsJkNT7+rqz+QE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bHK2rlfkAg5Bjk9VjD6GwHepwQ4hhEZQqY4A6qLELTU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Texfinity for Windows</title>
@@ -95,7 +95,7 @@
     <div>
       <div class="os"><h2>Windows</h2><span class="v">Version <span data-rel="ver">0.9.95</span> · <span data-rel="size">113 MB</span></span></div>
       <div class="chips"><span>Windows 10 and 11</span><span>One-click install, no admin needed</span><span>Updates itself</span><span>Minecraft Java 1.6 to latest</span><span>Free core app</span></div>
-      <a class="btn main" id="dl" href="https://github.com/textureinfinity-hub/Texfinity-releases/releases/download/v0.9.95/Texfinity-Setup-0.9.95.exe" rel="noopener">Download for Windows</a><span class="side">Want everything? <a href="/tiers">See what Pro unlocks</a>.</span>
+      <a class="btn main" id="dl" data-sfx="own" href="https://github.com/textureinfinity-hub/Texfinity-releases/releases/download/v0.9.95/Texfinity-Setup-0.9.95.exe" rel="noopener">Download for Windows</a><span class="side">Want everything? <a href="/tiers">See what Pro unlocks</a>.</span>
     </div>
   </section>
 
@@ -103,7 +103,7 @@
     <section class="card rv" style="--i:3">
       <h3><span class="n">1</span>Check it's the official file</h3>
       <p>Only download Texfinity from here, GitHub or our Discord. To be sure your copy hasn't been changed, open PowerShell in the folder with the file and run:</p>
-      <div class="code"><code id="cmd">Get-FileHash "<span data-rel="file">Texfinity-Setup-0.9.95.exe</span>"</code><button class="copy" data-copy="cmd">Copy</button></div>
+      <div class="code"><code id="cmd">Get-FileHash "<span data-rel="file">Texfinity-Setup-0.9.95.exe</span>"</code><button class="copy" data-copy="cmd" data-sfx="own">Copy</button></div>
       <p>It should show exactly:</p>
       <div class="hash" data-rel="hash">13ACAC193AFF4137F32F6E9DE9384681550278EBF56E21E9EC05F5DF87688BA1</div>
       <p style="margin-top:10px">If it doesn't match, delete the file and tell us on Discord.</p>
@@ -138,9 +138,14 @@ document.querySelectorAll('.copy').forEach(b=>{
   b.onclick=async()=>{
     const txt=document.getElementById(b.dataset.copy).textContent;
     try{await navigator.clipboard.writeText(txt);b.querySelector('.b').textContent='✓ Copied'}catch{b.querySelector('.b').textContent='Select it'}
+    Sfx.play('bundle',{vol:.6}); // like putting an item into a bundle
     b.classList.add('done');clearTimeout(t);t=setTimeout(()=>b.classList.remove('done'),1600);
   };
 });
+
+// the download starts with a beacon powering up (the page stays, so the whole sound plays)
+document.getElementById('dl').addEventListener('click',()=>Sfx.play('beacon',{vol:.4}));
+Sfx.preload(['beacon','bundle']);
 
 // The newest release, straight from GitHub, so this page never shows an old version.
 // The numbers above are the fallback (also right for that version) if GitHub can't be reached.

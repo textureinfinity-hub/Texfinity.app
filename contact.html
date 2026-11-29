@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Rm3UJxC3zERCH0HWkdLGGYc/iCn6Pjvgjrq1WRJLlnA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R5wpuc/P2+YsmRqsnza2BE5m+dSIb0MxvFmMqxNkKD8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · Texfinity</title>
@@ -123,7 +123,7 @@ textarea.field{min-height:130px;resize:vertical;font-family:system-ui,sans-serif
       <label for="msg">Message</label>
       <textarea class="field" id="msg" placeholder="Found a bug, have an idea, want to help out..."></textarea>
       <div class="err" id="msgErr"></div>
-      <button class="btn main" id="send" type="button">Copy message and open Discord</button>
+      <button class="btn main" id="send" type="button" data-sfx="own">Copy message and open Discord</button>
       <p class="note">Paste it into our Discord and we'll get back to you there.</p>
     </section>
   </div>
@@ -137,6 +137,9 @@ textarea.field{min-height:130px;resize:vertical;font-family:system-ui,sans-serif
 <script>
 playerHead(document.getElementById('hE'),'/skins/imefou.png');
 playerHead(document.getElementById('hP'),'/skins/2potter.png');
+// sounds: the heads nod with a villager's happy "hm!"
+document.querySelectorAll('.maker').forEach(m=>{if(m.querySelector('.head'))sfxHover(m,'villager_yes',.35)});
+Sfx.preload(['chest_open','chest_close','hat','villager_no','villager_yes','bundle']);
 
 // answers from the current site (checkout wording updated for the Discord username step)
 const FAQ=[
@@ -164,7 +167,10 @@ function render(){
   cnt.textContent=words.length?hits.length+' of '+FAQ.length+' answers':FAQ.length+' answers';
 }
 // only the typed searches flow in (the first list is already part of the page's entrance)
-q.addEventListener('input',()=>{render();faq.classList.remove('flow');void faq.offsetWidth;faq.classList.add('flow')});render();
+q.addEventListener('input',()=>{render();faq.classList.remove('flow');void faq.offsetWidth;faq.classList.add('flow');
+  // a very soft tick for each answer as it flows in (the first six)
+  if(q.value.trim().length>1)[...faq.querySelectorAll('details')].slice(0,6).forEach((_,i)=>Sfx.play('hat',{vol:.25,pitch:1+i*.06,jitter:0,delay:i*.045}));
+});render();
 
 // still stuck: copy the message, then open Discord
 const who=document.getElementById('who'),msg=document.getElementById('msg');
@@ -174,7 +180,8 @@ document.getElementById('send').onclick=async()=>{
   document.getElementById('msgErr').textContent=m?'':'Write your message first.';
   const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad')}};
   flag(who,!w);flag(msg,!m);
-  if(!w||!m)return;
+  if(!w||!m){Sfx.play('villager_no',{vol:.5});return} // the box shakes, the villager says no
+  Sfx.play('bundle',{vol:.6});
   const text='From '+w+':\n'+m;
   try{await navigator.clipboard.writeText(text)}catch{}
   const b=document.getElementById('send');b.innerHTML='<span>Copied \u2713 Opening Discord…</span>';

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-ca0hccQgvZNZ4e5GeknAmgmleMRacV2q6vL8LwmVbJA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-l0CxSuE0SIDW2caO4QeAvtFVp0MdnhRNFh31w1lXb8I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Texfinity: the Minecraft texture pack maker</title>
@@ -64,6 +64,12 @@ nav a.l{position:relative}
 .kdot{fill:#fff;opacity:0}
 nav a.l{padding:7px 12px;color:var(--dim);border-radius:999px;transition:color .1s var(--out-quad),background .1s var(--out-quad)}
 nav a.l:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+/* speaker button (sound on/off) */
+.snd{width:34px;height:30px;border-radius:99px;border:0;background:none;color:var(--dim);cursor:pointer;display:grid;place-items:center;margin-right:2px;flex:none;transition:color .1s,background .1s}
+.snd:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+.snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.snd svg path:first-child{fill:currentColor;stroke:none}
+.snd .x{display:none}.snd.off .x{display:block}.snd.off .w{display:none}
 nav a.cta{background:var(--fg);color:var(--bg);padding:7px 14px;border-radius:999px;font-weight:600;transition:filter .1s}
 nav a.cta:hover{filter:brightness(.9)}
 
@@ -542,6 +548,9 @@ document.getElementById('art2').style.backgroundImage=png('amethyst_block');
 // (playerHead comes from /site.js: CSS-only cropping, so it works even when opened from the folder)
 playerHead(document.getElementById('avA'),'/skins/imefou.png');  // Efou: Minecraft player imefou
 playerHead(document.getElementById('avB'),'/skins/2potter.png'); // Potter: Minecraft player 2potter
+// sounds: the heads nod with a villager's happy "hm!"
+document.querySelectorAll('.duo div').forEach(d=>sfxHover(d,'villager_yes',.35));
+Sfx.preload(['respawn','chest_open','chest_close','villager_yes']);
 document.getElementById('sw').innerHTML=G.concat(D).map(c=>'<i style="background:'+c+'"></i>').join('');
 // effects tiles
 // effects: the game's own animated textures, played frame by frame at their real speed
@@ -693,6 +702,7 @@ document.querySelectorAll('.rv').forEach((el,i)=>{const d=(i%3)*80+'ms';el.style
     requestAnimationFrame(frame);
   }
   r.onclick=()=>{
+    Sfx.play('respawn',{vol:.6,delay:.05}); // setting your spawn on a respawn anchor, the hero block
     r.disabled=true;
     try{sessionStorage.setItem('tfm_respawned','1')}catch{} // remembered from the press, so coming back later skips the death screen
     if(reduce){wake();finish();return}

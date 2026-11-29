@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7ZvrOLwW9F1jfYcNHcr1l1kQPF0+4sJoduNixEWJcFc=' 'sha256-s8X42F0N1FvhaWWo+34kalXGA/nkQJ3MMdBn5DwGVro='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7ZvrOLwW9F1jfYcNHcr1l1kQPF0+4sJoduNixEWJcFc=' 'sha256-7Pz65O1mU7OggAaIDU9SNsP+h7DH72kEIurW9++T7h0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missing texture · Texfinity</title>
@@ -50,7 +50,7 @@ h1{font-size:clamp(22px,3vw,30px);font-weight:400;margin:12px 0 10px}
 </nav>
 
 <main>
-  <div class="stage rv"><div class="glow"></div><div class="cube">
+  <div class="stage rv" title="Poke it"><div class="glow"></div><div class="cube">
     <i style="transform:translateZ(60px)"></i><i style="transform:rotateY(90deg) translateZ(60px);filter:brightness(.7)"></i><i style="transform:rotateY(180deg) translateZ(60px)"></i><i style="transform:rotateY(-90deg) translateZ(60px);filter:brightness(.6)"></i><i style="transform:rotateX(90deg) translateZ(60px);filter:brightness(1.15)"></i>
   </div></div>
   <div class="code rv" style="--i:1">4<span>0</span>4</div>
@@ -70,6 +70,10 @@ h1{font-size:clamp(22px,3vw,30px);font-weight:400;margin:12px 0 10px}
 // glitch every 2.6 to 4.5 seconds
 (function(){const st=document.querySelector('.stage'),code=document.querySelector('.code');
   (function next(){setTimeout(()=>{[st,code].forEach(el=>{el.classList.remove('glitch');void el.offsetWidth;el.classList.add('glitch')});next()},2600+Math.random()*1900)})();})();
+// poke the block and it glitches with an Enderman teleport (the automatic glitches stay silent)
+(function(){const st=document.querySelector('.stage'),code=document.querySelector('.code');st.style.cursor='pointer';
+  st.addEventListener('click',()=>{[st,code].forEach(el=>{el.classList.remove('glitch');void el.offsetWidth;el.classList.add('glitch')});Sfx.play('portal',{vol:.3})});
+  Sfx.preload(['portal']);})();
 document.getElementById('path').textContent='missing: '+location.pathname.replace(/^\//,'')+'.png';
 </script>
 </body>

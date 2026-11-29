@@ -20,6 +20,12 @@ nav b{letter-spacing:.1em;margin-right:14px;display:flex;align-items:center;gap:
 nav b svg{width:44px;height:14px;display:block}
 nav a.l{padding:7px 12px;color:var(--dim);border-radius:999px;transition:color .1s var(--out-quad),background .1s var(--out-quad);position:relative}
 nav a.l:hover,nav a.l.on{color:var(--fg);background:rgba(255,255,255,.06)}
+/* speaker button (sound on/off) */
+.snd{width:34px;height:30px;border-radius:99px;border:0;background:none;color:var(--dim);cursor:pointer;display:grid;place-items:center;margin-right:2px;flex:none;transition:color .1s,background .1s}
+.snd:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+.snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.snd svg path:first-child{fill:currentColor;stroke:none}
+.snd .x{display:none}.snd.off .x{display:block}.snd.off .w{display:none}
 nav a.cta{background:var(--fg);color:var(--bg);padding:7px 14px;border-radius:999px;transition:filter .1s}
 nav a.cta:hover{filter:brightness(.9)}
 .count{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--em);color:#1b0b33;font-size:10px;line-height:16px;text-align:center;display:none}

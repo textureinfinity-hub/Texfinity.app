@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stjpxbWf/Pf328mDwXUcRdVknWYXK9RGgAeFPY34WaA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hcnic9bWcjsvmrd9ZgTMOHF3cqtaWafy2u09AaGiRdQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Store · Texfinity</title>
@@ -133,7 +133,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
             <li>Plugins, Upscale, Showcase and more</li>
             <li>Every future update, and your name in the credits</li>
           </ul>
-          <div class="row"><button class="btn main" id="addPro">Add to cart</button><a class="link" href="/tiers">Compare tiers →</a></div>
+          <div class="row"><button class="btn main" id="addPro" data-sfx="own">Add to cart</button><a class="link" href="/tiers">Compare tiers →</a></div>
         </div>
       </div>
 
@@ -170,7 +170,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
         <div class="deliver"><span class="ava" id="nAva">T</span><div><small>PRO FOR</small><b id="nEmail"></b><small id="nRole"></small></div></div>
         <p class="pay-note" id="nNote"></p>
         <a class="btn ghost" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Need help? Open a Discord ticket</a>
-        <div class="acts"><button type="button" class="linkish" id="copyOrder">Copy my order</button><button type="button" class="linkish" id="newOrder">Start over</button></div>
+        <div class="acts"><button type="button" class="linkish" id="copyOrder" data-sfx="own">Copy my order</button><button type="button" class="linkish" id="newOrder">Start over</button></div>
       </div>
     </aside>
   </div>
@@ -186,7 +186,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
     <li><b>The Pro role on Discord</b><span id="kRole"></span></li>
   </ol>
   <label class="agree"><input type="checkbox" id="kAgree"><span>I agree to the <a href="/terms" target="_blank">Terms</a>. I want Pro delivered as soon as it's unlocked and understand that I then lose my right to withdraw: <b>all sales are final, no refunds.</b></span></label>
-  <div class="kacts"><button type="button" class="btn ghost" id="kCancel">Cancel</button><button type="button" class="btn main" id="kOk" disabled>Understood</button></div>
+  <div class="kacts"><button type="button" class="btn ghost" id="kCancel">Cancel</button><button type="button" class="btn main" id="kOk" data-sfx="own" disabled>Understood</button></div>
 </dialog>
 
 <footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
@@ -198,12 +198,14 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
 const items=document.getElementById('items'),total=document.getElementById('total'),add=document.getElementById('addPro');
 const KNOT='<svg viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="'+window.KNOT_D+'"/></svg>';
 // count the total up or down to its new value, with a little bump at the end
-let shown=null;
+let shown=null,countSfx=false; // countSfx: this count comes from pressing Add, so it ticks and levels up
 function countTo(v){
   if(shown===null||matchMedia('(prefers-reduced-motion: reduce)').matches){shown=v;total.textContent='€'+v;return}
   if(v===shown)return;const from=shown,t0=performance.now();shown=v;
-  (function f(now){const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3);total.textContent='€'+Math.round(from+(v-from)*e);
-    if(p<1)requestAnimationFrame(f);else{total.classList.remove('bump');void total.offsetWidth;total.classList.add('bump')}})(t0);
+  const sfx=countSfx;countSfx=false;let last=from;
+  (function f(now){const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3),cur=Math.round(from+(v-from)*e);total.textContent='€'+cur;
+    if(sfx&&cur-last>=4){last=cur;Sfx.play('hat',{vol:.18,pitch:1+cur/30,jitter:0})}
+    if(p<1)requestAnimationFrame(f);else{total.classList.remove('bump');void total.offsetWidth;total.classList.add('bump');if(sfx)Sfx.play('levelup',{vol:.4})}})(t0);
 }
 function render(){
   const inCart=Cart.has('pro');
@@ -216,7 +218,7 @@ function render(){
   if(!inCart)showStage('details');
   const rm=document.getElementById('rm');if(rm)rm.onclick=()=>{Cart.remove('pro');render()};
 }
-add.onclick=()=>{Cart.add('pro');render()};
+add.onclick=()=>{Sfx.play('orb',{vol:.5});countSfx=true;Cart.add('pro');render()}; // picking up an XP orb
 
 // ---- checkout (the same flow the site has used since launch) ----
 // Ko-fi takes the money and tells our account server, which unlocks Pro on that email by itself.
@@ -229,7 +231,7 @@ const $=id=>document.getElementById(id);
 const pay=$('pay'),email=$('email'),err=$('err'),dc=$('discord'),dErr=$('dErr'),dlg=$('kofi');
 let payEmail='',payDiscord='',discordSaved=false;
 // a wrong entry shakes its box (restarted each time, so it shakes again on every try)
-const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad')}};
+const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad');Sfx.play('villager_no',{vol:.5})}}; // the box shakes, the villager says no
 const fail=(el,box,msg)=>{box.textContent=msg;flag(el,true);el.focus()};
 email.addEventListener('blur',()=>{const v=email.value.trim(),bad=!!v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);err.textContent=bad?'That email doesn’t look right.':'';flag(email,bad)});
 email.addEventListener('input',()=>{err.textContent='';flag(email,false)});
@@ -237,7 +239,7 @@ dc.addEventListener('blur',()=>{const v=dc.value.trim().replace(/^@/,'').toLower
 dc.addEventListener('input',()=>{dErr.textContent='';flag(dc,false)});
 
 function orderText(){return 'Texfinity Pro order\nEmail for the license: '+payEmail+(payDiscord?'\nDiscord: @'+payDiscord:'')+'\nItems: PRO\nTotal: €'+PRICE+'\nPaid with Ko-fi (receipt attached)'}
-function copyOrder(){try{navigator.clipboard&&navigator.clipboard.writeText(orderText())}catch{}}
+function copyOrder(){try{navigator.clipboard.writeText(orderText()).catch(()=>{})}catch{}}
 function showStage(s){
   const paid=s==='paid';$('checkout').hidden=paid;$('next').hidden=!paid;$('cartTitle').textContent=paid?'NEXT STEPS':'YOUR CART';
   if(!paid)return;
@@ -263,18 +265,21 @@ pay.onclick=async()=>{
   $('kRole').textContent=discordSaved?'Our bot gives it to @'+payDiscord+' automatically. Not in discord.gg/texfinity yet? Join any time in the next 30 days and you get it within 10 minutes.'
     :'Open a ticket on discord.gg/texfinity. It’s also where to go if anything goes wrong.';
   $('kAgree').checked=false;$('kOk').disabled=true;
-  dlg.showModal();$('kAgree').focus();
+  dlg.showModal();$('kAgree').focus();Sfx.play('chest_open',{vol:.35});
 };
-$('kAgree').onchange=e=>{$('kOk').disabled=!e.target.checked};
+$('kAgree').onchange=e=>{$('kOk').disabled=!e.target.checked;Sfx.play('wood_click',{vol:.5})};
 $('kCancel').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}); // a click on the dark backdrop closes it
 $('kOk').onclick=()=>{
   if(!$('kAgree').checked)return;
+  Sfx.play('levelup',{vol:.35});
   copyOrder();window.open(KOFI_URL,'_blank','noopener');dlg.close();showStage('paid');
 };
 $('kofiAgain').onclick=()=>window.open(KOFI_URL,'_blank','noopener');
-$('copyOrder').onclick=()=>{copyOrder();const b=$('copyOrder');b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy my order',1600)};
+$('copyOrder').onclick=()=>{copyOrder();Sfx.play('bundle',{vol:.6});const b=$('copyOrder');b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy my order',1600)};
 $('newOrder').onclick=()=>showStage('details');
+sfxHover(document.querySelector('.product'),'amethyst',.35);
+Sfx.preload(['orb','hat','levelup','villager_no','chest_open','wood_click','bundle','amethyst']);
 render();
 </script>
 </body>
