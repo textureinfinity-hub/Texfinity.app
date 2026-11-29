@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aq0gRLGmCLjj+wXzKKnU6fm6MKXqoemTGoPoJXwEsDQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features · Texfinity</title>
+<meta name="description" content="Everything Texfinity can do: a pixel paint editor with 130 animated effects, 3D models, over 100 animated skies, a sound editor, plugins, Upscale and Showcase.">
+<link rel="canonical" href="https://texfinity.app/features">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/texfinity-icon-192.png">
+<link rel="apple-touch-icon" href="/texfinity-cube-128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Texfinity">
+<meta property="og:url" content="https://texfinity.app/features">
+<meta property="og:title" content="Features · Texfinity">
+<meta property="og:description" content="Everything Texfinity can do: a pixel paint editor with 130 animated effects, 3D models, over 100 animated skies, a sound editor, plugins, Upscale and Showcase.">
+<meta property="og:image" content="https://texfinity.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<style>
+main{max-width:1180px}
+/* scroll tour: the text scrolls on the left, the app window stays put on the right and swaps screenshots */
+.tour{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:56px;margin-top:30px}
+.steps{padding:12vh 0 30vh}
+.feat{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .45s var(--out-quad)}
+.feat.on{opacity:1}
+.feat .tagf{font-size:11px;letter-spacing:.1em;color:var(--dim);margin-bottom:10px}
+.feat .tagf.pro{color:var(--em)}
+.feat h2{font-size:clamp(28px,3.2vw,40px);font-weight:400;line-height:1.05;margin-bottom:14px}
+.feat p{color:var(--dim);font-family:system-ui,sans-serif;font-size:15px;line-height:1.65;margin-bottom:14px}
+.feat ul{list-style:none;padding:0;display:grid;gap:8px;font-family:system-ui,sans-serif;font-size:14px;color:var(--dim)}
+.feat li::before{content:"✓  ";color:var(--em)}
+.feat .shot-m{display:none}
+
+.stick{position:sticky;top:14vh;height:72vh;display:flex;align-items:center}
+.win{width:100%;border-radius:18px;border:1px solid var(--line);background:var(--panel);overflow:hidden;box-shadow:0 40px 120px -40px rgba(185,140,255,.25)}
+.bar{display:flex;gap:6px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-size:11px;color:var(--dim)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#2a2a33;display:block}
+.bar span{margin-left:10px}
+.screen{position:relative;aspect-ratio:16/10;background:#0b0b0f}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .5s var(--out-quad),transform .7s var(--out-expo)}
+.screen img.on{opacity:1;transform:none}
+/* little progress rail: which feature you're on */
+.rail{display:flex;gap:6px;padding:12px 14px;border-top:1px solid var(--line)}
+.rail a{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.08);transition:background .3s}
+.rail a.on{background:var(--em)}
+.cta-end{text-align:center;padding:40px 0 20px}
+.cta-end h2{font-size:clamp(30px,4vw,46px);font-weight:400;margin-bottom:18px}
+.cta-end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .tour{grid-template-columns:1fr;gap:0}.stick{display:none}.steps{padding:0}
+  .feat{min-height:0;opacity:1;padding:34px 0;border-bottom:1px solid var(--line)}
+  .feat .shot-m{display:block;width:100%;border-radius:14px;border:1px solid var(--line);margin-top:16px;aspect-ratio:16/10;object-fit:cover}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/"><b><svg class="navknot" viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd"/></svg>TEXFINITY</b></a>
+  <a class="l on" href="/features">Features</a>
+  <a class="l" href="/#faq">FAQ</a>
+  <a class="l" href="/download">Download</a>
+  <a class="l" href="/tiers">Tiers</a>
+  <a class="l" href="/store">Store<span class="count"></span></a>
+  <a class="cta" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a>
+</nav>
+
+<main>
+  <h1 class="title rv">Everything in one app</h1>
+  <p class="lede rv" style="--i:1">Texfinity is a full workshop for Minecraft Java resource packs. No plugins to hunt down, no five separate tools.</p>
+
+  <div class="tour">
+    <div class="steps" id="steps"></div>
+    <div class="stick" aria-hidden="true">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span id="winTitle">Texfinity</span></div>
+        <div class="screen" id="screen"></div>
+        <div class="rail" id="rail"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-end">
+    <h2>Ready to make a pack?</h2>
+    <div class="row"><a class="btn main" href="/download">Download</a><a class="btn ghost" href="/tiers">View tiers</a></div>
+  </div>
+</main>
+
+<footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
+
+
+<script src="/knot-path.js"></script>
+<script src="/site.js"></script>
+<script>
+// the 8 features, text and screenshots from the current site
+const FEATURES=[
+  {name:'Paint editor',img:'/feat-fx.jpg',tag:'FREE · EFFECTS WITH PRO',long:'The heart of Texfinity: a pixel editor made for Minecraft textures. Paint with layers and masks, recolour without losing the shading, drop in any of 130 animated effects, and watch the item or block update in 3D as you go.',more:['Layers with masks, opacity and colour adjustments','130 effects with a live preview (Pro)','Animated textures, with the .mcmeta written for you','Unsaved work comes back if the app closes']},
+  {name:'3D model editor',img:'/feat-model.jpg',tag:'PRO',long:'Turn flat items into real 3D models. Start from the item as it is in the game, shape it cube by cube, and paint straight onto the model. Texfinity saves it where Minecraft looks for it, so it works without mods.',more:['Start from the game’s item or one empty cube','Flat items become cubes, one per row of pixels','Paint straight onto the model','Works in plain Minecraft, no mods']},
+  {name:'Skybox generator',img:'/feat-sky.jpg',tag:'PRO',long:'Make a custom sky in a few clicks. Pick from over 100 animated skies, mix in stars, auroras, nebulas and planets, or use your own picture or video clip, and look around it in a live 3D preview.',more:['Over 100 animated skies to start from','Stars, auroras, nebulas, clouds and planets','Your own picture or video as the sky','OptiFine, or Skyboxify and Animatica on Fabric']},
+  {name:'Sound editor',img:'/feat-sound.jpg',tag:'PRO',long:'Edit your pack’s sounds without leaving the app. Arrange clips on tracks, add effects like echo, cave or 8-bit, record from your microphone, and hear them the way Minecraft plays them.',more:['Tracks and clips on a timeline','Echo, cave, 8-bit, underwater, radio and more','Record from your microphone','Play like in game, with random pitch']},
+  {name:'Plugins',img:'/feat-plugins.jpg',tag:'PRO',long:'Add your own tools to Texfinity. Plugins are small Python programs that add buttons, pack-wide tools and new paint effects, and you install one from a single file.',more:['New buttons, pack tools and paint effects','Install from a .zip or .py file','Anyone can write one in Python','Only install plugins from people you trust']},
+  {name:'Upscale',img:'/feat-upscale.jpg',tag:'PRO',long:'Take a 16x pack to 32x, 64x or higher in one go. Every pixel becomes a crisp block of pixels, so the pack looks exactly the same in game, with room to add finer detail.',more:['2x, 4x, 8x, 16x or 32x','Every pixel kept crisp','Keep the original as a copy if you like','One texture or the whole pack']},
+  {name:'Showcase',img:'/feat-showcase.jpg',tag:'PRO',long:'Show off your packs side by side. Line them up on a board, swap any cell for a different texture, and save it as a PNG, a GIF or a video ready for TikTok or Discord.',more:['Several packs on one board','Swap any cell for another texture','PNG, GIF or video','Drop in .zip packs or whole folders']},
+  {name:'Themes',img:'/feat-themes.jpg',tag:'MAKE IT YOURS',long:'Make Texfinity look the way you like. Pick a theme and an accent colour, set a picture, GIF or looping video as the background, and choose how windows and text animate.',more:['Dark, Darker, Midnight, Warm, Light or your own','Picture, GIF or video backgrounds with glass blur','Choose how windows and text animate','Presets: Default, Calm, Showy, Performance']},
+];
+const steps=document.getElementById('steps'),screen=document.getElementById('screen'),rail=document.getElementById('rail'),winTitle=document.getElementById('winTitle');
+steps.innerHTML=FEATURES.map((f,i)=>'<section class="feat" id="f'+i+'"><div class="tagf'+(f.tag==='PRO'?' pro':'')+'">'+f.tag+'</div><h2>'+f.name+'</h2><p>'+f.long+'</p><ul>'+f.more.map(m=>'<li>'+m+'</li>').join('')+'</ul><img class="shot-m" src="'+f.img+'" alt="'+f.name+' in Texfinity" loading="lazy"></section>').join('');
+screen.innerHTML=FEATURES.map((f,i)=>'<img src="'+f.img+'" alt="" '+(i?'loading="lazy"':'')+'>').join('');
+rail.innerHTML=FEATURES.map((f,i)=>'<a href="#f'+i+'" aria-label="'+f.name+'"></a>').join('');
+const imgs=[...screen.children],dots=[...rail.children],secs=[...steps.children];
+function show(i){secs.forEach((s,k)=>s.classList.toggle('on',k===i));imgs.forEach((m,k)=>m.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i));winTitle.textContent='Texfinity — '+FEATURES[i].name}
+// the section crossing the middle of the screen is the active one
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(secs.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
+secs.forEach(s=>io.observe(s));show(0);
+rail.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
+</script>
+</body>
+</html>

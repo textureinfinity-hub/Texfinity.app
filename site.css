@@ -1,0 +1,74 @@
+/* Shared look for every page of texfinity.app. */
+@font-face{font-family:Minecraft;src:url(/fonts/minecraft-regular.otf) format("opentype");font-display:block}
+:root{
+  --bg:#08080a;--panel:#111116;--panel-2:#17171d;--line:rgba(255,255,255,.09);--fg:#f3f3f6;--dim:#9a9aa6;--faint:#5d5d68;
+  --em:#b98cff;--gold:#f6c445;--ame:#b98cff;--red:#ff5a4f;
+  --spring:linear(0,.0018,.0069 1.15%,.026 2.3%,.0637,.1135 5.18%,.2229 7.78%,.5977 15.84%,.7014,.7904,.8641,.9228,.9676 28.8%,1.0032 31.68%,1.0225,1.0352 36.29%,1.0431 38.88%,1.046 42.05%,1.0448 44.35%,1.0407 47.23%,1.0118 61.63%,1.0025 69.41%,.9981 80.35%,.9992 99.94%);
+  --out-quad:cubic-bezier(.25,.46,.45,.94);--out-expo:cubic-bezier(.19,1,.22,1);
+}
+*{box-sizing:border-box;margin:0;font-synthesis:none}
+/* always keep room for the scrollbar, so the centred top bar sits in the exact same spot on every page,
+   even on short pages or for the moment before a page is tall enough to scroll */
+html{scrollbar-gutter:stable}
+body{background:var(--bg);color:var(--fg);font-family:Minecraft,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+.mono{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+
+/* nav (same as the home page) */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(17,17,22,.72);backdrop-filter:blur(14px);border:1px solid var(--line);font-size:13px;white-space:nowrap}
+nav b{letter-spacing:.1em;margin-right:14px;display:flex;align-items:center;gap:8px;font-weight:400}
+nav b svg{width:44px;height:14px;display:block}
+nav a.l{padding:7px 12px;color:var(--dim);border-radius:999px;transition:color .1s var(--out-quad),background .1s var(--out-quad);position:relative}
+nav a.l:hover,nav a.l.on{color:var(--fg);background:rgba(255,255,255,.06)}
+nav a.cta{background:var(--fg);color:var(--bg);padding:7px 14px;border-radius:999px;transition:filter .1s}
+nav a.cta:hover{filter:brightness(.9)}
+.count{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--em);color:#1b0b33;font-size:10px;line-height:16px;text-align:center;display:none}
+.count.on{display:block;animation:pop .4s var(--spring)}
+@keyframes pop{from{transform:scale(.4)}}
+
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:120px 24px 80px}
+.title{font-size:clamp(38px,5vw,60px);font-weight:400;letter-spacing:-.02em;line-height:1;margin-bottom:14px}
+.lede{color:var(--dim);font-size:16px;line-height:1.6;max-width:640px}
+.rv{opacity:0;transform:translateY(16px);animation:rv .7s var(--out-expo) forwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rv{to{opacity:1;transform:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font:inherit;font-size:15px;border:0;cursor:pointer;transition:transform .4s var(--spring),filter .1s,background .1s}
+.btn.main{background:var(--em);color:#1b0b33}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--fg);border:1px solid rgba(255,255,255,.18)}
+.btn:hover:not(:disabled){transform:scale(1.04);filter:brightness(1.08)}
+.btn:active:not(:disabled){transform:scale(.96)}
+.btn:disabled{opacity:.45;cursor:default}
+
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 40px;border-top:1px solid var(--line);color:var(--faint);font-size:12px}
+footer a{transition:color .1s}footer a:hover{color:var(--fg)}
+
+/* smooth page changes (Chrome and Edge 126+, Safari 18.2+): the old page fades out, the new one rises in,
+   and the menu stays put as one piece instead of blinking. Other browsers just change page as normal. */
+@view-transition{navigation:auto}
+nav{view-transition-name:site-nav}
+::view-transition-old(root){animation:vt-out .18s cubic-bezier(.25,.46,.45,.94) both}
+::view-transition-new(root){animation:vt-in .42s cubic-bezier(.19,1,.22,1) both}
+::view-transition-group(site-nav){animation-duration:.3s}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+
+/* phones: menu button + dropdown panel (added by mockup-pages.js) */
+.menu-btn{display:none;width:38px;height:34px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);cursor:pointer;position:relative;margin-left:6px;flex:none}
+.menu-btn span{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:var(--fg);transition:transform .3s var(--out-expo),top .3s var(--out-expo)}
+.menu-btn span:first-child{top:12px}.menu-btn span:last-child{top:19px}
+.menu-open .menu-btn span:first-child{top:15.5px;transform:rotate(45deg)}
+.menu-open .menu-btn span:last-child{top:15.5px;transform:rotate(-45deg)}
+.mnav{position:fixed;left:12px;right:12px;top:68px;z-index:19;display:none;flex-direction:column;gap:2px;padding:10px;border-radius:20px;background:rgba(17,17,22,.97);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.6);visibility:hidden;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top center;transition:opacity .18s var(--out-quad),transform .3s var(--out-expo),visibility 0s .3s}
+.mnav a{padding:14px;border-radius:12px;font-size:17px;color:var(--fg);display:flex;align-items:center}
+.mnav a.on{background:rgba(255,255,255,.06)}
+.mnav a.cta{margin-top:6px;justify-content:center;background:var(--fg);color:var(--bg)}
+.mnav .count{position:static;margin-left:10px}.mnav .count.on{display:inline-block}
+@media (max-width:820px){
+  nav a.l,nav a.cta{display:none}
+  .menu-btn{display:block}
+  .mnav{display:flex}
+  .menu-open .mnav{visibility:visible;opacity:1;transform:none;transition:opacity .18s var(--out-quad),transform .3s var(--out-expo),visibility 0s}
+  main{padding:96px 18px 60px}
+  footer{padding:24px 18px;flex-direction:column;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}::view-transition-old(root),::view-transition-new(root){animation:none}}

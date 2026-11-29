@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IvmvOyuSS3lsQeST53njETgoUMMFPerQXM1bLznYoN8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free and Pro · Texfinity</title>
+<meta name="description" content="Making and exporting packs is free. Pro is one payment of €20 that unlocks effects, 3D models, skyboxes, sounds, plugins, Upscale, Showcase and more.">
+<link rel="canonical" href="https://texfinity.app/tiers">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/texfinity-icon-192.png">
+<link rel="apple-touch-icon" href="/texfinity-cube-128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Texfinity">
+<meta property="og:url" content="https://texfinity.app/tiers">
+<meta property="og:title" content="Free and Pro · Texfinity">
+<meta property="og:description" content="Making and exporting packs is free. Pro is one payment of €20 that unlocks effects, 3D models, skyboxes, sounds, plugins, Upscale, Showcase and more.">
+<meta property="og:image" content="https://texfinity.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<style>
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.plan{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.plan.pro{border-color:rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.10),transparent 55%),var(--panel)}
+.plan .tier{font-size:12px;letter-spacing:.08em;color:var(--dim)}
+.plan.pro .tier{color:var(--em)}
+.plan h2{font-size:34px;font-weight:400}
+.price{font-size:44px;line-height:1}.price span{font-size:15px;color:var(--dim);margin-left:6px}
+.plan p{color:var(--dim);font-size:14px;line-height:1.55}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan .knot{position:absolute;right:-40px;top:18px;width:230px;opacity:.07}
+
+.matrix{margin-top:44px;border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.mrow{display:grid;grid-template-columns:1fr 110px 110px;align-items:center;border-top:1px solid var(--line);padding:13px 20px;font-size:14px;transition:background .15s}
+.mrow:hover{background:rgba(255,255,255,.025)}
+.mrow small{display:block;color:var(--faint);font-size:12px;margin-top:3px}
+.mhead{border-top:0;background:var(--panel);font-size:12px;letter-spacing:.08em;color:var(--dim)}
+.mgroup{padding:16px 20px 8px;font-size:11px;letter-spacing:.1em;color:var(--em);border-top:1px solid var(--line);background:rgba(185,140,255,.03)}
+.c{text-align:center}
+.yes{color:var(--em);font-size:16px}.no{color:var(--faint)}
+.note{margin-top:22px;color:var(--dim);font-size:13px;text-align:center}
+
+/* "level up" toast when Pro goes into the cart */
+.lvl{position:fixed;left:50%;bottom:32px;transform:translate(-50%,30px);opacity:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:14px;background:#111116;border:1px solid rgba(185,140,255,.35);pointer-events:none;transition:transform .5s var(--spring),opacity .25s}
+.lvl.show{transform:translate(-50%,0);opacity:1}
+.lvl .orb{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3e9ff,#b98cff 55%,#5a2fa0);color:#1b0b33;display:grid;place-items:center;font-size:12px}
+.lvl small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+
+/* the Pro card rises and a shine sweeps across it on hover (translate/scale, so it never fights the entrance animation) */
+.plan.pro{transition:translate .35s cubic-bezier(.23,1,.32,1),scale .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
+.plan.pro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);transform:translateX(-120%)}
+.plan.pro:hover{translate:0 -6px;scale:1.015;box-shadow:0 20px 40px -14px rgba(185,140,255,.45)}
+.plan.pro:hover::after{transform:translateX(120%);transition:transform .8s cubic-bezier(.23,1,.32,1)}
+/* the ✓ marks pop in one after another when the table scrolls into view */
+.matrix .yes{display:inline-block}
+.matrix.go .yes{animation:tick .45s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i)*45ms)}
+.matrix:not(.go) .yes{opacity:0}
+@keyframes tick{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
+@media (prefers-reduced-motion:reduce){.matrix:not(.go) .yes{opacity:1}}
+@media (max-width:760px){.plans{grid-template-columns:1fr}.mrow{grid-template-columns:1fr 64px 64px}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/"><b><svg class="navknot" viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd"/></svg>TEXFINITY</b></a>
+  <a class="l" href="/features">Features</a>
+  <a class="l" href="/#faq">FAQ</a>
+  <a class="l" href="/download">Download</a>
+  <a class="l on" href="/tiers">Tiers</a>
+  <a class="l" href="/store">Store<span class="count"></span></a>
+  <a class="cta" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a>
+</nav>
+
+<main>
+  <h1 class="title rv">Tiers</h1>
+  <p class="lede rv" style="--i:1">The paint editor is free for everyone. Pro unlocks everything else with one payment, and keeps Texfinity being built.</p>
+
+  <div class="plans">
+    <div class="plan rv" style="--i:2">
+      <span class="tier">FREE</span>
+      <h2>Free</h2>
+      <div class="price">€0</div>
+      <p>Make and export packs for any Minecraft Java version with the full paint editor: layers, masks, colours and animation frames.</p>
+      <a class="btn ghost" href="/download">Download</a>
+    </div>
+    <div class="plan pro rv" style="--i:3">
+      <svg class="knot navknot" viewBox="140 730 1720 520" aria-hidden="true"><path fill="#b98cff" fill-rule="evenodd"/></svg>
+      <span class="tier">ONE PAYMENT</span>
+      <h2>Pro</h2>
+      <div class="price">€20<span>once</span></div>
+      <p>Everything in Free, plus 130 animated effects, 3D models, skyboxes, sounds, plugins, Upscale, Showcase and more. Yours for good, with every future update.</p>
+      <button class="btn main" id="addPro">Add to cart</button>
+    </div>
+  </div>
+
+  <div class="matrix rv" style="--i:4" role="table" aria-label="What Free and Pro include">
+    <div class="mrow mhead" role="row"><span>WHAT YOU GET</span><span class="c">FREE</span><span class="c">PRO</span></div>
+    <div id="rows"></div>
+  </div>
+  <p class="note rv" style="--i:5">One payment, yours for good, with every future update. Pay with Ko-fi and Pro unlocks automatically.</p>
+</main>
+
+<div class="lvl" id="lvl" role="status"><span class="orb">+1</span><span>Pro added to your cart<small>LEVEL UP · <a href="/store" style="pointer-events:auto;color:var(--em)">open the store</a></small></span></div>
+
+<footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
+
+
+<script src="/knot-path.js"></script>
+<script src="/site.js"></script>
+<script>
+// the Free vs Pro list (same as the current site's shop)
+const ROWS=[
+  ['g','FREE FOR EVERYONE'],
+  ['Make and export packs','Any Minecraft Java version, saved as a .zip',1,1],
+  ['Paint editor','Layers, masks, colours, animation frames',1,1],
+  ['g','PRO UNLOCKS'],
+  ['Paint effects','130 animated effects with a live preview',0,1],
+  ['Block details','Random variants for any block',0,1],
+  ['Totem pop colours','',0,1],
+  ['Sound editor','',0,1],
+  ['3D model editor','',0,1],
+  ['Skybox generator','Over 100 animated skies',0,1],
+  ['Plugins','',0,1],
+  ['Upscale','16x to any resolution',0,1],
+  ['Showcase','Boards as PNG, GIF or video',0,1],
+  ['Bedrock import and export','',0,1],
+  ['Linked folders','Work on a pack straight in your own folder',0,1],
+  ['g','EXTRAS'],
+  ['Every future update','',0,1],
+  ['Your name in the credits','',0,1],
+];
+const yes='<span class="yes" aria-label="Included">✓</span>',no='<span class="no" aria-label="Not included">–</span>';
+document.getElementById('rows').innerHTML=ROWS.map(r=>r[0]==='g'?'<div class="mgroup">'+r[1]+'</div>':'<div class="mrow" role="row"><span>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</span><span class="c">'+(r[2]?yes:no)+'</span><span class="c">'+(r[3]?yes:no)+'</span></div>').join('');
+// number the ticks top to bottom, then pop them in once the table is on screen
+document.querySelectorAll('#rows .yes').forEach((el,i)=>el.style.setProperty('--i',i));
+const mx=document.querySelector('.matrix');
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){mx.classList.add('go');o.disconnect()}},{rootMargin:'0px 0px -15% 0px'}).observe(mx);
+
+const add=document.getElementById('addPro'),lvl=document.getElementById('lvl');let lt;
+function syncBtn(){if(Cart.has('pro')){add.textContent='In cart · Open store';add.dataset.go='1'}else{add.textContent='Add to cart';delete add.dataset.go}}
+add.onclick=()=>{
+  if(add.dataset.go){location.href='/store';return}
+  Cart.add('pro');syncBtn();
+  lvl.classList.remove('show');void lvl.offsetWidth;lvl.classList.add('show');clearTimeout(lt);lt=setTimeout(()=>lvl.classList.remove('show'),2600);
+};
+syncBtn();
+</script>
+</body>
+</html>

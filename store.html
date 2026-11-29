@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stjpxbWf/Pf328mDwXUcRdVknWYXK9RGgAeFPY34WaA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store · Texfinity</title>
+<meta name="description" content="Buy Texfinity Pro: one payment of €20 with Ko-fi. Pro unlocks automatically on your email within a minute, with the Pro role on Discord.">
+<link rel="canonical" href="https://texfinity.app/store">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/texfinity-icon-192.png">
+<link rel="apple-touch-icon" href="/texfinity-cube-128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Texfinity">
+<meta property="og:url" content="https://texfinity.app/store">
+<meta property="og:title" content="Store · Texfinity">
+<meta property="og:description" content="Buy Texfinity Pro: one payment of €20 with Ko-fi. Pro unlocks automatically on your email within a minute, with the Pro role on Discord.">
+<meta property="og:image" content="https://texfinity.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<style>
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:40px;align-items:start}
+.card{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:24px}
+.product{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;border-color:rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.10),transparent 55%),var(--panel)}
+.art{aspect-ratio:1;border-radius:16px;background:#0b0b0f;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.art svg{width:120%;filter:drop-shadow(0 0 14px rgba(255,255,255,.35))}
+.product .tier{font-size:12px;letter-spacing:.08em;color:var(--em)}
+.product h2{font-size:30px;font-weight:400;margin:4px 0 6px}
+.product .price{font-size:34px}.product .price span{font-size:14px;color:var(--dim);margin-left:6px}
+.product ul{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:6px;color:var(--dim);font-size:13px}
+.product li::before{content:"✓ ";color:var(--em)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row a.link{color:var(--dim);font-size:13px;padding:0 6px}.row a.link:hover{color:var(--fg)}
+
+.steps{margin-top:18px}
+.steps h3,.cart h3{font-size:12px;letter-spacing:.1em;color:var(--dim);font-weight:400;margin-bottom:14px}
+.steps ol{list-style:none;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;counter-increment:s;font-size:14px}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--em)}
+.steps li span{display:block;color:var(--dim);font-size:13px;margin-top:3px;line-height:1.5}
+
+.cart{position:sticky;top:90px}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--panel-2);animation:in .45s var(--spring)}
+@keyframes in{from{opacity:0;transform:scale(.96)}}
+.item .mini{width:44px;height:44px;border-radius:10px;background:#0b0b0f;display:grid;place-items:center;overflow:hidden}
+.item .mini svg{width:130%}
+.item small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.item .rm{background:none;border:0;color:var(--faint);font:inherit;font-size:12px;cursor:pointer;padding:4px}.item .rm:hover{color:var(--red)}
+.empty{padding:22px;border-radius:12px;border:1px dashed var(--line);text-align:center;color:var(--dim);font-size:14px}
+.empty b{display:block;color:var(--fg);font-weight:400;margin-bottom:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim)}
+.total b{color:var(--fg);font-weight:400;font-size:24px}
+label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
+input{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);font:inherit;font-size:14px;outline:0;transition:border-color .15s}
+input:focus{border-color:rgba(185,140,255,.6)}
+.err{color:var(--red);font-size:12px;min-height:16px;margin-top:6px}
+.cart .btn{width:100%}
+.pay-note{color:var(--faint);font-size:12px;line-height:1.5;margin-top:10px}
+/* the total counts up and bumps when Pro goes in */
+.total b{display:inline-block}
+.total b.bump{animation:bump .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{40%{transform:scale(1.18);color:var(--em)}}
+/* a wrong entry gives the box a short shake, and the warning slides in */
+input.bad{border-color:rgba(255,90,79,.7);animation:shake .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.err{transition:opacity .2s,transform .3s cubic-bezier(.23,1,.32,1)}
+.err:empty{opacity:0;transform:translateY(-4px)}
+/* the Pro card: a shine sweeps across it on hover */
+.product{position:relative;overflow:hidden;transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
+.product::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);transform:translateX(-120%)}
+.product:hover{translate:0 -4px;box-shadow:0 20px 40px -14px rgba(185,140,255,.4)}
+.product:hover::after{transform:translateX(120%);transition:transform .8s cubic-bezier(.23,1,.32,1)}
+/* checkout: the paying steps pop-up, and the "next steps" panel after Ko-fi opens */
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--em);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.next{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px;counter-reset:n}
+.next li{display:grid;grid-template-columns:26px 1fr;gap:0 10px;align-items:center;counter-increment:n;font-size:14px}
+.next li::before{content:counter(n);width:26px;height:26px;border-radius:7px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--em);font-size:12px}
+.next li>span{grid-column:2;margin-top:2px}
+.next li span{display:block;color:var(--dim);font-family:system-ui,sans-serif;font-size:13px;line-height:1.5;margin-top:3px}
+.next li span b{color:var(--fg);font-weight:600}
+.deliver{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--panel-2);margin-bottom:6px}
+.deliver .ava{width:36px;height:36px;border-radius:50%;background:var(--em);color:#1b0b33;display:grid;place-items:center;flex:none}
+.deliver small{display:block;color:var(--dim);font-size:11px}.deliver b{font-weight:400;word-break:break-all}
+.acts{display:flex;justify-content:space-between;margin-top:12px;font-size:13px}
+#next .btn{margin-top:12px}
+#next:not([hidden]) > *{animation:rv .45s var(--out-expo) backwards}
+#next > *:nth-child(2){animation-delay:.05s}#next > *:nth-child(3){animation-delay:.1s}#next > *:nth-child(4){animation-delay:.15s}
+dialog.kofi{margin:auto;max-height:calc(100vh - 32px);overflow:auto;width:min(500px,calc(100vw - 32px));border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--fg);padding:24px;font:inherit}
+dialog.kofi::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+dialog.kofi[open]{animation:dlgIn .35s cubic-bezier(.23,1,.32,1)}
+dialog.kofi[open]::backdrop{animation:dFade .2s ease-out}
+@keyframes dlgIn{from{opacity:0;transform:translateY(16px) scale(.97)}}@keyframes dFade{from{opacity:0}}
+dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
+.agree{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--panel-2);font-family:system-ui,sans-serif;font-size:13px;line-height:1.5;color:var(--dim);cursor:pointer}
+.agree input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--em)}
+.agree a{color:var(--em)}.agree b{color:var(--fg)}
+.kacts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.cart{position:static}.product{grid-template-columns:1fr}.art{max-width:180px}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/"><b><svg class="navknot" viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd"/></svg>TEXFINITY</b></a>
+  <a class="l" href="/features">Features</a>
+  <a class="l" href="/#faq">FAQ</a>
+  <a class="l" href="/download">Download</a>
+  <a class="l" href="/tiers">Tiers</a>
+  <a class="l on" href="/store">Store<span class="count"></span></a>
+  <a class="cta" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a>
+</nav>
+
+<main>
+  <h1 class="title rv">Store</h1>
+  <p class="lede rv" style="--i:1">Pay with Ko-fi using the email you log in to Texfinity with, and Pro unlocks automatically within a minute.</p>
+
+  <div class="grid">
+    <div>
+      <div class="card product rv" style="--i:2">
+        <div class="art"><svg class="navknot" viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd"/></svg></div>
+        <div>
+          <span class="tier">ONE PAYMENT</span>
+          <h2>Texfinity Pro</h2>
+          <div class="price">€20<span>once</span></div>
+          <ul>
+            <li>130 animated paint effects</li>
+            <li>3D models, skyboxes and the sound editor</li>
+            <li>Plugins, Upscale, Showcase and more</li>
+            <li>Every future update, and your name in the credits</li>
+          </ul>
+          <div class="row"><button class="btn main" id="addPro">Add to cart</button><a class="link" href="/tiers">Compare tiers →</a></div>
+        </div>
+      </div>
+
+      <div class="card steps rv" style="--i:3">
+        <h3>HOW BUYING WORKS</h3>
+        <ol>
+          <li><div><b>Pay on Ko-fi</b><span>Ko-fi handles the payment. We never see your card details. Use the email you log in to Texfinity with.</span></div></li>
+          <li><div><b>Pro unlocks automatically</b><span>Within a minute you get an email with your license key, and Texfinity unlocks when you're logged in with that email. No restart needed.</span></div></li>
+          <li><div><b>You get the Pro role on Discord</b><span>Our bot gives it to the Discord username you enter at checkout. Not in our Discord yet? Join within 30 days and you get it within 10 minutes.</span></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <aside class="card cart rv" style="--i:4" aria-label="Your cart">
+      <h3 id="cartTitle">YOUR CART</h3>
+      <div id="items"></div>
+      <div class="total"><span>Total</span><b id="total">€0</b></div>
+      <div id="checkout">
+        <label for="email">Email for your Pro license</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" spellcheck="false">
+        <div class="err" id="err"></div>
+        <label for="discord">Discord username <span style="color:var(--faint)">(for the Pro role)</span></label>
+        <input id="discord" type="text" placeholder="efou_" autocomplete="off" spellcheck="false" maxlength="33">
+        <div class="err" id="dErr"></div>
+        <button class="btn main" id="pay" type="button" disabled>Pay with Ko-fi</button>
+        <p class="pay-note">Use the email you log in to Texfinity with, and enter the same email on Ko-fi. Pro unlocks automatically, and our bot gives your Discord account the Pro role. All purchases are final: see the <a href="/terms" style="color:var(--dim);text-decoration:underline">terms</a>.</p>
+      </div>
+      <div id="next" hidden>
+        <ol class="next">
+          <li><b>Finish paying on Ko-fi</b><span>In the tab that just opened: <b class="kTotal">€20</b> or more, with the email below. Didn't open? <button type="button" class="linkish" id="kofiAgain">Open Ko-fi again</button></span></li>
+          <li><b>Check your email</b><span>Within a minute you get "Your Texfinity Pro is active" with your license key.</span></li>
+          <li><b>Open Texfinity</b><span>Log in (or sign up) with the email below. Pro unlocks by itself, no restart needed.</span></li>
+        </ol>
+        <div class="deliver"><span class="ava" id="nAva">T</span><div><small>PRO FOR</small><b id="nEmail"></b><small id="nRole"></small></div></div>
+        <p class="pay-note" id="nNote"></p>
+        <a class="btn ghost" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Need help? Open a Discord ticket</a>
+        <div class="acts"><button type="button" class="linkish" id="copyOrder">Copy my order</button><button type="button" class="linkish" id="newOrder">Start over</button></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- before Ko-fi opens: every step in one place, so nobody pays and then wonders what's next -->
+<dialog class="kofi" id="kofi" aria-labelledby="kofiTitle">
+  <h2 id="kofiTitle">How paying works</h2>
+  <ol class="next">
+    <li><b>Pay on Ko-fi</b><span>Ko-fi opens in a new tab. Send <b class="kTotal">€20</b> or more; nothing is charged on this site.</span></li>
+    <li><b>Use this email on Ko-fi</b><span><b id="kEmail"></b>. Pro is unlocked for the email Ko-fi receives, so it has to match your Texfinity login.</span></li>
+    <li><b>Pro unlocks automatically</b><span>Within a minute: you get an email with your license key, and Texfinity unlocks when you're logged in with that email.</span></li>
+    <li><b>The Pro role on Discord</b><span id="kRole"></span></li>
+  </ol>
+  <label class="agree"><input type="checkbox" id="kAgree"><span>I agree to the <a href="/terms" target="_blank">Terms</a>. I want Pro delivered as soon as it's unlocked and understand that I then lose my right to withdraw: <b>all sales are final, no refunds.</b></span></label>
+  <div class="kacts"><button type="button" class="btn ghost" id="kCancel">Cancel</button><button type="button" class="btn main" id="kOk" disabled>Understood</button></div>
+</dialog>
+
+<footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
+
+
+<script src="/knot-path.js"></script>
+<script src="/site.js"></script>
+<script>
+const items=document.getElementById('items'),total=document.getElementById('total'),add=document.getElementById('addPro');
+const KNOT='<svg viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="'+window.KNOT_D+'"/></svg>';
+// count the total up or down to its new value, with a little bump at the end
+let shown=null;
+function countTo(v){
+  if(shown===null||matchMedia('(prefers-reduced-motion: reduce)').matches){shown=v;total.textContent='€'+v;return}
+  if(v===shown)return;const from=shown,t0=performance.now();shown=v;
+  (function f(now){const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3);total.textContent='€'+Math.round(from+(v-from)*e);
+    if(p<1)requestAnimationFrame(f);else{total.classList.remove('bump');void total.offsetWidth;total.classList.add('bump')}})(t0);
+}
+function render(){
+  const inCart=Cart.has('pro');
+  items.innerHTML=inCart
+    ?'<div class="item"><div class="mini">'+KNOT+'</div><div>Texfinity Pro<small>One payment · yours for good</small></div><div style="text-align:right">€20<br><button class="rm" id="rm">Remove</button></div></div>'
+    :'<div class="empty"><b>Your cart is empty</b>Add Pro to unlock everything.</div>';
+  countTo(inCart?20:0);
+  add.textContent=inCart?'In your cart':'Add to cart';add.disabled=inCart;
+  pay.disabled=!inCart;
+  if(!inCart)showStage('details');
+  const rm=document.getElementById('rm');if(rm)rm.onclick=()=>{Cart.remove('pro');render()};
+}
+add.onclick=()=>{Cart.add('pro');render()};
+
+// ---- checkout (the same flow the site has used since launch) ----
+// Ko-fi takes the money and tells our account server, which unlocks Pro on that email by itself.
+// Before Ko-fi opens we save the Discord username with the email, so our bot can give the Pro role.
+const KOFI_URL='https://ko-fi.com/texfinity';
+const PRO_API=['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8787':'https://api.texfinity.app';
+const DISCORD_NAME=/^(?!.*\.\.)[a-z0-9_.]{2,32}$/;
+const PRICE=20;
+const $=id=>document.getElementById(id);
+const pay=$('pay'),email=$('email'),err=$('err'),dc=$('discord'),dErr=$('dErr'),dlg=$('kofi');
+let payEmail='',payDiscord='',discordSaved=false;
+// a wrong entry shakes its box (restarted each time, so it shakes again on every try)
+const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad')}};
+const fail=(el,box,msg)=>{box.textContent=msg;flag(el,true);el.focus()};
+email.addEventListener('blur',()=>{const v=email.value.trim(),bad=!!v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);err.textContent=bad?'That email doesn’t look right.':'';flag(email,bad)});
+email.addEventListener('input',()=>{err.textContent='';flag(email,false)});
+dc.addEventListener('blur',()=>{const v=dc.value.trim().replace(/^@/,'').toLowerCase(),bad=!!v&&!DISCORD_NAME.test(v);dErr.textContent=bad?'Use your Discord username (under your name in Discord, like efou_), not your display name.':'';flag(dc,bad)});
+dc.addEventListener('input',()=>{dErr.textContent='';flag(dc,false)});
+
+function orderText(){return 'Texfinity Pro order\nEmail for the license: '+payEmail+(payDiscord?'\nDiscord: @'+payDiscord:'')+'\nItems: PRO\nTotal: €'+PRICE+'\nPaid with Ko-fi (receipt attached)'}
+function copyOrder(){try{navigator.clipboard&&navigator.clipboard.writeText(orderText())}catch{}}
+function showStage(s){
+  const paid=s==='paid';$('checkout').hidden=paid;$('next').hidden=!paid;$('cartTitle').textContent=paid?'NEXT STEPS':'YOUR CART';
+  if(!paid)return;
+  $('nEmail').textContent=payEmail;$('nAva').textContent=(payEmail[0]||'T').toUpperCase();
+  $('nRole').textContent=discordSaved?'Discord role: @'+payDiscord:'';
+  $('nNote').textContent=(discordSaved?'The Pro role goes to @'+payDiscord+' once your payment arrives. Not in our Discord yet? Join and you get it within 10 minutes. ':'')
+    +'No email after 10 minutes, or paid with a different email? Open a ticket on our Discord with your Ko-fi receipt and we’ll sort it out.'+(discordSaved?'':' That’s also where you get the Pro role.');
+}
+pay.onclick=async()=>{
+  payEmail=email.value.trim();payDiscord=dc.value.trim().replace(/^@/,'').toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payEmail))return fail(email,err,'Enter the email you use (or will use) to log in to Texfinity.');
+  if(!payDiscord)return fail(dc,dErr,'Enter your Discord username so our bot can give you the Pro role.');
+  if(!DISCORD_NAME.test(payDiscord))return fail(dc,dErr,'Use your Discord username (under your name in Discord, like efou_), not your display name.');
+  pay.disabled=true;pay.textContent='One moment…';discordSaved=false;
+  try{
+    const r=await fetch(PRO_API+'/pro-discord',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:payEmail,discord:payDiscord})});
+    const d=await r.json().catch(()=>({}));
+    if(r.status===400&&d.error){pay.disabled=false;pay.textContent='Pay with Ko-fi';return fail(dc,dErr,d.error)}
+    discordSaved=r.ok;
+  }catch{/* server unreachable: paying still works, the role then comes from a ticket */}
+  pay.disabled=false;pay.textContent='Pay with Ko-fi';
+  $('kEmail').textContent=payEmail;
+  $('kRole').textContent=discordSaved?'Our bot gives it to @'+payDiscord+' automatically. Not in discord.gg/texfinity yet? Join any time in the next 30 days and you get it within 10 minutes.'
+    :'Open a ticket on discord.gg/texfinity. It’s also where to go if anything goes wrong.';
+  $('kAgree').checked=false;$('kOk').disabled=true;
+  dlg.showModal();$('kAgree').focus();
+};
+$('kAgree').onchange=e=>{$('kOk').disabled=!e.target.checked};
+$('kCancel').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}); // a click on the dark backdrop closes it
+$('kOk').onclick=()=>{
+  if(!$('kAgree').checked)return;
+  copyOrder();window.open(KOFI_URL,'_blank','noopener');dlg.close();showStage('paid');
+};
+$('kofiAgain').onclick=()=>window.open(KOFI_URL,'_blank','noopener');
+$('copyOrder').onclick=()=>{copyOrder();const b=$('copyOrder');b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy my order',1600)};
+$('newOrder').onclick=()=>showStage('details');
+render();
+</script>
+</body>
+</html>

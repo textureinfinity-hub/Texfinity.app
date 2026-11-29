@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qpeTgwU9Ruw2zg0vt/a44pccMbyz9YsJkNT7+rqz+QE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Texfinity for Windows</title>
+<meta name="description" content="Download Texfinity for Windows 10 and 11: a free one-click installer that updates itself. Check the SHA-256 checksum and get past the SmartScreen warning.">
+<link rel="canonical" href="https://texfinity.app/download">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/texfinity-icon-192.png">
+<link rel="apple-touch-icon" href="/texfinity-cube-128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Texfinity">
+<meta property="og:url" content="https://texfinity.app/download">
+<meta property="og:title" content="Download Texfinity for Windows">
+<meta property="og:description" content="Download Texfinity for Windows 10 and 11: a free one-click installer that updates itself. Check the SHA-256 checksum and get past the SmartScreen warning.">
+<meta property="og:image" content="https://texfinity.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<style>
+.win{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin-top:40px;padding:26px;border-radius:22px;border:1px solid rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.09),transparent 55%),var(--panel)}
+.stage{aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 60%,rgba(185,140,255,.18),transparent 65%),#0b0b0f;display:grid;place-items:center;perspective:600px}
+.cube{width:80px;height:80px;position:relative;transform-style:preserve-3d;animation:spin 10s linear infinite}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.cube i{position:absolute;inset:0;background:url(/vanilla/grass_block_side.png) 0 0/100% 100%;image-rendering:pixelated}
+.cube .t{background:url(/vanilla/grass_block_top.png) 0 0/100% 100%,#79c05a;background-blend-mode:multiply}
+.os{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.os h2{font-size:30px;font-weight:400}
+.os .v{color:var(--em);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}
+.chips span{padding:5px 10px;border-radius:99px;background:var(--panel-2);border:1px solid var(--line);color:var(--dim);font-size:12px}
+.side{color:var(--dim);font-size:13px;margin-left:12px}
+.side a{color:var(--em)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.card{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:22px}
+.card h3{font-size:17px;font-weight:400;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card h3 .n{width:24px;height:24px;border-radius:7px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--em)}
+.card p{color:var(--dim);font-size:13px;line-height:1.55}
+.code{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px 12px;border-radius:10px;background:#0b0b0f;border:1px solid var(--line);font-size:12px}
+.code code{flex:1;color:#d4b8ff;font-family:ui-monospace,monospace;overflow:auto;white-space:nowrap}
+.copy{background:var(--panel-2);border:1px solid var(--line);color:var(--fg);font:inherit;font-size:11px;padding:6px 10px;border-radius:8px;cursor:pointer;transition:background .1s}
+.copy:hover{background:#22222a}
+.copy{position:relative;overflow:hidden;min-width:78px;height:28px;padding:0 10px}
+.copy span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .2s}
+.copy .b{transform:translateY(100%);opacity:0;color:var(--em)}
+.copy.done{border-color:rgba(185,140,255,.5)}
+.copy.done .a{transform:translateY(-100%);opacity:0}.copy.done .b{transform:none;opacity:1}
+.hash{font-family:ui-monospace,monospace;font-size:11px;color:var(--fg);word-break:break-all;background:#0b0b0f;border-radius:8px;padding:8px 10px;margin-top:6px;border:1px solid var(--line)}
+
+/* the two Windows warning boxes, redrawn */
+.dlgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 10px}
+.dlg{position:relative;background:#1d56a3;border-radius:6px;padding:14px 12px 10px;color:#fff;font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;line-height:1.4;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.dlg b{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.dlg .more{color:#cfe3ff;text-decoration:underline}
+.dlg .btns{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.dlg .btns span{padding:4px 12px;background:#2d68b8;border:1px solid #7aa8e6}
+.hl{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{outline-color:rgba(246,196,69,.35)}}
+.step{position:absolute;top:-10px;left:-10px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#412402;display:grid;place-items:center;font-family:Minecraft,monospace;font-size:12px}
+
+.soon{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.soon .tag2{font-size:11px;letter-spacing:.08em;color:var(--gold)}
+.soon a{color:var(--em);font-size:13px}
+@media (max-width:820px){.win{grid-template-columns:1fr;padding:20px}.stage{max-width:200px}.two{grid-template-columns:1fr}}
+@media (max-width:520px){.dlgs{grid-template-columns:1fr;gap:18px}.side{display:block;margin:12px 0 0}.code{flex-wrap:wrap}.soon{flex-direction:column;align-items:flex-start}.soon>div:last-child{text-align:left}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/"><b><svg class="navknot" viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd"/></svg>TEXFINITY</b></a>
+  <a class="l" href="/features">Features</a>
+  <a class="l" href="/#faq">FAQ</a>
+  <a class="l on" href="/download">Download</a>
+  <a class="l" href="/tiers">Tiers</a>
+  <a class="l" href="/store">Store<span class="count"></span></a>
+  <a class="cta" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a>
+</nav>
+
+<main>
+  <h1 class="title rv">Download Texfinity</h1>
+  <p class="lede rv" style="--i:1">One click to install and you're making a pack. It updates itself after that, so you always have the newest version.</p>
+
+  <section class="win rv" style="--i:2">
+    <div class="stage"><div class="cube">
+      <i style="transform:translateZ(40px)"></i><i style="transform:rotateY(90deg) translateZ(40px);filter:brightness(.72)"></i><i style="transform:rotateY(180deg) translateZ(40px)"></i><i style="transform:rotateY(-90deg) translateZ(40px);filter:brightness(.6)"></i><i class="t" style="transform:rotateX(90deg) translateZ(40px)"></i>
+    </div></div>
+    <div>
+      <div class="os"><h2>Windows</h2><span class="v">Version <span data-rel="ver">0.9.95</span> · <span data-rel="size">113 MB</span></span></div>
+      <div class="chips"><span>Windows 10 and 11</span><span>One-click install, no admin needed</span><span>Updates itself</span><span>Minecraft Java 1.6 to latest</span><span>Free core app</span></div>
+      <a class="btn main" id="dl" href="https://github.com/textureinfinity-hub/Texfinity-releases/releases/download/v0.9.95/Texfinity-Setup-0.9.95.exe" rel="noopener">Download for Windows</a><span class="side">Want everything? <a href="/tiers">See what Pro unlocks</a>.</span>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card rv" style="--i:3">
+      <h3><span class="n">1</span>Check it's the official file</h3>
+      <p>Only download Texfinity from here, GitHub or our Discord. To be sure your copy hasn't been changed, open PowerShell in the folder with the file and run:</p>
+      <div class="code"><code id="cmd">Get-FileHash "<span data-rel="file">Texfinity-Setup-0.9.95.exe</span>"</code><button class="copy" data-copy="cmd">Copy</button></div>
+      <p>It should show exactly:</p>
+      <div class="hash" data-rel="hash">13ACAC193AFF4137F32F6E9DE9384681550278EBF56E21E9EC05F5DF87688BA1</div>
+      <p style="margin-top:10px">If it doesn't match, delete the file and tell us on Discord.</p>
+    </section>
+
+    <section class="card rv" style="--i:4">
+      <h3><span class="n">2</span>If Windows warns you</h3>
+      <p>Texfinity is new and isn't signed with a paid certificate yet, so Windows SmartScreen may stop it the first time. Here's exactly what to click:</p>
+      <div class="dlgs">
+        <div class="dlg"><span class="step">1</span><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognised app from starting.<br><span class="more hl">More info</span><div class="btns"><span>Don't run</span></div></div>
+        <div class="dlg"><span class="step">2</span><b>Windows protected your PC</b>App: <span data-rel="file">Texfinity-Setup-0.9.95.exe</span><br>Publisher: Unknown publisher<div class="btns"><span class="hl">Run anyway</span><span>Don't run</span></div></div>
+      </div>
+      <p>You only do this once. After that, Texfinity opens straight away.</p>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="card soon rv" style="--i:5"><div><h3>macOS</h3><p>Texfinity is Windows only for now.</p></div><div style="text-align:right"><div class="tag2">NOT YET</div><a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Tell me on Discord →</a></div></section>
+    <section class="card soon rv" style="--i:6"><div><h3>Linux</h3><p>The more people who ask, the sooner it happens.</p></div><div style="text-align:right"><div class="tag2">NOT YET</div><a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Ask on Discord →</a></div></section>
+  </div>
+</main>
+
+<footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
+
+
+<script src="/knot-path.js"></script>
+<script src="/site.js"></script>
+<script>
+// "Copy" slides up and away, "✓ Copied" slides in, then it slides back
+document.querySelectorAll('.copy').forEach(b=>{
+  b.innerHTML='<span class="a">Copy</span><span class="b">✓ Copied</span>';let t;
+  b.onclick=async()=>{
+    const txt=document.getElementById(b.dataset.copy).textContent;
+    try{await navigator.clipboard.writeText(txt);b.querySelector('.b').textContent='✓ Copied'}catch{b.querySelector('.b').textContent='Select it'}
+    b.classList.add('done');clearTimeout(t);t=setTimeout(()=>b.classList.remove('done'),1600);
+  };
+});
+
+// The newest release, straight from GitHub, so this page never shows an old version.
+// The numbers above are the fallback (also right for that version) if GitHub can't be reached.
+fetch('https://api.github.com/repos/textureinfinity-hub/Texfinity-releases/releases/latest',{headers:{accept:'application/vnd.github+json'}})
+  .then(r=>r.ok?r.json():Promise.reject())
+  .then(rel=>{
+    const exe=(rel.assets||[]).find(a=>/^Texfinity-Setup-[d.]+.exe$/.test(a.name));
+    const sha=exe&&/^sha256:([0-9a-f]{64})$/.exec(exe.digest||'');
+    if(!exe||!sha)return; // no checksum, no change: never show a link without its checksum
+    const set=(k,v)=>document.querySelectorAll('[data-rel="'+k+'"]').forEach(el=>el.textContent=v);
+    set('ver',rel.tag_name.replace(/^v/,''));set('file',exe.name);set('hash',sha[1].toUpperCase());
+    set('size',Math.round(exe.size/1048576)+' MB');
+    document.getElementById('dl').href=exe.browser_download_url;
+  }).catch(()=>{});
+</script>
+</body>
+</html>

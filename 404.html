@@ -2,42 +2,75 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Page not found · Texfinity</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7ZvrOLwW9F1jfYcNHcr1l1kQPF0+4sJoduNixEWJcFc=' 'sha256-s8X42F0N1FvhaWWo+34kalXGA/nkQJ3MMdBn5DwGVro='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing texture · Texfinity</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08080a">
-<link rel="icon" type="image/png" href="/texfinity-cube-64.png">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/texfinity-icon-192.png">
+<link rel="apple-touch-icon" href="/texfinity-cube-128.png">
+<link rel="stylesheet" href="/site.css">
 <script>
-  // texfinity.app/privacy, /terms, /shop... are sections of the one-page site: go straight there.
-  (function () {
-    var page = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    var known = ['home', 'features', 'download', 'shop', 'cart', 'contact', 'account', 'privacy', 'terms'];
-    if (known.indexOf(page) !== -1) location.replace('/#' + page);
-  })();
+// Old addresses from the one-page site (texfinity.app/shop, /cart, /account, /home) go to the matching page.
+(function(){var m={shop:'/store',cart:'/store',account:'/store',home:'/',answers:'/contact'};
+var p=location.pathname.replace(/^\/+|\/+$/g,'').toLowerCase().replace(/\.html$/,'');if(m[p])location.replace(m[p]);})();
 </script>
 <style>
-  @font-face { font-family: "Archivo"; src: url("/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
-  body { background: radial-gradient(70% 55% at 50% 100%, rgba(255,60,20,.22), transparent 70%), #08080a; color: #f3f3f6; font-family: "Archivo", system-ui, -apple-system, sans-serif; display: grid; place-items: center; padding: 24px; text-align: center; }
-  img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid rgba(255,255,255,.11); }
-  /* Nether red: the one page that glows */
-  h1 { font-size: clamp(56px, 16vw, 120px); font-weight: 900; letter-spacing: -.03em; margin: 18px 0 4px; line-height: 1; color: #ffcf9a; text-shadow: 0 0 24px rgba(255,90,42,.85), 0 0 60px rgba(255,90,42,.4); animation: ember 2.2s ease-in-out infinite alternate; }
-  @keyframes ember { to { text-shadow: 0 0 34px rgba(255,90,42,1), 0 0 80px rgba(255,40,0,.5); } }
-  @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
-  p { color: #b0b0bb; margin: 0 0 26px; font-size: 16px; }
-  a { display: inline-flex; padding: 12px 22px; border-radius: 999px; background: #ececf1; color: #08080a; font-weight: 700; text-decoration: none; }
-  a:hover { background: #fff; }
-  a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+main{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:80vh}
+/* Minecraft's own "missing texture": magenta and black squares */
+.stage{width:220px;height:220px;display:grid;place-items:center;perspective:700px;margin-bottom:22px}
+.cube{width:120px;height:120px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
+@keyframes spin{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+.cube i{position:absolute;inset:0;display:block;background:conic-gradient(#f800f8 0 25%,#000 0 50%,#f800f8 0 75%,#000 0) 0 0/60px 60px;image-rendering:pixelated;box-shadow:0 0 50px rgba(248,0,248,.25)}
+.glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(rgba(248,0,248,.16),transparent 65%);pointer-events:none}
+.code{font-size:clamp(64px,12vw,120px);line-height:1;letter-spacing:.04em}
+.code span{color:#f800f8}
+h1{font-size:clamp(22px,3vw,30px);font-weight:400;margin:12px 0 10px}
+.d{color:var(--dim);font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;max-width:440px;margin-bottom:24px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.path{margin-top:18px;font-size:12px;color:var(--faint);font-family:ui-monospace,monospace}
+/* every few seconds the missing texture glitches: it jumps, slices and shifts colour, then settles */
+.stage.glitch .cube i,.code.glitch{animation:glitch .45s steps(1,end)}
+@keyframes glitch{0%{translate:3px -2px;filter:hue-rotate(90deg)}20%{translate:-4px 1px;clip-path:inset(20% 0 40% 0)}40%{translate:2px 2px;filter:hue-rotate(-60deg);clip-path:inset(55% 0 10% 0)}60%{translate:-2px -1px;clip-path:none;filter:none}80%{translate:1px 0}100%{translate:none}}
+@media (prefers-reduced-motion:reduce){.stage.glitch .cube i,.code.glitch{animation:none}.cube{animation:none;transform:rotateX(-24deg) rotateY(35deg)}}
 </style>
 </head>
 <body>
-  <main>
-    <img src="/texfinity-cube-128.png" alt="">
-    <h1>404</h1>
-    <p>This page doesn't exist. Maybe the snakes ate it.</p>
-    <a href="/">Back to Texfinity</a>
-  </main>
+<nav>
+  <a href="/"><b><svg class="navknot" viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd"/></svg>TEXFINITY</b></a>
+  <a class="l" href="/features">Features</a>
+  <a class="l" href="/#faq">FAQ</a>
+  <a class="l" href="/download">Download</a>
+  <a class="l" href="/tiers">Tiers</a>
+  <a class="l" href="/store">Store<span class="count"></span></a>
+  <a class="cta" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a>
+</nav>
+
+<main>
+  <div class="stage rv"><div class="glow"></div><div class="cube">
+    <i style="transform:translateZ(60px)"></i><i style="transform:rotateY(90deg) translateZ(60px);filter:brightness(.7)"></i><i style="transform:rotateY(180deg) translateZ(60px)"></i><i style="transform:rotateY(-90deg) translateZ(60px);filter:brightness(.6)"></i><i style="transform:rotateX(90deg) translateZ(60px);filter:brightness(1.15)"></i>
+  </div></div>
+  <div class="code rv" style="--i:1">4<span>0</span>4</div>
+  <h1 class="rv" style="--i:2">This page is missing its texture</h1>
+  <p class="d rv" style="--i:3">The page you were looking for doesn't exist, or it moved. Even the best packs miss a texture now and then.</p>
+  <div class="row rv" style="--i:4"><a class="btn main" href="/">Back to Texfinity</a><a class="btn ghost" href="/contact">Search the answers</a></div>
+  <div class="path rv" style="--i:5" id="path"></div>
+</main>
+
+<footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
+
+
+<script src="/knot-path.js"></script>
+<script src="/site.js"></script>
+<script>
+// show which address was missing, like a missing texture's file name
+// glitch every 2.6 to 4.5 seconds
+(function(){const st=document.querySelector('.stage'),code=document.querySelector('.code');
+  (function next(){setTimeout(()=>{[st,code].forEach(el=>{el.classList.remove('glitch');void el.offsetWidth;el.classList.add('glitch')});next()},2600+Math.random()*1900)})();})();
+document.getElementById('path').textContent='missing: '+location.pathname.replace(/^\//,'')+'.png';
+</script>
 </body>
 </html>

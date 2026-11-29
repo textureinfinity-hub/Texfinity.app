@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Rm3UJxC3zERCH0HWkdLGGYc/iCn6Pjvgjrq1WRJLlnA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Texfinity</title>
+<meta name="description" content="Talk to Efou and Potter, the makers of Texfinity, search the answers to common questions, or send us a message on Discord.">
+<link rel="canonical" href="https://texfinity.app/contact">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/texfinity-icon-192.png">
+<link rel="apple-touch-icon" href="/texfinity-cube-128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Texfinity">
+<meta property="og:url" content="https://texfinity.app/contact">
+<meta property="og:title" content="Contact · Texfinity">
+<meta property="og:description" content="Talk to Efou and Potter, the makers of Texfinity, search the answers to common questions, or send us a message on Discord.">
+<meta property="og:image" content="https://texfinity.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<style>
+.makers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.maker{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:8px}
+.maker.dc{border-color:rgba(88,101,242,.5);background:linear-gradient(160deg,rgba(88,101,242,.16),transparent 60%),var(--panel)}
+.head{width:56px;height:56px;border-radius:6px;background:#2b2b38;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.4);margin-bottom:6px}
+.dcmark{width:56px;height:56px;border-radius:14px;background:#5865f2;display:grid;place-items:center;margin-bottom:6px}
+.dcmark img{width:34px}
+.maker h3{font-size:20px;font-weight:400}
+.maker .role{font-size:11px;letter-spacing:.08em;color:var(--em)}
+.maker .handle{color:var(--dim);font-size:13px}
+.maker p{color:var(--dim);font-family:system-ui,sans-serif;font-size:14px;line-height:1.55;flex:1}
+.maker .btn{align-self:flex-start;padding:10px 16px;font-size:13px}
+.btn.discord{background:#5865f2;color:#fff}
+
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:48px;align-items:start}
+.box{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:22px}
+.box h2{font-size:22px;font-weight:400;margin-bottom:6px}
+.box .sub{color:var(--dim);font-family:system-ui,sans-serif;font-size:14px;line-height:1.55;margin-bottom:14px}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:0 14px;transition:border-color .15s}
+.search:focus-within{border-color:rgba(185,140,255,.6)}
+.search svg{width:16px;height:16px;fill:none;stroke:var(--dim);stroke-width:2;flex:none}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:14px;padding:13px 0}
+.count2{color:var(--faint);font-size:12px;margin:10px 0 4px}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:14px 0;display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--dim);transition:transform .3s cubic-bezier(.23,1,.32,1)}
+/* answers slide open and closed (the height is animated by /site.js); the text eases down into place */
+.faq .a{transition:opacity .25s,transform .35s cubic-bezier(.23,1,.32,1)}
+.faq details[open]:not(.closing) .a{animation:ansIn .35s cubic-bezier(.23,1,.32,1) .05s backwards}
+.faq details.closing .a{opacity:0;transform:translateY(-6px)}
+@keyframes ansIn{from{opacity:0;transform:translateY(-6px)}}
+/* search results flow in one after another */
+.faq.flow details,.faq.flow .empty{animation:resIn .35s cubic-bezier(.23,1,.32,1) backwards;animation-delay:calc(var(--i,0)*35ms)}
+@keyframes resIn{from{opacity:0;transform:translateY(8px)}}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{color:var(--dim);font-family:system-ui,sans-serif;font-size:14px;line-height:1.6;padding-bottom:14px}
+.faq mark{background:rgba(246,196,69,.25);color:var(--fg);border-radius:3px;padding:0 2px}
+.empty{color:var(--dim);font-size:14px;padding:16px 0;border-top:1px solid var(--line)}
+
+label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
+.field{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);font:inherit;font-size:14px;outline:0;transition:border-color .15s}
+.field:focus{border-color:rgba(185,140,255,.6)}
+textarea.field{min-height:130px;resize:vertical;font-family:system-ui,sans-serif}
+.err{color:var(--red);font-size:12px;min-height:16px;margin:6px 0 8px;transition:opacity .2s,transform .3s cubic-bezier(.23,1,.32,1)}
+.err:empty{opacity:0;transform:translateY(-4px)}
+/* a missing entry gives the box a short shake */
+.field.bad{border-color:rgba(255,90,79,.7);animation:shake .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* the makers' heads nod and look around on hover */
+.maker:hover .head{animation:nod .7s cubic-bezier(.45,0,.55,1)}
+@keyframes nod{25%{transform:perspective(200px) rotateX(16deg)}55%{transform:perspective(200px) rotateX(-8deg) rotateY(10deg)}80%{transform:perspective(200px) rotateY(-6deg)}}
+/* the send button: its label slides to "Copied" */
+#send span{display:inline-block;animation:lblIn .35s cubic-bezier(.23,1,.32,1)}
+@keyframes lblIn{from{opacity:0;transform:translateY(60%)}}
+.box .btn{width:100%}
+.note{color:var(--faint);font-size:12px;line-height:1.5;margin-top:10px}
+.sticky{position:sticky;top:90px}
+@media (max-width:860px){.makers{grid-template-columns:1fr}.two{grid-template-columns:1fr}.sticky{position:static}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/"><b><svg class="navknot" viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd"/></svg>TEXFINITY</b></a>
+  <a class="l" href="/features">Features</a>
+  <a class="l" href="/#faq">FAQ</a>
+  <a class="l" href="/download">Download</a>
+  <a class="l" href="/tiers">Tiers</a>
+  <a class="l" href="/store">Store<span class="count"></span></a>
+  <a class="cta" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a>
+</nav>
+
+<main>
+  <h1 class="title rv">Contact</h1>
+  <p class="lede rv" style="--i:1">Texfinity is made by two people. The fastest way to reach both of us is Discord, where we post builds and answer bugs every day.</p>
+
+  <div class="makers">
+    <div class="maker rv" style="--i:2"><i class="head" id="hE"></i><span class="role">APP + DESIGN</span><h3>Efou</h3><span class="handle">@imefou on TikTok</span><p>Co-creator of Texfinity. Follow along for new tools, packs and what's coming next.</p><a class="btn ghost" href="https://www.tiktok.com/@imefou" target="_blank" rel="noopener">Follow @imefou</a></div>
+    <div class="maker rv" style="--i:3"><i class="head" id="hP"></i><span class="role">EFFECTS + PACKS</span><h3>Potter</h3><span class="handle">@2potter2 on TikTok</span><p>Co-creator of Texfinity. Packs, previews and behind the scenes.</p><a class="btn ghost" href="https://www.tiktok.com/@2potter2" target="_blank" rel="noopener">Follow @2potter2</a></div>
+    <div class="maker dc rv" style="--i:4"><div class="dcmark"><img src="/discord-mark.png" alt=""></div><span class="role" style="color:#9aa3ff">DISCORD</span><h3>Talk to both of us</h3><span class="handle">discord.gg/texfinity</span><p>Bugs, ideas, help with a pack or a payment: ask in the Discord and one of us will answer.</p><a class="btn discord" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a></div>
+  </div>
+
+  <div class="two">
+    <section class="box rv" style="--i:5" aria-labelledby="ansT">
+      <h2 id="ansT">Search for an answer</h2>
+      <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Try: windows warning, optifine, where are my packs" autocomplete="off" aria-label="Search the answers"></div>
+      <div class="count2" id="cnt"></div>
+      <div class="faq" id="faq"></div>
+    </section>
+
+    <section class="box sticky rv" style="--i:6" aria-labelledby="writeT">
+      <h2 id="writeT">Still stuck?</h2>
+      <p class="sub">Write your message here and it's copied for you, then the Discord opens so you can paste it. Found a bug? In the app, open Settings › Help and copy the bug report.</p>
+      <label for="who">Your Discord username</label>
+      <input class="field" id="who" placeholder="efou_" autocomplete="off" spellcheck="false">
+      <div class="err" id="whoErr"></div>
+      <label for="msg">Message</label>
+      <textarea class="field" id="msg" placeholder="Found a bug, have an idea, want to help out..."></textarea>
+      <div class="err" id="msgErr"></div>
+      <button class="btn main" id="send" type="button">Copy message and open Discord</button>
+      <p class="note">Paste it into our Discord and we'll get back to you there.</p>
+    </section>
+  </div>
+</main>
+
+<footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
+
+
+<script src="/knot-path.js"></script>
+<script src="/site.js"></script>
+<script>
+playerHead(document.getElementById('hE'),'/skins/imefou.png');
+playerHead(document.getElementById('hP'),'/skins/2potter.png');
+
+// answers from the current site (checkout wording updated for the Discord username step)
+const FAQ=[
+  ['Where do I download Texfinity?','On the Download page. It is a normal Windows installer and it updates itself after that, so you always have the newest version.'],
+  ['Is Texfinity free?','The paint editor is free, and so is making and exporting packs. Pro, one payment of €20, unlocks everything else: paint effects, block details, totem pop colours, the sound editor, the 3D model editor, the skybox generator, plugins, Upscale, Showcase, Bedrock import and export, and linked folders.'],
+  ['Which Minecraft versions does it make packs for?','Minecraft Java Edition, from 1.6 up to the latest releases. You pick the version when you make a pack, and you can change it later.'],
+  ['Why does Windows warn me when I open it?','Texfinity is new and not signed with a paid certificate yet, so SmartScreen may stop it the first time. Click "More info", then "Run anyway". The Download page shows the two screens.'],
+  ['How do I know my download is the real Texfinity?','Only download it from texfinity.app or our Discord. The Download page shows the SHA-256 checksum of the current version: in PowerShell, run Get-FileHash on the file and check it matches exactly. If it does not, delete it and tell us.'],
+  ['Does it work on Mac or Linux?','Not yet. Texfinity is Windows only for now. Ask for it on Discord to hear first when that changes.'],
+  ['Where are my packs saved?','In Texfinity\u2019s own folder on your PC. Click Folders on the home screen to open it. Packs you link from another folder stay where they are.'],
+  ['How do I get my pack into Minecraft?','Click Export. The first time you pick your resourcepacks folder; after that, Export saves the .zip straight there and replaces the old one. Test in game reloads Minecraft\u2019s packs for you (F3+T).'],
+  ['Do I need OptiFine?','Most things work in plain Minecraft. Custom skies, textures that change by height and some block details need OptiFine, or on Fabric: Skyboxify and Animatica for skies, Continuity for the rest.'],
+  ['How do I get Pro after paying?','Put Pro in your cart in the Store and press Pay with Ko-fi. Pay with the same email you use in Texfinity: Pro unlocks automatically within a minute and you get an email with your license key. Our bot gives the Discord username you enter the Pro role. Paid with a different email? Open a ticket on our Discord.'],
+  ['Can I get a refund?','No. All purchases are final: Pro is delivered as soon as it is unlocked, and you agree to that before paying. See the Terms page.'],
+  ['Are plugins safe?','Plugins are Python programs, so they can do anything a program on your PC can. Only install plugins from people you trust.'],
+  ['I found a bug. What should I send?','In the app, open Settings › Help and copy the bug report. Paste it in our Discord and say what you were doing. It includes the version and the recent errors, so we can fix it faster.'],
+];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const q=document.getElementById('q'),faq=document.getElementById('faq'),cnt=document.getElementById('cnt');
+function render(){
+  const words=q.value.trim().toLowerCase().split(/\s+/).filter(w=>w.length>1);
+  const mark=s=>{let o=esc(s);for(const w of words)o=o.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');return o};
+  const hits=FAQ.filter(([a,b])=>!words.length||words.every(w=>(a+' '+b).toLowerCase().includes(w)));
+  faq.innerHTML=hits.length?hits.map(([a,b],i)=>'<details style="--i:'+i+'"'+(words.length&&i===0?' open':'')+'><summary><span>'+mark(a)+'</span></summary><div class="a">'+mark(b)+'</div></details>').join(''):'<div class="empty">No answer for "'+esc(q.value.trim())+'" yet. Ask us on the right, or straight on Discord.</div>';
+  cnt.textContent=words.length?hits.length+' of '+FAQ.length+' answers':FAQ.length+' answers';
+}
+// only the typed searches flow in (the first list is already part of the page's entrance)
+q.addEventListener('input',()=>{render();faq.classList.remove('flow');void faq.offsetWidth;faq.classList.add('flow')});render();
+
+// still stuck: copy the message, then open Discord
+const who=document.getElementById('who'),msg=document.getElementById('msg');
+document.getElementById('send').onclick=async()=>{
+  const w=who.value.trim(),m=msg.value.trim();
+  document.getElementById('whoErr').textContent=w?'':'Add your Discord username so we know who to answer.';
+  document.getElementById('msgErr').textContent=m?'':'Write your message first.';
+  const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad')}};
+  flag(who,!w);flag(msg,!m);
+  if(!w||!m)return;
+  const text='From '+w+':\n'+m;
+  try{await navigator.clipboard.writeText(text)}catch{}
+  const b=document.getElementById('send');b.innerHTML='<span>Copied \u2713 Opening Discord…</span>';
+  setTimeout(()=>{window.open('https://discord.gg/texfinity','_blank','noopener');b.innerHTML='<span>Copy message and open Discord</span>'},900);
+};
+who.oninput=()=>{document.getElementById('whoErr').textContent='';who.classList.remove('bad')};
+msg.oninput=()=>{document.getElementById('msgErr').textContent='';msg.classList.remove('bad')};
+</script>
+</body>
+</html>
