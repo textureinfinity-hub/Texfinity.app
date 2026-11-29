@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-l0CxSuE0SIDW2caO4QeAvtFVp0MdnhRNFh31w1lXb8I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-KCGaoUFOu1SKMkytYSG3y6tKbSD7LP9tjAn/qS0nJIA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Texfinity: the Minecraft texture pack maker</title>
@@ -522,8 +522,8 @@ nav{view-transition-name:site-nav}
 </section>
 <footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span class="flinks"><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
 
-<script src="/knot-path.js"></script>
-<script src="/site.js"></script>
+<script src="/knot-path.js?v=95220919"></script>
+<script src="/site.js?v=468a1b9f"></script>
 <script>
 // pixel textures
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
@@ -549,8 +549,8 @@ document.getElementById('art2').style.backgroundImage=png('amethyst_block');
 playerHead(document.getElementById('avA'),'/skins/imefou.png');  // Efou: Minecraft player imefou
 playerHead(document.getElementById('avB'),'/skins/2potter.png'); // Potter: Minecraft player 2potter
 // sounds: the heads nod with a villager's happy "hm!"
-document.querySelectorAll('.duo div').forEach(d=>sfxHover(d,'villager_yes',.35));
-Sfx.preload(['respawn','chest_open','chest_close','villager_yes']);
+// (guarded: sounds are extra, so a missing or old site.js can never stop the page, like the death screen, from working)
+if(window.Sfx){document.querySelectorAll('.duo div').forEach(d=>sfxHover(d,'villager_yes',.35));Sfx.preload(['respawn','chest_open','chest_close','villager_yes'])}
 document.getElementById('sw').innerHTML=G.concat(D).map(c=>'<i style="background:'+c+'"></i>').join('');
 // effects tiles
 // effects: the game's own animated textures, played frame by frame at their real speed
@@ -702,7 +702,7 @@ document.querySelectorAll('.rv').forEach((el,i)=>{const d=(i%3)*80+'ms';el.style
     requestAnimationFrame(frame);
   }
   r.onclick=()=>{
-    Sfx.play('respawn',{vol:.6,delay:.05}); // setting your spawn on a respawn anchor, the hero block
+    if(window.Sfx)Sfx.play('respawn',{vol:.6,delay:.05}); // setting your spawn on a respawn anchor, the hero block
     r.disabled=true;
     try{sessionStorage.setItem('tfm_respawned','1')}catch{} // remembered from the press, so coming back later skips the death screen
     if(reduce){wake();finish();return}
