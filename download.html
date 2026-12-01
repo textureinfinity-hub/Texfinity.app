@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bHK2rlfkAg5Bjk9VjD6GwHepwQ4hhEZQqY4A6qLELTU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DZH+4dFrWtEGQEgJ1WzBJ6W6fdNUe+DSmhXzqE/j6b0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Texfinity for Windows</title>
@@ -152,7 +152,7 @@ Sfx.preload(['beacon','bundle']);
 fetch('https://api.github.com/repos/textureinfinity-hub/Texfinity-releases/releases/latest',{headers:{accept:'application/vnd.github+json'}})
   .then(r=>r.ok?r.json():Promise.reject())
   .then(rel=>{
-    const exe=(rel.assets||[]).find(a=>/^Texfinity-Setup-[d.]+.exe$/.test(a.name));
+    const exe=(rel.assets||[]).find(a=>/^Texfinity-Setup-[\d.]+\.exe$/.test(a.name));
     const sha=exe&&/^sha256:([0-9a-f]{64})$/.exec(exe.digest||'');
     if(!exe||!sha)return; // no checksum, no change: never show a link without its checksum
     const set=(k,v)=>document.querySelectorAll('[data-rel="'+k+'"]').forEach(el=>el.textContent=v);
