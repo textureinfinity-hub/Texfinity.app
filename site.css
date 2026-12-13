@@ -76,5 +76,8 @@ nav{view-transition-name:site-nav}
   .menu-open .mnav{visibility:visible;opacity:1;transform:none;transition:opacity .18s var(--out-quad),transform .3s var(--out-expo),visibility 0s}
   main{padding:96px 18px 60px}
   footer{padding:24px 18px;flex-direction:column;gap:10px}
+  /* 44px touch areas around the small controls, without making them look bigger */
+  .snd{position:relative}.snd::after,.menu-btn::after{content:"";position:absolute;inset:-7px -5px}
+  footer a{display:inline-block;padding:16px 4px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
