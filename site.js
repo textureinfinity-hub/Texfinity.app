@@ -57,7 +57,7 @@ Sfx.preload(['click','toast_out']);
     document.addEventListener('click',e=>{if(document.body.classList.contains('menu-open')&&!e.target.closest('nav,.mnav'))set(false)});
   }
 
-  // cart: kept in this browser only (like the real site), one Pro at a time
+  // cart: kept in this browser only, one Pro at a time
   const KEY='tfm_cart';
   window.Cart={
     get(){try{const c=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(c)?c:[]}catch{return[]}},
@@ -90,7 +90,6 @@ Sfx.preload(['click','toast_out']);
     if(a&&!a.target&&a.origin===location.origin&&(a.pathname!==location.pathname))Sfx.play('toast_out',{vol:.4});
   },true);
 })();
-
 
 // FAQ answers slide open and closed instead of snapping: animates the <details> height, and can be
 // clicked again mid-way (it turns around from where it is). Works for lists drawn later too (Contact search).

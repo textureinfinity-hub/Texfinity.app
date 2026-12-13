@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hcnic9bWcjsvmrd9ZgTMOHF3cqtaWafy2u09AaGiRdQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nXRV0GUfZOJKkdD/GlQIBnpln2KxAx8Jzrqc8LGzjAw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Store · Texfinity</title>
@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=c3e73f7b">
+<link rel="stylesheet" href="/site.css?v=c789fbf0">
 <style>
 .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:40px;align-items:start}
 .card{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:24px}
@@ -55,21 +55,19 @@
 .empty{padding:22px;border-radius:12px;border:1px dashed var(--line);text-align:center;color:var(--dim);font-size:14px}
 .empty b{display:block;color:var(--fg);font-weight:400;margin-bottom:6px}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim)}
-.total b{color:var(--fg);font-weight:400;font-size:24px}
+.total b{display:inline-block;color:var(--fg);font-weight:400;font-size:24px}
 label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
 input{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);font:inherit;font-size:14px;outline:0;transition:border-color .15s}
 input:focus{border-color:rgba(185,140,255,.6)}
-.err{color:var(--red);font-size:12px;min-height:16px;margin-top:6px}
+.err{color:var(--red);font-size:12px;min-height:16px;margin-top:6px;transition:opacity .2s,transform .3s cubic-bezier(.23,1,.32,1)}
 .cart .btn{width:100%}
 .pay-note{color:var(--faint);font-size:12px;line-height:1.5;margin-top:10px}
 /* the total counts up and bumps when Pro goes in */
-.total b{display:inline-block}
 .total b.bump{animation:bump .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes bump{40%{transform:scale(1.18);color:var(--em)}}
 /* a wrong entry gives the box a short shake, and the warning slides in */
 input.bad{border-color:rgba(255,90,79,.7);animation:shake .4s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.err{transition:opacity .2s,transform .3s cubic-bezier(.23,1,.32,1)}
 .err:empty{opacity:0;transform:translateY(-4px)}
 /* the Pro card: a shine sweeps across it on hover */
 .product{position:relative;overflow:hidden;transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
@@ -193,7 +191,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
 
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=468a1b9f"></script>
+<script src="/site.js?v=be021a36"></script>
 <script>
 const items=document.getElementById('items'),total=document.getElementById('total'),add=document.getElementById('addPro');
 const KNOT='<svg viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="'+window.KNOT_D+'"/></svg>';
@@ -220,22 +218,25 @@ function render(){
 }
 add.onclick=()=>{Sfx.play('orb',{vol:.5});countSfx=true;Cart.add('pro');render()}; // picking up an XP orb
 
-// ---- checkout (the same flow the site has used since launch) ----
+// ---- checkout ----
 // Ko-fi takes the money and tells our account server, which unlocks Pro on that email by itself.
 // Before Ko-fi opens we save the Discord username with the email, so our bot can give the Pro role.
 const KOFI_URL='https://ko-fi.com/texfinity';
 const PRO_API=['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8787':'https://api.texfinity.app';
 const DISCORD_NAME=/^(?!.*\.\.)[a-z0-9_.]{2,32}$/;
 const PRICE=20;
+const EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const DISCORD_HINT='Use your Discord username (under your name in Discord, like efou_), not your display name.';
 const $=id=>document.getElementById(id);
 const pay=$('pay'),email=$('email'),err=$('err'),dc=$('discord'),dErr=$('dErr'),dlg=$('kofi');
+const discordName=()=>dc.value.trim().replace(/^@/,'').toLowerCase();
 let payEmail='',payDiscord='',discordSaved=false;
-// a wrong entry shakes its box (restarted each time, so it shakes again on every try)
-const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad');Sfx.play('villager_no',{vol:.5})}}; // the box shakes, the villager says no
+// a wrong entry shakes its box (restarted each time, so it shakes again on every try) and the villager says no
+const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad');Sfx.play('villager_no',{vol:.5})}};
 const fail=(el,box,msg)=>{box.textContent=msg;flag(el,true);el.focus()};
-email.addEventListener('blur',()=>{const v=email.value.trim(),bad=!!v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);err.textContent=bad?'That email doesn’t look right.':'';flag(email,bad)});
+email.addEventListener('blur',()=>{const v=email.value.trim(),bad=!!v&&!EMAIL.test(v);err.textContent=bad?'That email doesn’t look right.':'';flag(email,bad)});
 email.addEventListener('input',()=>{err.textContent='';flag(email,false)});
-dc.addEventListener('blur',()=>{const v=dc.value.trim().replace(/^@/,'').toLowerCase(),bad=!!v&&!DISCORD_NAME.test(v);dErr.textContent=bad?'Use your Discord username (under your name in Discord, like efou_), not your display name.':'';flag(dc,bad)});
+dc.addEventListener('blur',()=>{const v=discordName(),bad=!!v&&!DISCORD_NAME.test(v);dErr.textContent=bad?DISCORD_HINT:'';flag(dc,bad)});
 dc.addEventListener('input',()=>{dErr.textContent='';flag(dc,false)});
 
 function orderText(){return 'Texfinity Pro order\nEmail for the license: '+payEmail+(payDiscord?'\nDiscord: @'+payDiscord:'')+'\nItems: PRO\nTotal: €'+PRICE+'\nPaid with Ko-fi (receipt attached)'}
@@ -249,10 +250,10 @@ function showStage(s){
     +'No email after 10 minutes, or paid with a different email? Open a ticket on our Discord with your Ko-fi receipt and we’ll sort it out.'+(discordSaved?'':' That’s also where you get the Pro role.');
 }
 pay.onclick=async()=>{
-  payEmail=email.value.trim();payDiscord=dc.value.trim().replace(/^@/,'').toLowerCase();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payEmail))return fail(email,err,'Enter the email you use (or will use) to log in to Texfinity.');
+  payEmail=email.value.trim();payDiscord=discordName();
+  if(!EMAIL.test(payEmail))return fail(email,err,'Enter the email you use (or will use) to log in to Texfinity.');
   if(!payDiscord)return fail(dc,dErr,'Enter your Discord username so our bot can give you the Pro role.');
-  if(!DISCORD_NAME.test(payDiscord))return fail(dc,dErr,'Use your Discord username (under your name in Discord, like efou_), not your display name.');
+  if(!DISCORD_NAME.test(payDiscord))return fail(dc,dErr,DISCORD_HINT);
   pay.disabled=true;pay.textContent='One moment…';discordSaved=false;
   try{
     const r=await fetch(PRO_API+'/pro-discord',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:payEmail,discord:payDiscord})});

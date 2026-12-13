@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=c3e73f7b">
+<link rel="stylesheet" href="/site.css?v=c789fbf0">
 <style>
 .win{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin-top:40px;padding:26px;border-radius:22px;border:1px solid rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.09),transparent 55%),var(--panel)}
 .stage{aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 60%,rgba(185,140,255,.18),transparent 65%),#0b0b0f;display:grid;place-items:center;perspective:600px}
@@ -46,9 +46,8 @@
 .card p{color:var(--dim);font-size:13px;line-height:1.55}
 .code{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px 12px;border-radius:10px;background:#0b0b0f;border:1px solid var(--line);font-size:12px}
 .code code{flex:1;color:#d4b8ff;font-family:ui-monospace,monospace;overflow:auto;white-space:nowrap}
-.copy{background:var(--panel-2);border:1px solid var(--line);color:var(--fg);font:inherit;font-size:11px;padding:6px 10px;border-radius:8px;cursor:pointer;transition:background .1s}
+.copy{background:var(--panel-2);border:1px solid var(--line);color:var(--fg);font:inherit;font-size:11px;border-radius:8px;cursor:pointer;transition:background .1s;position:relative;overflow:hidden;min-width:78px;height:28px;padding:0 10px}
 .copy:hover{background:#22222a}
-.copy{position:relative;overflow:hidden;min-width:78px;height:28px;padding:0 10px}
 .copy span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .2s}
 .copy .b{transform:translateY(100%);opacity:0;color:var(--em)}
 .copy.done{border-color:rgba(185,140,255,.5)}
@@ -130,7 +129,7 @@
 
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=468a1b9f"></script>
+<script src="/site.js?v=be021a36"></script>
 <script>
 // "Copy" slides up and away, "✓ Copied" slides in, then it slides back
 document.querySelectorAll('.copy').forEach(b=>{

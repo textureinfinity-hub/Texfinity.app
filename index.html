@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-KCGaoUFOu1SKMkytYSG3y6tKbSD7LP9tjAn/qS0nJIA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-ZXs0F2Z03jwvqtMPkvYHt1jGmRg6yC5s29fuyiHVsM8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Texfinity: the Minecraft texture pack maker</title>
@@ -34,14 +34,13 @@ var h=location.hash.slice(1).toLowerCase();if(m[h])location.replace(m[h]);else i
 @font-face{font-family:Minecraft;src:url(/fonts/minecraft-regular.otf) format("opentype");font-display:block}
 :root{
   --bg:#08080a;--panel:#111116;--panel-2:#17171d;--line:rgba(255,255,255,.09);--fg:#f3f3f6;--dim:#9a9aa6;--faint:#5d5d68;
-  --em:#b98cff;--gold:#f6c445;--ame:#b98cff;--dia:#4fe3e0;--red:#ff5a4f;
+  --em:#b98cff;--gold:#f6c445;--ame:#b98cff;--dia:#4fe3e0;
   --spring:linear(0,.0018,.0069 1.15%,.026 2.3%,.0637,.1135 5.18%,.2229 7.78%,.5977 15.84%,.7014,.7904,.8641,.9228,.9676 28.8%,1.0032 31.68%,1.0225,1.0352 36.29%,1.0431 38.88%,1.046 42.05%,1.0448 44.35%,1.0407 47.23%,1.0118 61.63%,1.0025 69.41%,.9981 80.35%,.9992 99.94%);
   --out-quad:cubic-bezier(.25,.46,.45,.94);--out-expo:cubic-bezier(.19,1,.22,1);
 }
 *{box-sizing:border-box;margin:0;font-synthesis:none}
 /* keep room for the scrollbar (also while the death screen hides it), so the top bar never shifts between pages */
-html{scrollbar-gutter:stable}
-html{scroll-behavior:smooth}
+html{scrollbar-gutter:stable;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font-family:Minecraft,Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .mono{font-family:Minecraft,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 a{color:inherit;text-decoration:none}
@@ -54,14 +53,13 @@ nav a.l{position:relative}
 .count{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--em);color:#1b0b33;font-size:10px;line-height:16px;text-align:center;display:none}
 .count.on{display:block}
 
-/* the knot loader between the death screen and the page (K6): the snakes fill in white from tail to head */
+/* the knot loader between the death screen and the page: the snakes fill in white from tail to head */
 .knot-intro{position:fixed;inset:0;z-index:90;pointer-events:none}
 .knot-intro .kblack{position:absolute;inset:0;background:#000;opacity:0}
 .knot-intro .knotbox{position:absolute;left:50%;top:50%;width:min(86vw,1000px);transform:translate(-50%,-50%);transform-origin:50% 50%}
 .knot-intro .knotbox svg{display:block;width:100%;height:auto;overflow:visible}
 #kBase{fill:#fff;opacity:0}
 #kLit path{fill:none;stroke-linecap:butt;stroke-linejoin:round}
-.kdot{fill:#fff;opacity:0}
 nav a.l{padding:7px 12px;color:var(--dim);border-radius:999px;transition:color .1s var(--out-quad),background .1s var(--out-quad)}
 nav a.l:hover{color:var(--fg);background:rgba(255,255,255,.06)}
 /* speaker button (sound on/off) */
@@ -118,7 +116,6 @@ nav a.cta:hover{filter:brightness(.9)}
 .cbtn.ghost{background:rgba(255,255,255,.06);color:var(--fg);border:1px solid rgba(255,255,255,.18)}
 .cbtn:hover{transform:scale(1.05);filter:brightness(1.08)}
 .cbtn:active{transform:scale(.96)}
-@keyframes shake{8%,41%{transform:translateX(-10px)}25%,58%{transform:translateX(10px)}75%{transform:translateX(-5px)}92%{transform:translateX(5px)}}
 .note{position:relative;z-index:2;margin-top:14px;font-size:12px;color:var(--dim);display:flex;gap:8px;align-items:center;opacity:0;animation:wIn .9s var(--out-expo) 2s forwards}
 .note i{width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 0 0 rgba(185,140,255,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(185,140,255,0)}100%{box-shadow:0 0 0 0 rgba(185,140,255,0)}}
@@ -129,7 +126,7 @@ nav a.cta:hover{filter:brightness(.9)}
 section{position:relative;padding:120px 24px}
 .wrap{max-width:1120px;margin:0 auto}
 
-/* demo video frame (grows 95% -> 100% while scrolling, like Assemble) */
+/* demo app window (grows 95% -> 100% while scrolling) */
 .demo{padding-top:40px}
 .frame{border-radius:20px;border:1px solid var(--line);background:var(--panel);overflow:hidden;transform:scale(var(--s,.95));transform-origin:50% 0;box-shadow:0 40px 120px -40px rgba(185,140,255,.25)}
 .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}
@@ -159,7 +156,7 @@ section{position:relative;padding:120px 24px}
 .q .score{font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(185,140,255,.12);color:var(--em)}
 @media (max-width:900px){.quotes{grid-template-columns:1fr}}
 
-/* manifesto: scroll word reveal (Assemble) */
+/* manifesto: words light up while scrolling */
 .manifesto{min-height:220vh;padding:0 24px}
 .manifesto .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center}
 .manifesto p{font-size:clamp(28px,3.6vw,46px);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:980px;margin:0 auto}
@@ -167,7 +164,7 @@ section{position:relative;padding:120px 24px}
 .manifesto .mw.on{color:var(--fg)}
 .manifesto .mw.on.hl{color:var(--em)}
 
-/* bento (three.tools 'Work smarter') */
+/* feature cards */
 .big{font-size:clamp(40px,5vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1;text-align:center}
 .big span{color:var(--faint)}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:56px}
@@ -179,10 +176,7 @@ section{position:relative;padding:120px 24px}
 .vis{flex:1;display:flex;align-items:center;justify-content:center;margin-top:20px;position:relative}
 /* effects tiles */
 .fx{display:grid;grid-template-columns:repeat(5,52px);gap:8px}
-.fx i{width:52px;height:52px;border-radius:8px;display:block;image-rendering:pixelated;background-size:200% 200%}
-@keyframes fxs{to{background-position:100% 100%}}
-@keyframes fxp{50%{filter:brightness(1.6) saturate(1.3)}}
-@keyframes fxh{to{filter:hue-rotate(360deg)}}
+.fx i{width:52px;height:52px;border-radius:8px;display:block;image-rendering:pixelated}
 /* 3D model */
 .mini{width:110px;height:110px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
 @keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
@@ -198,12 +192,11 @@ section{position:relative;padding:120px 24px}
 .sky .clouds{left:0;right:0;top:20%;height:56px;background-size:640px 640px;background-repeat:repeat-x;background-position:0 -40px;opacity:.5;animation:clouds 60s linear infinite}
 @keyframes sunset{to{transform:translateY(40px)}}
 @keyframes clouds{to{background-position:-640px -40px}}
-.fx i{image-rendering:pixelated}
 /* sound */
 .wave{display:flex;gap:3px;align-items:center;height:120px}
 .wave i{width:5px;border-radius:3px;background:var(--ame);display:block;animation:wv 1.2s ease-in-out infinite;animation-delay:calc(var(--i)*-60ms)}
 @keyframes wv{50%{transform:scaleY(.35)}}
-/* plugins list (like material list) */
+/* plugins list */
 .mats{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .mats div{color:#24242c;transition:color .3s}
 .mats div.on{color:var(--fg)}
@@ -228,7 +221,7 @@ section{position:relative;padding:120px 24px}
 .faq details.closing p{opacity:0;transform:translateY(-6px)}
 @keyframes ansIn{from{opacity:0;transform:translateY(-6px)}}
 
-/* ---------- small animations (animation-ideas.html) ---------- */
+/* ---------- small animations ---------- */
 /* review cards lift on hover (uses `translate`, so it never fights the scroll reveal's `transform`) */
 .q{transition:opacity .8s var(--out-expo),transform .8s var(--out-expo),translate .3s cubic-bezier(.23,1,.32,1),border-color .2s,box-shadow .3s}
 .q:hover{translate:0 -4px;border-color:rgba(185,140,255,.35);box-shadow:0 14px 30px -10px rgba(185,140,255,.35)}
@@ -289,7 +282,6 @@ footer{display:flex;justify-content:space-between;padding:30px 40px;border-top:1
 .mcb:hover:not(:disabled),.mcb:focus-visible{outline:2px solid #fff;outline-offset:-2px;color:#ffffa0;background:#7a7a9a;box-shadow:inset 2px 2px 0 #b0b0d8,inset -2px -4px 0 #59597a}
 .mcb:disabled{background:#2c2c2c;box-shadow:none;color:#a0a0a0;text-shadow:none;cursor:default}
 .mcb:focus{outline:none}
-.mcb.no{animation:shake .5s linear}
 .death .tip{position:absolute;bottom:22px;font-size:14px;color:#ffb0b0;text-shadow:2px 2px 0 #3f0000}
 body.dead{overflow:hidden}
 body.alive .death{opacity:0;pointer-events:none}
@@ -298,7 +290,6 @@ body.alive .death{opacity:0;pointer-events:none}
 body.dead .stage,body.dead .h1 .w,body.dead .sub,body.dead .cta-box,body.dead .note,body.dead .chip{animation-play-state:paused}
 nav{transition:opacity .8s var(--out-expo),transform .8s var(--out-expo)}
 body.dead nav{opacity:0;transform:translate(-50%,-20px)}
-body.knotting .death{opacity:0;pointer-events:none}
 body.landing nav{opacity:1;transform:translateX(-50%);transition-delay:0s}
 body.alive nav{transition-delay:0s}
 
@@ -352,7 +343,6 @@ nav{view-transition-name:site-nav}
 </head>
 <body class="dead">
 
-
 <div class="knot-intro" id="knotIntro" aria-hidden="true">
   <div class="kblack" id="kBlack"></div>
   <div class="knotbox" id="knotbox">
@@ -395,7 +385,7 @@ nav{view-transition-name:site-nav}
   <a class="cta" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a>
 </nav>
 
-<!-- HERO: three.tools-style 3D stage fading in over 2s -->
+<!-- HERO: the 3D block fades in over 2s -->
 <header class="hero">
   <div class="stage" id="stage">
     <div class="glow"></div>
@@ -422,7 +412,7 @@ nav{view-transition-name:site-nav}
   <div class="note"><i></i>Out now for Windows · Free · One-click install</div>
 </header>
 
-<!-- DEMO: app window grows 95% -> 100% as you scroll (Assemble) -->
+<!-- DEMO: app window grows 95% -> 100% as you scroll -->
 <section class="demo">
   <div class="wrap">
     <div class="frame" id="frame">
@@ -455,12 +445,12 @@ nav{view-transition-name:site-nav}
   </div>
 </section>
 
-<!-- MANIFESTO: words light up as you scroll (Assemble) -->
+<!-- MANIFESTO: words light up as you scroll -->
 <section class="manifesto">
   <div class="sticky"><p id="mani">Making a texture pack used to mean five programs, a folder full of PNGs and a lot of guessing. So we built one app where you paint, animate, model, test and ship, and see it in the game the whole time.</p></div>
 </section>
 
-<!-- BENTO: three.tools 'Work smarter, move faster' -->
+<!-- FEATURE CARDS -->
 <section id="features">
   <div class="wrap">
     <h2 class="big rv">Paint faster.<br><span>Ship sooner.</span></h2>
@@ -487,7 +477,7 @@ nav{view-transition-name:site-nav}
   </div>
 </section>
 
-<!-- CREATORS: 'By the creator of…' -->
+<!-- CREATORS -->
 <section id="about" style="background:#0c0c10;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap creator">
     <h2 class="big rv" style="text-align:left">Made by two<br>pack makers.</h2>
@@ -523,18 +513,14 @@ nav{view-transition-name:site-nav}
 <footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span class="flinks"><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=468a1b9f"></script>
+<script src="/site.js?v=be021a36"></script>
 <script>
-// pixel textures
+// seeded random numbers, so the stars are in the same places on every visit
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
-function tex(n,fn){let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges">';for(let y=0;y<n;y++)for(let x=0;x<n;x++)s+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+fn(x,y)+'"/>';return 'url("data:image/svg+xml,'+encodeURIComponent(s+'</svg>')+'")'}
-const pick=a=>a[Math.floor(rnd()*a.length)];
-const G=['#5da83a','#4f9a31','#6cbf45','#59a636'],D=['#866043','#79553a','#6b4a32','#93694a'],A=['#b98cff','#9b6be8','#d4b8ff','#7c4fd0'];
-// real vanilla Minecraft textures (copied from the game files into website/vanilla/)
+// the paint window's colour swatches: grass and dirt
+const G=['#5da83a','#4f9a31','#6cbf45','#59a636'],D=['#866043','#79553a','#6b4a32','#93694a'];
+// real vanilla Minecraft textures
 const png=n=>'url(/vanilla/'+n+'.png)';
-const side=png('grass_block_side');
-// grass_block_top is grey in the game files: the game tints it with the biome colour, so do the same here
-const tintTop=el=>{el.style.backgroundImage=png('grass_block_top');el.style.backgroundColor='#79c05a';el.style.backgroundBlendMode='multiply'};
 // the hero block: a fully charged respawn anchor (sides at charge 4), with its glowing top playing its animation
 const faces=document.querySelectorAll('#cube .face');
 faces.forEach((f,i)=>{
@@ -542,7 +528,7 @@ faces.forEach((f,i)=>{
   else f.style.backgroundImage=png(i==5?'respawn_anchor_bottom':'respawn_anchor_side4');
 });
 document.querySelectorAll('#mini .face').forEach(f=>f.style.backgroundImage=png('diamond_ore'));
-document.getElementById('art').style.backgroundImage=side;
+document.getElementById('art').style.backgroundImage=png('grass_block_side');
 document.getElementById('art2').style.backgroundImage=png('amethyst_block');
 // the makers' real Minecraft heads: face (8×8 at 8,8) plus the hat layer on top (8×8 at 40,8) from each skin
 // (playerHead comes from /site.js: CSS-only cropping, so it works even when opened from the folder)
@@ -552,7 +538,6 @@ playerHead(document.getElementById('avB'),'/skins/2potter.png'); // Potter: Mine
 // (guarded: sounds are extra, so a missing or old site.js can never stop the page, like the death screen, from working)
 if(window.Sfx){document.querySelectorAll('.duo div').forEach(d=>sfxHover(d,'villager_yes',.35));Sfx.preload(['respawn','chest_open','chest_close','villager_yes'])}
 document.getElementById('sw').innerHTML=G.concat(D).map(c=>'<i style="background:'+c+'"></i>').join('');
-// effects tiles
 // effects: the game's own animated textures, played frame by frame at their real speed
 // [file, frames, frametime in game ticks] read from each .png.mcmeta (1 tick = 50 ms)
 const FX=[["water_still",32,2],["lava_still",20,2],["magma",3,8],["sea_lantern",5,5],["fire_0",32,1],["soul_fire_0",32,1],["nether_portal",32,1],["respawn_anchor_top",32,1],["kelp",20,2],["campfire_fire",8,2],["command_block_front",4,10],["sculk",4,20],["warped_stem",5,10],["crimson_stem",5,10],["sculk_catalyst_top_bloom",8,1]];
@@ -565,7 +550,7 @@ sky.innerHTML='<b class="sun" style="background-image:'+png('sun')+'"></b><b cla
 for(let i=0;i<30;i++){const s=document.createElement('i');s.style.left=rnd()*100+'%';s.style.top=rnd()*40+'%';s.style.animationDelay=-rnd()*3+'s';sky.appendChild(s)}
 document.getElementById('wave').innerHTML=Array.from({length:28},(_,i)=>'<i style="--i:'+i+';height:'+(20+Math.abs(Math.sin(i*.6))*90)+'px"></i>').join('');
 
-// headline: split into words (Linear blur reveal)
+// headline: split into words, so they can blur in one by one
 (function(){const h=document.getElementById('h1');let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(h)})();
 
 // drag to turn the hero block, eases back to an idle spin
@@ -621,18 +606,16 @@ document.querySelectorAll('.rv').forEach((el,i)=>{const d=(i%3)*80+'ms';el.style
   if(!reduce)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!timer)step()}).observe(cv);
 })();
 
-// (Minecraft's button click on every button comes from /site.js)
-
-// death screen: buttons unlock after a second, like the game
+// death screen: Respawn unlocks after a second, like the game
 (function(){
-  const b=document.body,r=document.getElementById('respawn'),t=document.getElementById('titleBtn');
+  const b=document.body,r=document.getElementById('respawn');
   scrollTo(0,0);
   setTimeout(()=>{r.disabled=false;r.focus()},1000);
   const intro=document.getElementById('knotIntro'),death=document.getElementById('death'),navK=document.getElementById('navKnot');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wake=()=>{b.classList.remove('dead');b.classList.add('alive','landed')};
+  const wake=()=>{b.classList.remove('dead');b.classList.add('alive')};
   const finish=()=>{navK.style.opacity=1;intro.remove();death.remove();try{sessionStorage.setItem('tfm_respawned','1')}catch{}};
-  // ---- the K6 knot loader (same as website/k6-knot-loader.html) ----
+  // ---- the knot loader ----
   const NS='http://www.w3.org/2000/svg',D=window.KNOT_D;
   document.getElementById('kBase').setAttribute('d',D);document.getElementById('kClipPath').setAttribute('d',D);document.getElementById('navKnotPath').setAttribute('d',D);
   const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
@@ -674,10 +657,10 @@ document.querySelectorAll('.rv').forEach((el,i)=>{const d=(i%3)*80+'ms';el.style
     return{items,total};
   });
   // timeline in ms after Respawn is pressed
-  // quicker into the page: shorter load, a brief flash, and the page starts revealing while the knot is still flying
+  // (the page starts revealing while the knot is still flying)
   const T={fade:[0,350],load:[350,2750],flash:[2750,3000],fly:[2900,3550],reveal:[3100,3650]};
   const kb=document.getElementById('knotbox'),kblack=document.getElementById('kBlack'),kbase=document.getElementById('kBase');
-  let pressAt=null,flyFrom=null,woke=false;
+  let pressAt=null,flying=false,woke=false;
   function frame(now){
     const t=now-pressAt;
     const f=easeOut(prog(t,T.fade));
@@ -691,7 +674,7 @@ document.querySelectorAll('.rv').forEach((el,i)=>{const d=(i%3)*80+'ms';el.style
     // then it flies up into the menu and becomes the logo; the menu fades in to catch it
     const fy=ease3(prog(t,T.fly));
     if(fy>0){
-      if(!flyFrom){flyFrom=true;b.classList.add('landing')}
+      if(!flying){flying=true;b.classList.add('landing')}
       // aim at where the menu logo is right now (the menu is still sliding into place), so it lands exactly on it
       const c=navK.getBoundingClientRect(),dx=(c.left+c.width/2)-innerWidth/2,dy=(c.top+c.height/2)-innerHeight/2,s=c.width/kb.offsetWidth;
       kb.style.transform='translate(-50%,-50%) translate('+dx*fy+'px,'+dy*fy+'px) scale('+(1+(s-1)*fy)+')';
