@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LJCOeFMrF5ILFAeSkm8vI/nIuIXqIuiPOudA5uu4y8w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lXYSwTdg6Evq8JL0LywdLdDPcdQXBxlwbTO7XKErsSw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · Texfinity</title>
@@ -52,7 +52,6 @@
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--dim);transition:transform .3s cubic-bezier(.23,1,.32,1)}
 /* answers slide open and closed (the height is animated by /site.js); the text eases down into place */
-.faq .a{transition:opacity .25s,transform .35s cubic-bezier(.23,1,.32,1)}
 .faq details[open]:not(.closing) .a{animation:ansIn .35s cubic-bezier(.23,1,.32,1) .05s backwards}
 .faq details.closing .a{opacity:0;transform:translateY(-6px)}
 @keyframes ansIn{from{opacity:0;transform:translateY(-6px)}}
@@ -60,7 +59,7 @@
 .faq.flow details,.faq.flow .empty{animation:resIn .35s cubic-bezier(.23,1,.32,1) backwards;animation-delay:calc(var(--i,0)*35ms)}
 @keyframes resIn{from{opacity:0;transform:translateY(8px)}}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq .a{color:var(--dim);font-family:system-ui,sans-serif;font-size:14px;line-height:1.6;padding-bottom:14px}
+.faq .a{color:var(--dim);font-family:system-ui,sans-serif;font-size:14px;line-height:1.6;padding-bottom:14px;transition:opacity .25s,transform .35s cubic-bezier(.23,1,.32,1)}
 .faq mark{background:rgba(246,196,69,.25);color:var(--fg);border-radius:3px;padding:0 2px}
 .empty{color:var(--dim);font-size:14px;padding:16px 0;border-top:1px solid var(--line)}
 
@@ -133,7 +132,7 @@ textarea.field{min-height:130px;resize:vertical;font-family:system-ui,sans-serif
 
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=be021a36"></script>
+<script src="/site.js?v=9c2caf20"></script>
 <script>
 playerHead(document.getElementById('hE'),'/skins/imefou.png');
 playerHead(document.getElementById('hP'),'/skins/2potter.png');
@@ -167,7 +166,7 @@ function render(){
   cnt.textContent=words.length?hits.length+' of '+FAQ.length+' answers':FAQ.length+' answers';
 }
 // only the typed searches flow in (the first list is already part of the page's entrance)
-q.addEventListener('input',()=>{render();faq.classList.remove('flow');void faq.offsetWidth;faq.classList.add('flow');
+q.addEventListener('input',()=>{render();replay(faq,'flow');
   // a very soft tick for each answer as it flows in (the first six)
   if(q.value.trim().length>1)[...faq.querySelectorAll('details')].slice(0,6).forEach((_,i)=>Sfx.play('hat',{vol:.25,pitch:1+i*.06,jitter:0,delay:i*.045}));
 });render();
@@ -178,8 +177,7 @@ document.getElementById('send').onclick=async()=>{
   const w=who.value.trim(),m=msg.value.trim();
   document.getElementById('whoErr').textContent=w?'':'Add your Discord username so we know who to answer.';
   document.getElementById('msgErr').textContent=m?'':'Write your message first.';
-  const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad')}};
-  flag(who,!w);flag(msg,!m);
+  if(!w)replay(who,'bad');if(!m)replay(msg,'bad');
   if(!w||!m){Sfx.play('villager_no',{vol:.5});return} // the box shakes, the villager says no
   Sfx.play('bundle',{vol:.6});
   const text='From '+w+':\n'+m;

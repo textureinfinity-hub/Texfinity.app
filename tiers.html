@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DgnVuOsMGdR6dUTJvraf44EHcuROhGMnQTeaNPIG3ko='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JuqOLShjZAoPpI1/8abyiyjYwQtfA2aAkvqiAV02WjA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free and Pro · Texfinity</title>
@@ -27,7 +27,7 @@
 <style>
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
 .plan{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
-.plan.pro{border-color:rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.10),transparent 55%),var(--panel)}
+.plan.pro{border-color:rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.10),transparent 55%),var(--panel);transition:translate .35s cubic-bezier(.23,1,.32,1),scale .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
 .plan .tier{font-size:12px;letter-spacing:.08em;color:var(--dim)}
 .plan.pro .tier{color:var(--em)}
 .plan h2{font-size:34px;font-weight:400}
@@ -53,7 +53,6 @@
 .lvl small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
 
 /* the Pro card rises and a shine sweeps across it on hover (translate/scale, so it never fights the entrance animation) */
-.plan.pro{transition:translate .35s cubic-bezier(.23,1,.32,1),scale .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
 .plan.pro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);transform:translateX(-120%)}
 .plan.pro:hover{translate:0 -6px;scale:1.015;box-shadow:0 20px 40px -14px rgba(185,140,255,.45)}
 .plan.pro:hover::after{transform:translateX(120%);transition:transform .8s cubic-bezier(.23,1,.32,1)}
@@ -112,7 +111,7 @@
 
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=be021a36"></script>
+<script src="/site.js?v=9c2caf20"></script>
 <script>
 // the Free vs Pro list: [name, note, in Free, in Pro], or ['g', group title]
 const ROWS=[
@@ -152,7 +151,7 @@ add.onclick=()=>{
   if(add.dataset.go){Sfx.play('click',{vol:.5});Sfx.play('toast_out',{vol:.4});location.href='/store';return}
   Cart.add('pro');syncBtn();
   Sfx.play('orb',{vol:.5});Sfx.play('levelup',{vol:.4,delay:.25}); // picking up XP, then the "Level up" pop-up
-  lvl.classList.remove('show');void lvl.offsetWidth;lvl.classList.add('show');clearTimeout(lt);lt=setTimeout(()=>lvl.classList.remove('show'),2600);
+  replay(lvl,'show');clearTimeout(lt);lt=setTimeout(()=>lvl.classList.remove('show'),2600);
 };
 syncBtn();
 </script>

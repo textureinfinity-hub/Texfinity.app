@@ -31,6 +31,8 @@ window.Sfx=(function(){
 // a hover that makes a sound: once per hover, mouse and trackpad only (not taps), after the first click
 window.sfxHover=(el,name,vol)=>{if(el&&matchMedia('(hover: hover) and (pointer: fine)').matches)el.addEventListener('mouseenter',()=>Sfx.play(name,{vol,ifUnlocked:true}))};
 Sfx.preload(['click','toast_out']);
+// play a CSS animation class again from the start, even if it is still on
+window.replay=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)};
 
 (function(){
   // the real knot logo (outline from knot-path.js)

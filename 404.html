@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7ZvrOLwW9F1jfYcNHcr1l1kQPF0+4sJoduNixEWJcFc=' 'sha256-6nqw4y4e3obwAEyXD6F499oBKuHRAYFlWSYmysINw48='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7ZvrOLwW9F1jfYcNHcr1l1kQPF0+4sJoduNixEWJcFc=' 'sha256-36ftQjc0Be0NHhKg4Xgq5un5Mu77vn9jWSsmrXwbUP8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missing texture · Texfinity</title>
@@ -64,11 +64,11 @@ h1{font-size:clamp(22px,3vw,30px);font-weight:400;margin:12px 0 10px}
 
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=be021a36"></script>
+<script src="/site.js?v=9c2caf20"></script>
 <script>
 (function(){
   const st=document.querySelector('.stage'),code=document.querySelector('.code');
-  const glitch=()=>[st,code].forEach(el=>{el.classList.remove('glitch');void el.offsetWidth;el.classList.add('glitch')});
+  const glitch=()=>[st,code].forEach(el=>replay(el,'glitch'));
   // glitch every 2.6 to 4.5 seconds
   (function next(){setTimeout(()=>{glitch();next()},2600+Math.random()*1900)})();
   // poke the block and it glitches with an Enderman teleport (the automatic glitches stay silent)

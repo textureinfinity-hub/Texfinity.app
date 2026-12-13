@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VyoZe1WlGm6K9R9lheqXlMmM3b975V2vDQClfkDTkNQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wPpH01XzmBH3m6epq6CTeJP7Gn8KGUyPSUknktUZJ6g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Store · Texfinity</title>
@@ -27,7 +27,7 @@
 <style>
 .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:40px;align-items:start}
 .card{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:24px}
-.product{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;border-color:rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.10),transparent 55%),var(--panel)}
+.product{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;border-color:rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.10),transparent 55%),var(--panel);position:relative;overflow:hidden;transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
 .art{aspect-ratio:1;border-radius:16px;background:#0b0b0f;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .art svg{width:120%;filter:drop-shadow(0 0 14px rgba(255,255,255,.35))}
 .product .tier{font-size:12px;letter-spacing:.08em;color:var(--em)}
@@ -70,7 +70,6 @@ input.bad{border-color:rgba(255,90,79,.7);animation:shake .4s cubic-bezier(.36,.
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .err:empty{opacity:0;transform:translateY(-4px)}
 /* the Pro card: a shine sweeps across it on hover */
-.product{position:relative;overflow:hidden;transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
 .product::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);transform:translateX(-120%)}
 .product:hover{translate:0 -4px;box-shadow:0 20px 40px -14px rgba(185,140,255,.4)}
 .product:hover::after{transform:translateX(120%);transition:transform .8s cubic-bezier(.23,1,.32,1)}
@@ -161,7 +160,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
       </div>
       <div id="next" hidden>
         <ol class="next">
-          <li><b>Finish paying on Ko-fi</b><span>In the tab that just opened: <b class="kTotal">€20</b> or more, with the email below. Didn't open? <button type="button" class="linkish" id="kofiAgain">Open Ko-fi again</button></span></li>
+          <li><b>Finish paying on Ko-fi</b><span>In the tab that just opened: <b>€20</b> or more, with the email below. Didn't open? <button type="button" class="linkish" id="kofiAgain">Open Ko-fi again</button></span></li>
           <li><b>Check your email</b><span>Within a minute you get "Your Texfinity Pro is active" with your license key.</span></li>
           <li><b>Open Texfinity</b><span>Log in (or sign up) with the email below. Pro unlocks by itself, no restart needed.</span></li>
         </ol>
@@ -178,7 +177,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
 <dialog class="kofi" id="kofi" aria-labelledby="kofiTitle">
   <h2 id="kofiTitle">How paying works</h2>
   <ol class="next">
-    <li><b>Pay on Ko-fi</b><span>Ko-fi opens in a new tab. Send <b class="kTotal">€20</b> or more; nothing is charged on this site.</span></li>
+    <li><b>Pay on Ko-fi</b><span>Ko-fi opens in a new tab. Send <b>€20</b> or more; nothing is charged on this site.</span></li>
     <li><b>Use this email on Ko-fi</b><span><b id="kEmail"></b>. Pro is unlocked for the email Ko-fi receives, so it has to match your Texfinity login.</span></li>
     <li><b>Pro unlocks automatically</b><span>Within a minute: you get an email with your license key, and Texfinity unlocks when you're logged in with that email.</span></li>
     <li><b>The Pro role on Discord</b><span id="kRole"></span></li>
@@ -191,10 +190,11 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
 
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=be021a36"></script>
+<script src="/site.js?v=9c2caf20"></script>
 <script>
 const items=document.getElementById('items'),total=document.getElementById('total'),add=document.getElementById('addPro');
 const KNOT='<svg viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="'+window.KNOT_D+'"/></svg>';
+const PRICE=20;
 // count the total up or down to its new value, with a little bump at the end
 let shown=null,countSfx=false; // countSfx: this count comes from pressing Add, so it ticks and levels up
 function countTo(v){
@@ -203,14 +203,14 @@ function countTo(v){
   const sfx=countSfx;countSfx=false;let last=from;
   (function f(now){const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3),cur=Math.round(from+(v-from)*e);total.textContent='€'+cur;
     if(sfx&&cur-last>=4){last=cur;Sfx.play('hat',{vol:.18,pitch:1+cur/30,jitter:0})}
-    if(p<1)requestAnimationFrame(f);else{total.classList.remove('bump');void total.offsetWidth;total.classList.add('bump');if(sfx)Sfx.play('levelup',{vol:.4})}})(t0);
+    if(p<1)requestAnimationFrame(f);else{replay(total,'bump');if(sfx)Sfx.play('levelup',{vol:.4})}})(t0);
 }
 function render(){
   const inCart=Cart.has('pro');
   items.innerHTML=inCart
-    ?'<div class="item"><div class="mini">'+KNOT+'</div><div>Texfinity Pro<small>One payment · yours for good</small></div><div style="text-align:right">€20<br><button class="rm" id="rm">Remove</button></div></div>'
+    ?'<div class="item"><div class="mini">'+KNOT+'</div><div>Texfinity Pro<small>One payment · yours for good</small></div><div style="text-align:right">€'+PRICE+'<br><button class="rm" id="rm">Remove</button></div></div>'
     :'<div class="empty"><b>Your cart is empty</b>Add Pro to unlock everything.</div>';
-  countTo(inCart?20:0);
+  countTo(inCart?PRICE:0);
   add.textContent=inCart?'In your cart':'Add to cart';add.disabled=inCart;
   syncPay();
   if(!inCart)showStage('details');
@@ -224,7 +224,6 @@ add.onclick=()=>{Sfx.play('orb',{vol:.5});countSfx=true;Cart.add('pro');render()
 const KOFI_URL='https://ko-fi.com/texfinity';
 const PRO_API=['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8787':'https://api.texfinity.app';
 const DISCORD_NAME=/^(?!.*\.\.)[a-z0-9_.]{2,32}$/;
-const PRICE=20;
 const EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const DISCORD_HINT='Use your Discord username (under your name in Discord, like efou_), not your display name.';
 const $=id=>document.getElementById(id);
@@ -233,7 +232,7 @@ const discordName=()=>dc.value.trim().replace(/^@/,'').toLowerCase();
 let payEmail='',payDiscord='',discordSaved=false,busy=false;
 function syncPay(){pay.disabled=busy||!Cart.has('pro');pay.textContent=busy?'One moment…':'Pay with Ko-fi'}
 // a wrong entry shakes its box (restarted each time, so it shakes again on every try) and the villager says no
-const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad');Sfx.play('villager_no',{vol:.5})}};
+const flag=(el,bad)=>{if(!bad){el.classList.remove('bad');return}replay(el,'bad');Sfx.play('villager_no',{vol:.5})};
 const fail=(el,box,msg)=>{box.textContent=msg;flag(el,true);el.focus()};
 email.addEventListener('blur',()=>{const v=email.value.trim(),bad=!!v&&!EMAIL.test(v);err.textContent=bad?'That email doesn’t look right.':'';flag(email,bad)});
 email.addEventListener('input',()=>{err.textContent='';flag(email,false)});
