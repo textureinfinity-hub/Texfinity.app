@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-ZXs0F2Z03jwvqtMPkvYHt1jGmRg6yC5s29fuyiHVsM8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-51R450GeogS93EMnXXKHBAjdYJYYbXqtOsY+2J09kls=' 'sha256-FgpWo4dmfbaBbPmvUJXqgI33f/X9VKAJ4mpeRyX7tW0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Texfinity: the Minecraft texture pack maker</title>
@@ -513,100 +513,9 @@ nav{view-transition-name:site-nav}
 <footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span class="flinks"><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=be021a36"></script>
 <script>
-// seeded random numbers, so the stars are in the same places on every visit
-const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
-// the paint window's colour swatches: grass and dirt
-const G=['#5da83a','#4f9a31','#6cbf45','#59a636'],D=['#866043','#79553a','#6b4a32','#93694a'];
-// real vanilla Minecraft textures
-const png=n=>'url(/vanilla/'+n+'.png)';
-// the hero block: a fully charged respawn anchor (sides at charge 4), with its glowing top playing its animation
-const faces=document.querySelectorAll('#cube .face');
-faces.forEach((f,i)=>{
-  if(i==2){f.classList.add('anchor-top');f.style.backgroundImage=png('respawn_anchor_top')} // 32-frame strip, played by CSS
-  else f.style.backgroundImage=png(i==5?'respawn_anchor_bottom':'respawn_anchor_side4');
-});
-document.querySelectorAll('#mini .face').forEach(f=>f.style.backgroundImage=png('diamond_ore'));
-document.getElementById('art').style.backgroundImage=png('grass_block_side');
-document.getElementById('art2').style.backgroundImage=png('amethyst_block');
-// the makers' real Minecraft heads: face (8×8 at 8,8) plus the hat layer on top (8×8 at 40,8) from each skin
-// (playerHead comes from /site.js: CSS-only cropping, so it works even when opened from the folder)
-playerHead(document.getElementById('avA'),'/skins/imefou.png');  // Efou: Minecraft player imefou
-playerHead(document.getElementById('avB'),'/skins/2potter.png'); // Potter: Minecraft player 2potter
-// sounds: the heads nod with a villager's happy "hm!"
-// (guarded: sounds are extra, so a missing or old site.js can never stop the page, like the death screen, from working)
-if(window.Sfx){document.querySelectorAll('.duo div').forEach(d=>sfxHover(d,'villager_yes',.35));Sfx.preload(['respawn','chest_open','chest_close','villager_yes'])}
-document.getElementById('sw').innerHTML=G.concat(D).map(c=>'<i style="background:'+c+'"></i>').join('');
-// effects: the game's own animated textures, played frame by frame at their real speed
-// [file, frames, frametime in game ticks] read from each .png.mcmeta (1 tick = 50 ms)
-const FX=[["water_still",32,2],["lava_still",20,2],["magma",3,8],["sea_lantern",5,5],["fire_0",32,1],["soul_fire_0",32,1],["nether_portal",32,1],["respawn_anchor_top",32,1],["kelp",20,2],["campfire_fire",8,2],["command_block_front",4,10],["sculk",4,20],["warped_stem",5,10],["crimson_stem",5,10],["sculk_catalyst_top_bloom",8,1]];
-const fxBox=document.getElementById('fx');
-const fxTiles=FX.map(([n,frames,ft])=>{const t=document.createElement('i');t.title=n.replace(/_/g,' ');t.style.cssText='background-image:'+png(n)+';background-size:100% '+frames*100+'%;background-color:#0d0d12';if(n=='water_still'){t.style.backgroundColor='#3f76e4';t.style.backgroundBlendMode='multiply'}fxBox.appendChild(t);return {t,frames,ms:ft*50,f:0,last:0}});
-(function step(now){for(const x of fxTiles){if(now-x.last>=x.ms){x.f=(x.f+1)%x.frames;x.last=now;x.t.style.backgroundPosition='0 '+(x.frames>1?x.f/(x.frames-1)*100:0)+'%'}}requestAnimationFrame(step)})(0);
-// sky: vanilla sun, moon and clouds over a sunset gradient
-const sky=document.getElementById('sky');
-sky.innerHTML='<b class="sun" style="background-image:'+png('sun')+'"></b><b class="moon" style="background-image:'+png('full_moon')+'"></b><b class="clouds" style="background-image:'+png('clouds')+'"></b>';
-for(let i=0;i<30;i++){const s=document.createElement('i');s.style.left=rnd()*100+'%';s.style.top=rnd()*40+'%';s.style.animationDelay=-rnd()*3+'s';sky.appendChild(s)}
-document.getElementById('wave').innerHTML=Array.from({length:28},(_,i)=>'<i style="--i:'+i+';height:'+(20+Math.abs(Math.sin(i*.6))*90)+'px"></i>').join('');
-
-// headline: split into words, so they can blur in one by one
-(function(){const h=document.getElementById('h1');let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(h)})();
-
-// drag to turn the hero block, eases back to an idle spin
-(function(){const c=document.getElementById('cube');let ry=38,rx=-24,vy=.15,drag=false,lx=0,ly=0;
-const stage=document.getElementById('stage');
-stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-lx)*.4;ry+=vy;rx=Math.max(-60,Math.min(20,rx-(e.clientY-ly)*.3));lx=e.clientX;ly=e.clientY});
-stage.addEventListener('pointerup',()=>drag=false);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-(function f(){if(!drag){vy+=(.15-vy)*.04;ry+=reduce?0:vy;rx+=(-24-rx)*.03}c.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';requestAnimationFrame(f)})();})();
-
-// manifesto words
-const m=document.getElementById('mani');const words=m.textContent.split(' ');const hl=['paint,','animate,','model,','test','ship,'];
-m.innerHTML=words.map(w=>'<span class="mw'+(hl.includes(w)?' hl':'')+'">'+w+'</span>').join(' ');
-const mws=[...m.querySelectorAll('.mw')];const manSec=document.querySelector('.manifesto');
-const mats=[...document.querySelectorAll('#mats div')];
-
-function onScroll(){
-  const vh=innerHeight;
-  // frame 0.95 -> 1
-  const fr=document.getElementById('frame').getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,(vh-fr.top)/(vh*.8)));document.getElementById('frame').style.setProperty('--s',(.95+.05*p).toFixed(4));
-  // manifesto
-  const r=manSec.getBoundingClientRect();const mp=Math.min(1,Math.max(0,-r.top/(r.height-vh)));const n=Math.round(mp*mws.length*1.1);
-  mws.forEach((w,i)=>w.classList.toggle('on',i<n));
-  // plugin list cycles with scroll
-  const mr=document.getElementById('mats').getBoundingClientRect();const k=Math.floor(Math.max(0,(vh-mr.top))/90)%mats.length;mats.forEach((d,i)=>d.classList.toggle('on',i===k));
-}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-// reveals
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-// (review cards list five transitions: only the reveal ones wait, so the hover lift answers at once)
-document.querySelectorAll('.rv').forEach((el,i)=>{const d=(i%3)*80+'ms';el.style.transitionDelay=el.classList.contains('q')?d+','+d+',0s,0s,0s':d;io.observe(el)});
-
-// paint window: a pencil paints purple pixels onto the grass block, then the texture resets and it starts again
-(function(){
-  const art=document.getElementById('art'),cv=art.parentElement,pen=document.createElement('div');pen.className='pencil';cv.appendChild(pen);
-  for(let i=0;i<256;i++)art.appendChild(document.createElement('i'));
-  const cells=[...art.children],path=[];
-  for(let x=3;x<13;x++)path.push(4*16+x);for(let y=5;y<11;y++)path.push(y*16+12);for(let x=11;x>=3;x--)path.push(10*16+x);
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let k=0,timer=null,visible=false;
-  function step(){
-    if(!visible){timer=null;pen.classList.remove('on');return}
-    if(k>=path.length){pen.classList.remove('on');timer=setTimeout(()=>{cells.forEach(c=>c.style.background='');k=0;step()},1400);return}
-    const n=path[k++],c=cells[n],r=c.getBoundingClientRect(),b=cv.getBoundingClientRect();
-    pen.style.translate=(r.left-b.left+r.width/2)+'px '+(r.top-b.top-14)+'px';pen.classList.add('on');
-    pen.classList.remove('tap');void pen.offsetWidth;pen.classList.add('tap');
-    setTimeout(()=>{c.style.background=['#b98cff','#9b6be8','#d4b8ff'][n%3]},120);
-    timer=setTimeout(step,170);
-  }
-  if(!reduce)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!timer)step()}).observe(cv);
-})();
-
 // death screen: Respawn unlocks after a second, like the game
+// (its own script, before site.js, so nothing else on the page can stop Respawn from working)
 (function(){
   const b=document.body,r=document.getElementById('respawn');
   scrollTo(0,0);
@@ -696,6 +605,100 @@ document.querySelectorAll('.rv').forEach((el,i)=>{const d=(i%3)*80+'ms';el.style
   let seen=false;try{seen=sessionStorage.getItem('tfm_respawned')==='1'}catch{}
   if(seen){wake();finish();if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}}
 })();
+</script>
+<script src="/site.js?v=be021a36"></script>
+<script>
+// seeded random numbers, so the stars are in the same places on every visit
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+// the paint window's colour swatches: grass and dirt
+const G=['#5da83a','#4f9a31','#6cbf45','#59a636'],D=['#866043','#79553a','#6b4a32','#93694a'];
+// real vanilla Minecraft textures
+const png=n=>'url(/vanilla/'+n+'.png)';
+// the hero block: a fully charged respawn anchor (sides at charge 4), with its glowing top playing its animation
+const faces=document.querySelectorAll('#cube .face');
+faces.forEach((f,i)=>{
+  if(i==2){f.classList.add('anchor-top');f.style.backgroundImage=png('respawn_anchor_top')} // 32-frame strip, played by CSS
+  else f.style.backgroundImage=png(i==5?'respawn_anchor_bottom':'respawn_anchor_side4');
+});
+document.querySelectorAll('#mini .face').forEach(f=>f.style.backgroundImage=png('diamond_ore'));
+document.getElementById('art').style.backgroundImage=png('grass_block_side');
+document.getElementById('art2').style.backgroundImage=png('amethyst_block');
+// the makers' real Minecraft heads: face (8×8 at 8,8) plus the hat layer on top (8×8 at 40,8) from each skin
+// (playerHead comes from /site.js: CSS-only cropping, so it works even when opened from the folder)
+playerHead(document.getElementById('avA'),'/skins/imefou.png');  // Efou: Minecraft player imefou
+playerHead(document.getElementById('avB'),'/skins/2potter.png'); // Potter: Minecraft player 2potter
+// sounds: the heads nod with a villager's happy "hm!"
+document.querySelectorAll('.duo div').forEach(d=>sfxHover(d,'villager_yes',.35));
+Sfx.preload(['respawn','chest_open','chest_close','villager_yes']);
+document.getElementById('sw').innerHTML=G.concat(D).map(c=>'<i style="background:'+c+'"></i>').join('');
+// effects: the game's own animated textures, played frame by frame at their real speed
+// [file, frames, frametime in game ticks] read from each .png.mcmeta (1 tick = 50 ms)
+const FX=[["water_still",32,2],["lava_still",20,2],["magma",3,8],["sea_lantern",5,5],["fire_0",32,1],["soul_fire_0",32,1],["nether_portal",32,1],["respawn_anchor_top",32,1],["kelp",20,2],["campfire_fire",8,2],["command_block_front",4,10],["sculk",4,20],["warped_stem",5,10],["crimson_stem",5,10],["sculk_catalyst_top_bloom",8,1]];
+const fxBox=document.getElementById('fx');
+const fxTiles=FX.map(([n,frames,ft])=>{const t=document.createElement('i');t.title=n.replace(/_/g,' ');t.style.cssText='background-image:'+png(n)+';background-size:100% '+frames*100+'%;background-color:#0d0d12';if(n=='water_still'){t.style.backgroundColor='#3f76e4';t.style.backgroundBlendMode='multiply'}fxBox.appendChild(t);return {t,frames,ms:ft*50,f:0,last:0}});
+(function step(now){for(const x of fxTiles){if(now-x.last>=x.ms){x.f=(x.f+1)%x.frames;x.last=now;x.t.style.backgroundPosition='0 '+(x.frames>1?x.f/(x.frames-1)*100:0)+'%'}}requestAnimationFrame(step)})(0);
+// sky: vanilla sun, moon and clouds over a sunset gradient
+const sky=document.getElementById('sky');
+sky.innerHTML='<b class="sun" style="background-image:'+png('sun')+'"></b><b class="moon" style="background-image:'+png('full_moon')+'"></b><b class="clouds" style="background-image:'+png('clouds')+'"></b>';
+for(let i=0;i<30;i++){const s=document.createElement('i');s.style.left=rnd()*100+'%';s.style.top=rnd()*40+'%';s.style.animationDelay=-rnd()*3+'s';sky.appendChild(s)}
+document.getElementById('wave').innerHTML=Array.from({length:28},(_,i)=>'<i style="--i:'+i+';height:'+(20+Math.abs(Math.sin(i*.6))*90)+'px"></i>').join('');
+
+// headline: split into words, so they can blur in one by one
+(function(){const h=document.getElementById('h1');let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(h)})();
+
+// drag to turn the hero block, eases back to an idle spin
+(function(){const c=document.getElementById('cube');let ry=38,rx=-24,vy=.15,drag=false,lx=0,ly=0;
+const stage=document.getElementById('stage');
+stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-lx)*.4;ry+=vy;rx=Math.max(-60,Math.min(20,rx-(e.clientY-ly)*.3));lx=e.clientX;ly=e.clientY});
+stage.addEventListener('pointerup',()=>drag=false);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function f(){if(!drag){vy+=(.15-vy)*.04;ry+=reduce?0:vy;rx+=(-24-rx)*.03}c.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';requestAnimationFrame(f)})();})();
+
+// manifesto words
+const m=document.getElementById('mani');const words=m.textContent.split(' ');const hl=['paint,','animate,','model,','test','ship,'];
+m.innerHTML=words.map(w=>'<span class="mw'+(hl.includes(w)?' hl':'')+'">'+w+'</span>').join(' ');
+const mws=[...m.querySelectorAll('.mw')];const manSec=document.querySelector('.manifesto');
+const mats=[...document.querySelectorAll('#mats div')];
+
+function onScroll(){
+  const vh=innerHeight;
+  // frame 0.95 -> 1
+  const fr=document.getElementById('frame').getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,(vh-fr.top)/(vh*.8)));document.getElementById('frame').style.setProperty('--s',(.95+.05*p).toFixed(4));
+  // manifesto
+  const r=manSec.getBoundingClientRect();const mp=Math.min(1,Math.max(0,-r.top/(r.height-vh)));const n=Math.round(mp*mws.length*1.1);
+  mws.forEach((w,i)=>w.classList.toggle('on',i<n));
+  // plugin list cycles with scroll
+  const mr=document.getElementById('mats').getBoundingClientRect();const k=Math.floor(Math.max(0,(vh-mr.top))/90)%mats.length;mats.forEach((d,i)=>d.classList.toggle('on',i===k));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+// (review cards list five transitions: only the reveal ones wait, so the hover lift answers at once)
+document.querySelectorAll('.rv').forEach((el,i)=>{const d=(i%3)*80+'ms';el.style.transitionDelay=el.classList.contains('q')?d+','+d+',0s,0s,0s':d;io.observe(el)});
+
+// paint window: a pencil paints purple pixels onto the grass block, then the texture resets and it starts again
+(function(){
+  const art=document.getElementById('art'),cv=art.parentElement,pen=document.createElement('div');pen.className='pencil';cv.appendChild(pen);
+  for(let i=0;i<256;i++)art.appendChild(document.createElement('i'));
+  const cells=[...art.children],path=[];
+  for(let x=3;x<13;x++)path.push(4*16+x);for(let y=5;y<11;y++)path.push(y*16+12);for(let x=11;x>=3;x--)path.push(10*16+x);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let k=0,timer=null,visible=false;
+  function step(){
+    if(!visible){timer=null;pen.classList.remove('on');return}
+    if(k>=path.length){pen.classList.remove('on');timer=setTimeout(()=>{cells.forEach(c=>c.style.background='');k=0;step()},1400);return}
+    const n=path[k++],c=cells[n],r=c.getBoundingClientRect(),b=cv.getBoundingClientRect();
+    pen.style.translate=(r.left-b.left+r.width/2)+'px '+(r.top-b.top-14)+'px';pen.classList.add('on');
+    pen.classList.remove('tap');void pen.offsetWidth;pen.classList.add('tap');
+    setTimeout(()=>{c.style.background=['#b98cff','#9b6be8','#d4b8ff'][n%3]},120);
+    timer=setTimeout(step,170);
+  }
+  if(!reduce)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!timer)step()}).observe(cv);
+})();
+
 </script>
 </body>
 </html>

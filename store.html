@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nXRV0GUfZOJKkdD/GlQIBnpln2KxAx8Jzrqc8LGzjAw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VyoZe1WlGm6K9R9lheqXlMmM3b975V2vDQClfkDTkNQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Store · Texfinity</title>
@@ -212,7 +212,7 @@ function render(){
     :'<div class="empty"><b>Your cart is empty</b>Add Pro to unlock everything.</div>';
   countTo(inCart?20:0);
   add.textContent=inCart?'In your cart':'Add to cart';add.disabled=inCart;
-  pay.disabled=!inCart;
+  syncPay();
   if(!inCart)showStage('details');
   const rm=document.getElementById('rm');if(rm)rm.onclick=()=>{Cart.remove('pro');render()};
 }
@@ -230,7 +230,8 @@ const DISCORD_HINT='Use your Discord username (under your name in Discord, like 
 const $=id=>document.getElementById(id);
 const pay=$('pay'),email=$('email'),err=$('err'),dc=$('discord'),dErr=$('dErr'),dlg=$('kofi');
 const discordName=()=>dc.value.trim().replace(/^@/,'').toLowerCase();
-let payEmail='',payDiscord='',discordSaved=false;
+let payEmail='',payDiscord='',discordSaved=false,busy=false;
+function syncPay(){pay.disabled=busy||!Cart.has('pro');pay.textContent=busy?'One moment…':'Pay with Ko-fi'}
 // a wrong entry shakes its box (restarted each time, so it shakes again on every try) and the villager says no
 const flag=(el,bad)=>{el.classList.remove('bad');if(bad){void el.offsetWidth;el.classList.add('bad');Sfx.play('villager_no',{vol:.5})}};
 const fail=(el,box,msg)=>{box.textContent=msg;flag(el,true);el.focus()};
@@ -254,14 +255,16 @@ pay.onclick=async()=>{
   if(!EMAIL.test(payEmail))return fail(email,err,'Enter the email you use (or will use) to log in to Texfinity.');
   if(!payDiscord)return fail(dc,dErr,'Enter your Discord username so our bot can give you the Pro role.');
   if(!DISCORD_NAME.test(payDiscord))return fail(dc,dErr,DISCORD_HINT);
-  pay.disabled=true;pay.textContent='One moment…';discordSaved=false;
+  busy=true;syncPay();discordSaved=false;let refused='';
   try{
     const r=await fetch(PRO_API+'/pro-discord',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:payEmail,discord:payDiscord})});
     const d=await r.json().catch(()=>({}));
-    if(r.status===400&&d.error){pay.disabled=false;pay.textContent='Pay with Ko-fi';return fail(dc,dErr,d.error)}
+    if(r.status===400&&d.error)refused=d.error;
     discordSaved=r.ok;
   }catch{/* server unreachable: paying still works, the role then comes from a ticket */}
-  pay.disabled=false;pay.textContent='Pay with Ko-fi';
+  busy=false;syncPay();
+  if(!Cart.has('pro'))return; // Pro was removed while we waited
+  if(refused)return fail(dc,dErr,refused);
   $('kEmail').textContent=payEmail;
   $('kRole').textContent=discordSaved?'Our bot gives it to @'+payDiscord+' automatically. Not in discord.gg/texfinity yet? Join any time in the next 30 days and you get it within 10 minutes.'
     :'Open a ticket on discord.gg/texfinity. It’s also where to go if anything goes wrong.';
