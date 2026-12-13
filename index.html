@@ -89,6 +89,9 @@ nav b svg{opacity:0} /* the knot loader lands here and becomes the logo */
 .sub b{color:var(--fg);font-weight:600}
 
 .cta-box{position:relative;z-index:2;margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;opacity:0;animation:wIn .9s var(--out-expo) 1.85s forwards}
+/* phones and tablets can't run the installer */
+.cta-box .pc{display:none;margin-top:6px;flex-basis:100%;text-align:center;font-size:16px;color:var(--fg)}
+@media (hover:none) and (pointer:coarse){.cta-box .pc{display:block}}
 .note{position:relative;z-index:2;margin-top:14px;font-size:12px;color:var(--dim);display:flex;gap:8px;align-items:center;opacity:0;animation:wIn .9s var(--out-expo) 2s forwards}
 .note i{width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 0 0 rgba(185,140,255,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(185,140,255,0)}100%{box-shadow:0 0 0 0 rgba(185,140,255,0)}}
@@ -134,7 +137,7 @@ section{position:relative;padding:120px 24px}
 .card h3 a:focus-visible{outline:none}.card h3 a:focus-visible::after{outline:2px solid #fff;outline-offset:-2px}
 .card:has(h3 a):hover{transform:scale(1.02);filter:brightness(1.1);border-color:rgba(255,255,255,.16)}
 .card.s2{grid-column:span 2}.card.s4{grid-column:span 4}
-.card .tagf{font-size:11px;letter-spacing:.1em;color:var(--dim);margin-bottom:10px}
+.card .tagf{font-size:20px;line-height:1;color:var(--dim);margin-bottom:10px}
 .card .tagf.pro{color:var(--em)}
 .card h3{text-wrap:balance;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .card h3 span{color:var(--dim)}
@@ -213,7 +216,8 @@ section{position:relative;padding:120px 24px}
 
 /* final */
 .final{text-align:center;padding:60px 24px 100px;background:radial-gradient(60% 50% at 50% 100%,rgba(185,140,255,.12),transparent)}
-.final .cta-box{margin:28px auto 0;opacity:1;animation:none}
+.final .cta-box,#features .cta-box{margin:28px auto 0;opacity:1;animation:none}
+#features .cta-box{margin-top:56px}
 .faq details p a,.ask a{color:var(--em)}
 .ask{margin-top:22px;font-size:14px;color:var(--dim)}
 
@@ -332,11 +336,12 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
     <div class="hint mono">Drag to turn the block</div>
   </div>
 
-  <h1 class="h1" id="h1" tabindex="-1">The Minecraft texture pack maker that <span class="em">never runs out</span> of ideas.</h1>
-  <p class="sub">Paint, animate, model in 3D, make skies and sounds.<br><b>Texfinity is one Windows app that ships a finished pack.</b></p>
+  <h1 class="h1" id="h1" tabindex="-1">The Minecraft texture pack maker that replaces <span class="em">five programs</span>.</h1>
+  <p class="sub"><b>Paint and export for free.</b><br>Pro adds effects, 3D models, skies&nbsp;and&nbsp;sounds.</p>
   <div class="cta-box">
     <a class="btn main" href="/download">Download free</a>
     <a class="btn ghost" href="/tiers">See Pro, €20 once</a>
+    <p class="pc">Open texfinity.app on your PC</p>
   </div>
   <div class="note"><i></i>Free paint editor · Windows 10/11 · One-click install</div>
 </header>
@@ -359,7 +364,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
 
 <!-- MANIFESTO: words light up as you scroll -->
 <section class="manifesto">
-  <div class="sticky"><p id="mani">Making a texture pack used to mean five programs, a folder full of PNGs and a lot of guessing. So we built one app where you paint, animate, model, test and ship, and see it in the game the whole time.</p></div>
+  <div class="sticky"><p id="mani">Making a texture pack used to mean five programs, a folder full of PNGs and a lot of guessing. So we built one app where you paint, animate, model, test and ship, and see how it looks in game as you go.</p></div>
 </section>
 
 <!-- FEATURE CARDS -->
@@ -371,7 +376,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
         <div class="vis"><div class="art" id="art2" style="width:180px;height:180px;image-rendering:pixelated;background-size:100% 100%;border-radius:8px"></div></div></div>
       <div class="card rv"><div class="tagf pro">PRO</div><h3><a href="/features#f0">130 animated effects.</a> <span>Shimmer, flow, pulse. One click.</span></h3>
         <div class="vis"><div class="fx" id="fx"></div></div></div>
-      <div class="card s2 rv"><div class="tagf pro">PRO</div><h3><a href="/features#f1">3D models.</a> <span>Turn any block in 3D.</span></h3>
+      <div class="card s2 rv"><div class="tagf pro">PRO</div><h3><a href="/features#f1">3D model editor.</a> <span>Turn flat items into real 3D models.</span></h3>
         <div class="vis"><div class="mini" id="mini">
           <div class="face f-front" style="transform:translateZ(55px)"></div><div class="face f-right" style="transform:rotateY(90deg) translateZ(55px)"></div><div class="face f-top" style="transform:rotateX(90deg) translateZ(55px)"></div>
           <div class="face f-back" style="transform:rotateY(180deg) translateZ(55px)"></div><div class="face f-left" style="transform:rotateY(-90deg) translateZ(55px)"></div>
@@ -390,6 +395,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
       <div class="card s2 rv"><div class="tagf">FREE</div><h3>Test in game. <span>Opens Minecraft with your pack loaded.</span></h3>
         <div class="vis"><div class="tig"><div class="big2"><span class="tri">▶</span>Play</div><div class="rl">Reloading pack… F3+T</div><div class="bar2"><i></i></div></div></div></div>
     </div>
+    <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="/tiers">See Pro, €20 once</a><p class="pc">Open texfinity.app on your PC</p></div>
   </div>
 </section>
 
@@ -425,7 +431,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
 
 <section class="final" id="join">
   <h2 class="big rv">Your next pack<br><span>starts here.</span></h2>
-  <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="/tiers">See Pro, €20 once</a></div>
+  <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="/tiers">See Pro, €20 once</a><p class="pc">Open texfinity.app on your PC</p></div>
   <p class="ask">Questions first? <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a></p>
 </section>
 </main>
