@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wPpH01XzmBH3m6epq6CTeJP7Gn8KGUyPSUknktUZJ6g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com http://localhost:8787; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Store · Texfinity</title>
@@ -191,99 +191,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
 
 <script src="/knot-path.js?v=95220919"></script>
 <script src="/site.js?v=9c2caf20"></script>
-<script>
-const items=document.getElementById('items'),total=document.getElementById('total'),add=document.getElementById('addPro');
-const KNOT='<svg viewBox="140 730 1720 520" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="'+window.KNOT_D+'"/></svg>';
-const PRICE=20;
-// count the total up or down to its new value, with a little bump at the end
-let shown=null,countSfx=false; // countSfx: this count comes from pressing Add, so it ticks and levels up
-function countTo(v){
-  if(shown===null||matchMedia('(prefers-reduced-motion: reduce)').matches){shown=v;total.textContent='€'+v;return}
-  if(v===shown)return;const from=shown,t0=performance.now();shown=v;
-  const sfx=countSfx;countSfx=false;let last=from;
-  (function f(now){const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3),cur=Math.round(from+(v-from)*e);total.textContent='€'+cur;
-    if(sfx&&cur-last>=4){last=cur;Sfx.play('hat',{vol:.18,pitch:1+cur/30,jitter:0})}
-    if(p<1)requestAnimationFrame(f);else{replay(total,'bump');if(sfx)Sfx.play('levelup',{vol:.4})}})(t0);
-}
-function render(){
-  const inCart=Cart.has('pro');
-  items.innerHTML=inCart
-    ?'<div class="item"><div class="mini">'+KNOT+'</div><div>Texfinity Pro<small>One payment · yours for good</small></div><div style="text-align:right">€'+PRICE+'<br><button class="rm" id="rm">Remove</button></div></div>'
-    :'<div class="empty"><b>Your cart is empty</b>Add Pro to unlock everything.</div>';
-  countTo(inCart?PRICE:0);
-  add.textContent=inCart?'In your cart':'Add to cart';add.disabled=inCart;
-  syncPay();
-  if(!inCart)showStage('details');
-  const rm=document.getElementById('rm');if(rm)rm.onclick=()=>{Cart.remove('pro');render()};
-}
-add.onclick=()=>{Sfx.play('orb',{vol:.5});countSfx=true;Cart.add('pro');render()}; // picking up an XP orb
-
-// ---- checkout ----
-// Ko-fi takes the money and tells our account server, which unlocks Pro on that email by itself.
-// Before Ko-fi opens we save the Discord username with the email, so our bot can give the Pro role.
-const KOFI_URL='https://ko-fi.com/texfinity';
-const PRO_API=['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8787':'https://api.texfinity.app';
-const DISCORD_NAME=/^(?!.*\.\.)[a-z0-9_.]{2,32}$/;
-const EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const DISCORD_HINT='Use your Discord username (under your name in Discord, like efou_), not your display name.';
-const $=id=>document.getElementById(id);
-const pay=$('pay'),email=$('email'),err=$('err'),dc=$('discord'),dErr=$('dErr'),dlg=$('kofi');
-const discordName=()=>dc.value.trim().replace(/^@/,'').toLowerCase();
-let payEmail='',payDiscord='',discordSaved=false,busy=false;
-function syncPay(){pay.disabled=busy||!Cart.has('pro');pay.textContent=busy?'One moment…':'Pay with Ko-fi'}
-// a wrong entry shakes its box (restarted each time, so it shakes again on every try) and the villager says no
-const flag=(el,bad)=>{if(!bad){el.classList.remove('bad');return}replay(el,'bad');Sfx.play('villager_no',{vol:.5})};
-const fail=(el,box,msg)=>{box.textContent=msg;flag(el,true);el.focus()};
-email.addEventListener('blur',()=>{const v=email.value.trim(),bad=!!v&&!EMAIL.test(v);err.textContent=bad?'That email doesn’t look right.':'';flag(email,bad)});
-email.addEventListener('input',()=>{err.textContent='';flag(email,false)});
-dc.addEventListener('blur',()=>{const v=discordName(),bad=!!v&&!DISCORD_NAME.test(v);dErr.textContent=bad?DISCORD_HINT:'';flag(dc,bad)});
-dc.addEventListener('input',()=>{dErr.textContent='';flag(dc,false)});
-
-function orderText(){return 'Texfinity Pro order\nEmail for the license: '+payEmail+(payDiscord?'\nDiscord: @'+payDiscord:'')+'\nItems: PRO\nTotal: €'+PRICE+'\nPaid with Ko-fi (receipt attached)'}
-function copyOrder(){try{navigator.clipboard.writeText(orderText()).catch(()=>{})}catch{}}
-function showStage(s){
-  const paid=s==='paid';$('checkout').hidden=paid;$('next').hidden=!paid;$('cartTitle').textContent=paid?'NEXT STEPS':'YOUR CART';
-  if(!paid)return;
-  $('nEmail').textContent=payEmail;$('nAva').textContent=(payEmail[0]||'T').toUpperCase();
-  $('nRole').textContent=discordSaved?'Discord role: @'+payDiscord:'';
-  $('nNote').textContent=(discordSaved?'The Pro role goes to @'+payDiscord+' once your payment arrives. Not in our Discord yet? Join and you get it within 10 minutes. ':'')
-    +'No email after 10 minutes, or paid with a different email? Open a ticket on our Discord with your Ko-fi receipt and we’ll sort it out.'+(discordSaved?'':' That’s also where you get the Pro role.');
-}
-pay.onclick=async()=>{
-  payEmail=email.value.trim();payDiscord=discordName();
-  if(!EMAIL.test(payEmail))return fail(email,err,'Enter the email you use (or will use) to log in to Texfinity.');
-  if(!payDiscord)return fail(dc,dErr,'Enter your Discord username so our bot can give you the Pro role.');
-  if(!DISCORD_NAME.test(payDiscord))return fail(dc,dErr,DISCORD_HINT);
-  busy=true;syncPay();discordSaved=false;let refused='';
-  try{
-    const r=await fetch(PRO_API+'/pro-discord',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:payEmail,discord:payDiscord})});
-    const d=await r.json().catch(()=>({}));
-    if(r.status===400&&d.error)refused=d.error;
-    discordSaved=r.ok;
-  }catch{/* server unreachable: paying still works, the role then comes from a ticket */}
-  busy=false;syncPay();
-  if(!Cart.has('pro'))return; // Pro was removed while we waited
-  if(refused)return fail(dc,dErr,refused);
-  $('kEmail').textContent=payEmail;
-  $('kRole').textContent=discordSaved?'Our bot gives it to @'+payDiscord+' automatically. Not in discord.gg/texfinity yet? Join any time in the next 30 days and you get it within 10 minutes.'
-    :'Open a ticket on discord.gg/texfinity. It’s also where to go if anything goes wrong.';
-  $('kAgree').checked=false;$('kOk').disabled=true;
-  dlg.showModal();$('kAgree').focus();Sfx.play('chest_open',{vol:.35});
-};
-$('kAgree').onchange=e=>{$('kOk').disabled=!e.target.checked;Sfx.play('wood_click',{vol:.5})};
-$('kCancel').onclick=()=>dlg.close();
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}); // a click on the dark backdrop closes it
-$('kOk').onclick=()=>{
-  if(!$('kAgree').checked)return;
-  Sfx.play('levelup',{vol:.35});
-  copyOrder();window.open(KOFI_URL,'_blank','noopener');dlg.close();showStage('paid');
-};
-$('kofiAgain').onclick=()=>window.open(KOFI_URL,'_blank','noopener');
-$('copyOrder').onclick=()=>{copyOrder();Sfx.play('bundle',{vol:.6});const b=$('copyOrder');b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy my order',1600)};
-$('newOrder').onclick=()=>showStage('details');
-sfxHover(document.querySelector('.product'),'amethyst',.35);
-Sfx.preload(['orb','hat','levelup','villager_no','chest_open','wood_click','bundle','amethyst']);
-render();
-</script>
+<script src="/checkout.js?v=a07b667e"></script>
+<script src="/store.js?v=7f5fa631"></script>
 </body>
 </html>
