@@ -29,29 +29,16 @@
 (function(){var m={shop:'/store',cart:'/store',account:'/store',features:'/features',download:'/download',contact:'/contact',answers:'/contact',privacy:'/privacy',terms:'/terms',tiers:'/tiers'};
 var h=location.hash.slice(1).toLowerCase();if(m[h])location.replace(m[h]);else if(h==='home')history.replaceState(null,'','/');})();
 </script>
+<link rel="stylesheet" href="/site.css?v=c789fbf0">
 <style>
+/* only what the home page adds to, or does differently from, site.css */
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900}
-@font-face{font-family:Minecraft;src:url(/fonts/minecraft-regular.otf) format("opentype");font-display:block}
-:root{
-  --bg:#08080a;--panel:#111116;--panel-2:#17171d;--line:rgba(255,255,255,.09);--fg:#f3f3f6;--dim:#9a9aa6;--faint:#5d5d68;
-  --em:#b98cff;--gold:#f6c445;--ame:#b98cff;--dia:#4fe3e0;
-  --spring:linear(0,.0018,.0069 1.15%,.026 2.3%,.0637,.1135 5.18%,.2229 7.78%,.5977 15.84%,.7014,.7904,.8641,.9228,.9676 28.8%,1.0032 31.68%,1.0225,1.0352 36.29%,1.0431 38.88%,1.046 42.05%,1.0448 44.35%,1.0407 47.23%,1.0118 61.63%,1.0025 69.41%,.9981 80.35%,.9992 99.94%);
-  --out-quad:cubic-bezier(.25,.46,.45,.94);--out-expo:cubic-bezier(.19,1,.22,1);
-}
-*{box-sizing:border-box;margin:0;font-synthesis:none}
-/* keep room for the scrollbar (also while the death screen hides it), so the top bar never shifts between pages */
-html{scrollbar-gutter:stable;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:Minecraft,Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.mono{font-family:Minecraft,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-a{color:inherit;text-decoration:none}
-
-/* nav */
-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;white-space:nowrap;border-radius:999px;background:rgba(17,17,22,.72);backdrop-filter:blur(14px);border:1px solid var(--line);font-size:13px}
-nav b{letter-spacing:.1em;font-weight:800;margin-right:14px;display:flex;align-items:center;gap:8px}
-nav b svg{width:44px;height:14px;display:block;opacity:0}
-nav a.l{position:relative}
-.count{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--em);color:#1b0b33;font-size:10px;line-height:16px;text-align:center;display:none}
-.count.on{display:block}
+:root{--dia:#4fe3e0}
+html{scroll-behavior:smooth}
+body{display:block;font-family:Minecraft,Archivo,system-ui,sans-serif;overflow-x:hidden}
+.mono{font-family:Minecraft,monospace}
+nav{transition:opacity .8s var(--out-expo),transform .8s var(--out-expo)}
+nav b svg{opacity:0} /* the knot loader lands here and becomes the logo */
 
 /* the knot loader between the death screen and the page: the snakes fill in white from tail to head */
 .knot-intro{position:fixed;inset:0;z-index:90;pointer-events:none}
@@ -60,16 +47,6 @@ nav a.l{position:relative}
 .knot-intro .knotbox svg{display:block;width:100%;height:auto;overflow:visible}
 #kBase{fill:#fff;opacity:0}
 #kLit path{fill:none;stroke-linecap:butt;stroke-linejoin:round}
-nav a.l{padding:7px 12px;color:var(--dim);border-radius:999px;transition:color .1s var(--out-quad),background .1s var(--out-quad)}
-nav a.l:hover{color:var(--fg);background:rgba(255,255,255,.06)}
-/* speaker button (sound on/off) */
-.snd{width:34px;height:30px;border-radius:99px;border:0;background:none;color:var(--dim);cursor:pointer;display:grid;place-items:center;margin-right:2px;flex:none;transition:color .1s,background .1s}
-.snd:hover{color:var(--fg);background:rgba(255,255,255,.06)}
-.snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.snd svg path:first-child{fill:currentColor;stroke:none}
-.snd .x{display:none}.snd.off .x{display:block}.snd.off .w{display:none}
-nav a.cta{background:var(--fg);color:var(--bg);padding:7px 14px;border-radius:999px;font-weight:600;transition:filter .1s}
-nav a.cta:hover{filter:brightness(.9)}
 
 /* hero */
 .hero{position:relative;height:100vh;min-height:720px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;overflow:hidden}
@@ -109,19 +86,13 @@ nav a.cta:hover{filter:brightness(.9)}
 .sub{position:relative;z-index:2;text-align:center;color:var(--dim);margin-top:18px;line-height:1.5;font-size:16px;opacity:0;animation:wIn .9s var(--out-expo) 1.7s forwards}
 .sub b{color:var(--fg);font-weight:600}
 
-/* springy CTA */
 .cta-box{position:relative;z-index:2;margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;opacity:0;animation:wIn .9s var(--out-expo) 1.85s forwards}
-.cbtn{display:inline-block;padding:13px 22px;border-radius:999px;font-size:15px;transition:transform .4s var(--spring),filter .1s,background .1s}
-.cbtn.main{background:var(--em);color:#1b0b33}
-.cbtn.ghost{background:rgba(255,255,255,.06);color:var(--fg);border:1px solid rgba(255,255,255,.18)}
-.cbtn:hover{transform:scale(1.05);filter:brightness(1.08)}
-.cbtn:active{transform:scale(.96)}
 .note{position:relative;z-index:2;margin-top:14px;font-size:12px;color:var(--dim);display:flex;gap:8px;align-items:center;opacity:0;animation:wIn .9s var(--out-expo) 2s forwards}
 .note i{width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 0 0 rgba(185,140,255,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(185,140,255,0)}100%{box-shadow:0 0 0 0 rgba(185,140,255,0)}}
 
 /* reveal helpers */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--out-expo),transform .8s var(--out-expo)}
+.rv{opacity:0;transform:translateY(24px);animation:none;transition:opacity .8s var(--out-expo),transform .8s var(--out-expo)}
 .rv.in{opacity:1;transform:none}
 section{position:relative;padding:120px 24px}
 .wrap{max-width:1120px;margin:0 auto}
@@ -261,8 +232,6 @@ section{position:relative;padding:120px 24px}
 .final{text-align:center;padding:140px 24px 60px;background:radial-gradient(60% 50% at 50% 100%,rgba(185,140,255,.12),transparent)}
 .final .cta-box{margin:28px auto 0;opacity:1;animation:none}
 .faq details p a{color:var(--em)}
-.flinks a{transition:color .1s}.flinks a:hover{color:var(--fg)}
-footer{display:flex;justify-content:space-between;padding:30px 40px;border-top:1px solid var(--line);color:var(--faint);font-size:12px}
 
 /* ---------- death screen landing ---------- */
 .death{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -288,30 +257,12 @@ body.alive .death{opacity:0;pointer-events:none}
 
 /* everything in the hero waits until you respawn, then plays in order */
 body.dead .stage,body.dead .h1 .w,body.dead .sub,body.dead .cta-box,body.dead .note,body.dead .chip{animation-play-state:paused}
-nav{transition:opacity .8s var(--out-expo),transform .8s var(--out-expo)}
 body.dead nav{opacity:0;transform:translate(-50%,-20px)}
 body.landing nav{opacity:1;transform:translateX(-50%);transition-delay:0s}
 body.alive nav{transition-delay:0s}
 
 @media (max-width:820px){.grid{grid-template-columns:1fr}.card,.card.s2,.card.s4{grid-column:auto}.creator{grid-template-columns:1fr}.app{grid-template-columns:44px 1fr}.side{display:none}}
 
-/* phones: menu button + dropdown panel (added by /site.js) */
-.menu-btn{display:none;width:38px;height:34px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);cursor:pointer;position:relative;margin-left:6px;flex:none}
-.menu-btn span{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:var(--fg);transition:transform .3s var(--out-expo),top .3s var(--out-expo)}
-.menu-btn span:first-child{top:12px}.menu-btn span:last-child{top:19px}
-.menu-open .menu-btn span:first-child{top:15.5px;transform:rotate(45deg)}
-.menu-open .menu-btn span:last-child{top:15.5px;transform:rotate(-45deg)}
-.mnav{position:fixed;left:12px;right:12px;top:68px;z-index:19;display:none;flex-direction:column;gap:2px;padding:10px;border-radius:20px;background:rgba(17,17,22,.97);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.6);visibility:hidden;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top center;transition:opacity .18s var(--out-quad),transform .3s var(--out-expo),visibility 0s .3s}
-.mnav a{padding:14px;border-radius:12px;font-size:17px;color:var(--fg);display:flex;align-items:center}
-.mnav a.cta{margin-top:6px;justify-content:center;background:var(--fg);color:var(--bg)}
-.mnav .count{position:static;margin-left:10px}.mnav .count.on{display:inline-block}
-@media (max-width:820px){
-  nav a.l,nav a.cta{display:none}
-  .menu-btn{display:block}
-  .mnav{display:flex}
-  .menu-open .mnav{visibility:visible;opacity:1;transform:none;transition:opacity .18s var(--out-quad),transform .3s var(--out-expo),visibility 0s}
-  footer{flex-direction:column;gap:10px;padding:24px 18px}
-}
 @media (max-width:600px){
   /* hero: a smaller block up top, no floating labels, headline with breathing room */
   .hero{min-height:640px;padding-bottom:7vh}
@@ -330,15 +281,7 @@ body.alive nav{transition-delay:0s}
   .death .msg{padding:0 22px;text-align:center}
   .mcb{width:min(400px,86vw)}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
-/* smooth page changes, same as the other pages (Chrome/Edge 126+, Safari 18.2+) */
-@view-transition{navigation:auto}
-nav{view-transition-name:site-nav}
-::view-transition-old(root){animation:vt-out .18s cubic-bezier(.25,.46,.45,.94) both}
-::view-transition-new(root){animation:vt-in .42s cubic-bezier(.19,1,.22,1) both}
-::view-transition-group(site-nav){animation-duration:.3s}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body class="dead">
@@ -406,8 +349,8 @@ nav{view-transition-name:site-nav}
   <h1 class="h1" id="h1">The <span class="g">Minecraft texture pack maker</span> that <span class="em">never runs out</span> of ideas.</h1>
   <p class="sub">Paint, animate, model in 3D, make skies and sounds.<br><b>Texfinity is one Windows app that ships a finished pack.</b></p>
   <div class="cta-box">
-    <a class="cbtn main" href="/tiers">View tiers</a>
-    <a class="cbtn ghost" href="/store">Open store</a>
+    <a class="btn main" href="/tiers">View tiers</a>
+    <a class="btn ghost" href="/store">Open store</a>
   </div>
   <div class="note"><i></i>Out now for Windows · Free · One-click install</div>
 </header>
@@ -508,9 +451,9 @@ nav{view-transition-name:site-nav}
 
 <section class="final" id="join">
   <h2 class="big rv">Your next pack<br><span>starts here.</span></h2>
-  <div class="cta-box"><a class="cbtn main" href="/tiers">View tiers</a><a class="cbtn ghost" href="/store">Open store</a></div>
+  <div class="cta-box"><a class="btn main" href="/tiers">View tiers</a><a class="btn ghost" href="/store">Open store</a></div>
 </section>
-<footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span class="flinks"><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
+<footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
 
 <script src="/knot-path.js?v=95220919"></script>
 <script>
