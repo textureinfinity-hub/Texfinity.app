@@ -45,7 +45,7 @@ main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:120px 24px 80px}
 .btn:active:not(:disabled){transform:scale(.96)}
 .btn:disabled{opacity:.45;cursor:default}
 
-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 40px;border-top:1px solid var(--line);color:var(--faint);font-size:12px}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 40px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
 footer a{transition:color .1s}footer a:hover{color:var(--fg)}
 
 /* smooth page changes (Chrome and Edge 126+, Safari 18.2+): the old page fades out, the new one rises in,
