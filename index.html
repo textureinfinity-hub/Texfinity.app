@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-MFco71MMf1OvtpcCbi969NNZAF9I+1NPdOwU2yrya0c=' 'sha256-AS1sOXQIr69U8HHWo24aQHyKovCalPe+7oV+D64s8+M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-VQJ1fNDx5qnkpXVYwg/1BQ3QYsg51MEgcTOkUV+uTPE=' 'sha256-AS1sOXQIr69U8HHWo24aQHyKovCalPe+7oV+D64s8+M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Texfinity: the Minecraft texture pack maker</title>
@@ -29,7 +29,7 @@
 (function(){var m={shop:'/store',cart:'/store',account:'/store',features:'/features',download:'/download',contact:'/contact',answers:'/contact',privacy:'/privacy',terms:'/terms',tiers:'/tiers'};
 var h=location.hash.slice(1).toLowerCase();if(m[h])location.replace(m[h]);else if(h==='home')history.replaceState(null,'','/');})();
 </script>
-<link rel="stylesheet" href="/site.css?v=ced47598">
+<link rel="stylesheet" href="/site.css?v=b7d31e02">
 <style>
 /* only what the home page adds to, or does differently from, site.css */
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900}
@@ -107,22 +107,22 @@ section{position:relative;padding:120px 24px}
 .frame{border-radius:20px;border:1px solid var(--line);background:var(--panel);overflow:hidden;transform:scale(var(--s,.95));transform-origin:50% 0;box-shadow:0 40px 120px -40px rgba(185,140,255,.25)}
 .frame img{display:block;width:100%;height:auto}
 .shot-note{margin-top:16px;text-align:center;font-size:13px;color:var(--dim)}
+.quotes+.shot-note{margin-top:12px}
 
 /* quotes */
-.quotes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:1120px;margin:0 auto;padding:40px 24px 0}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1120px;margin:0 auto;padding:40px 24px 0}
 .q{display:flex;gap:12px;font-size:14px;line-height:1.5;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:opacity .8s var(--out-expo),transform .8s var(--out-expo),translate .3s cubic-bezier(.23,1,.32,1),border-color .2s,box-shadow .3s}
 .q .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-family:Minecraft,monospace;color:#08080a;background:var(--c)}
 .q .qh{display:flex;align-items:center;gap:8px;margin-bottom:3px;font-family:Minecraft,monospace}
 .q .qh b{font-weight:400;color:var(--fg)}
 .q .score{font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(185,140,255,.12);color:var(--em)}
-.quotes .q{grid-column:span 2}.quotes .q:nth-child(n+4){grid-column:span 3}
-.creator .q{margin-top:14px}
-@media (max-width:900px){.quotes{grid-template-columns:1fr}.quotes .q:nth-child(n){grid-column:auto}}
+.quotes .w{grid-column:span 2}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}.quotes .w{grid-column:auto}}
 
 /* manifesto: words light up while scrolling */
-.manifesto{min-height:150vh;padding:0 24px}
-.manifesto .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center}
-.manifesto p{font-size:clamp(28px,3.6vw,46px);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:980px;margin:0 auto}
+.manifesto{min-height:150vh}
+.manifesto .sticky{display:contents}
+.manifesto p{position:sticky;top:calc(50vh - 3em);font-size:clamp(28px,3.6vw,46px);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:980px;margin:0 auto}
 .manifesto .mw{color:#6f6f7c;transition:color .25s var(--out-quad)}
 .manifesto .mw.on{color:var(--fg)}
 .manifesto .mw.on.hl{color:var(--em)}
@@ -135,7 +135,8 @@ section{position:relative;padding:120px 24px}
 /* the heading's link covers the whole card, with a pixel arrow in the corner */
 .card h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10' shape-rendering='crispEdges'%3E%3Cpath fill='%239a9aa6' d='M0 4h8V0h1v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1H9v1H8V6H0z'/%3E%3C/svg%3E") no-repeat right 24px top 24px/21px}
 .card h3 a:focus-visible{outline:none}.card h3 a:focus-visible::after{outline:2px solid #fff;outline-offset:-2px}
-.card:has(h3 a):hover{transform:scale(1.02);filter:brightness(1.1);border-color:rgba(255,255,255,.16)}
+@media (hover:hover) and (pointer:fine){.card:has(h3 a):hover{transform:scale(1.02);filter:brightness(1.1);border-color:rgba(255,255,255,.16)}}
+.card:has(h3 a):active{transform:scale(.99);transition-duration:.1s}
 .card.s2{grid-column:span 2}.card.s4{grid-column:span 4}
 .card .tagf{font-size:20px;line-height:1;color:var(--dim);margin-bottom:10px}
 .card .tagf.pro{color:var(--em)}
@@ -198,9 +199,11 @@ section{position:relative;padding:120px 24px}
 
 /* ---------- small animations ---------- */
 /* review cards lift on hover (uses `translate`, so it never fights the scroll reveal's `transform`) */
+@media (hover:hover) and (pointer:fine){
 .q:hover{translate:0 -4px;border-color:rgba(185,140,255,.35);box-shadow:0 14px 30px -10px rgba(185,140,255,.35)}
 /* the makers' heads nod and look around on hover */
 .duo div:hover i{animation:nod .7s cubic-bezier(.45,0,.55,1)}
+}
 @keyframes nod{25%{transform:perspective(200px) rotateX(16deg)}55%{transform:perspective(200px) rotateX(-8deg) rotateY(10deg)}80%{transform:perspective(200px) rotateY(-6deg)}}
 /* "Test in game": the ▶ pulses; hovering the card shows Minecraft reloading the pack */
 .tig{text-align:center}
@@ -210,14 +213,53 @@ section{position:relative;padding:120px 24px}
 .tig .rl{margin-top:10px;font-size:12px;color:var(--dim);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .3s cubic-bezier(.23,1,.32,1)}
 .tig .bar2{width:170px;height:3px;border-radius:2px;background:#23232c;margin:8px auto 0;overflow:hidden}
 .tig .bar2 i{display:block;height:100%;width:0;background:var(--em)}
+@media (hover:hover) and (pointer:fine){
 .card:hover .tig .rl{opacity:1;transform:none}
 .card:hover .tig .bar2 i{animation:reload 1.4s cubic-bezier(.23,1,.32,1) both}
+}
 @keyframes reload{to{width:100%}}
 
 /* final */
 .final{text-align:center;padding:60px 24px 100px;background:radial-gradient(60% 50% at 50% 100%,rgba(185,140,255,.12),transparent)}
-.final .cta-box,#features .cta-box{margin:28px auto 0;opacity:1;animation:none}
-#features .cta-box{margin-top:56px}
+.final .cta-box{margin:28px auto 0;opacity:1;animation:none}
+
+/* section headings load in block by block, like chunks (a stepped wipe instead of the generic fade) */
+.big.rv{transform:none;clip-path:inset(-.2em 100% -.2em 0);transition:clip-path .55s steps(9,end),opacity .15s}
+.big.rv.in{clip-path:inset(-.2em 0 -.2em 0)}
+
+/* Discord strip under the reviews: they come from there, so the invite sits right where the proof is */
+.dc{max-width:1072px;margin:14px auto 0;display:flex;align-items:center;gap:18px;padding:16px 16px 16px 22px;border-radius:16px;background:linear-gradient(90deg,rgba(88,101,242,.16),rgba(88,101,242,.04));border:1px solid rgba(88,101,242,.35)}
+.dc img{flex:none;width:44px;height:auto;filter:brightness(0) invert(1)} /* the mark file is dark: show it white */
+.dc p{flex:1;font-size:14px;line-height:1.5;color:var(--dim)}
+.dc p b{color:var(--fg);font-weight:400}
+.btn.discord{background:#5865f2;color:#fff;flex:none}
+/* the logo hops like a dropped item when you point at the strip */
+@media (hover:hover) and (pointer:fine){.dc:hover img{animation:hop .5s cubic-bezier(.3,0,.4,1)}}
+@keyframes hop{40%{transform:translateY(-7px)}70%{transform:translateY(1px)}}
+@media (max-width:700px){.dc{flex-wrap:wrap;margin:14px 24px 0;padding:18px}.dc p{flex-basis:calc(100% - 62px)}.dc .btn{flex:1}}
+
+/* Free vs Pro */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:880px;margin:56px auto 0}
+.plan{position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:28px}
+.plan .tagf{font-size:14px;color:var(--dim);margin-bottom:14px}.plan .tagf.pro{color:var(--em)}
+.plan .price{font-size:52px;line-height:1;letter-spacing:-.02em}
+.plan .price small{font-size:18px;color:var(--dim)}
+.plan .pd{margin-top:12px;color:var(--dim);line-height:1.5;font-size:14px;min-height:3em}
+.ticks{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px;font-size:15px;flex:1}
+.ticks li{display:flex;gap:12px;align-items:baseline}
+.ticks li::before{content:"";flex:none;width:12px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 5' shape-rendering='crispEdges'%3E%3Cpath fill='%239a9aa6' d='M0 2h1v1h1v1H1V3H0zM2 3h1v1H2zM3 2h1v1H3zM4 1h1v1H4zM5 0h1v1H5zM2 4h1v1H2z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.plan.pro .ticks li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 5' shape-rendering='crispEdges'%3E%3Cpath fill='%23b98cff' d='M0 2h1v1h1v1H1V3H0zM2 3h1v1H2zM3 2h1v1H3zM4 1h1v1H4zM5 0h1v1H5zM2 4h1v1H2z'/%3E%3C/svg%3E")}
+.plan .pc{display:none;margin-top:10px;text-align:center;font-size:14px}
+@media (hover:none) and (pointer:coarse){.plan .pc{display:block}}
+.plan.pro{border-color:rgba(185,140,255,.45);background:linear-gradient(180deg,rgba(185,140,255,.1),var(--panel) 60%)}
+/* the Pro card carries an enchantment glint: a slow purple shimmer sweeps across it, then rests */
+.plan.pro::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+  background:linear-gradient(115deg,transparent 35%,rgba(185,140,255,.35) 45%,rgba(255,255,255,.18) 50%,rgba(185,140,255,.35) 55%,transparent 65%) no-repeat;
+  background-size:250% 100%;background-position:150% 0;animation:glint 5s cubic-bezier(.45,0,.55,1) 1s infinite}
+@keyframes glint{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
+#pro .shot-note a{color:var(--em)}
+#pro .big.rv{transition-delay:0s!important}#pro .plan.rv{transition-delay:80ms!important}#pro .plan.pro.rv{transition-delay:160ms!important}
+@media (max-width:820px){.plans{grid-template-columns:1fr}}
 .faq details p a,.ask a{color:var(--em)}
 .ask{margin-top:22px;font-size:14px;color:var(--dim)}
 
@@ -265,12 +307,12 @@ body.landing nav{opacity:1;transform:translateX(-50%)}
   .death .msg{padding:0 22px;text-align:center}
   .mcb{width:min(400px,86vw)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;clip-path:none!important}.plan.pro::after{display:none}}
 </style>
 <noscript><style>
 .death,.knot-intro,.cube-wrap,.orbit,.hint{display:none}
 body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
-.stage,.sub,.cta-box,.note,.rv{opacity:1!important;animation:none;filter:none;transform:none}
+.stage,.sub,.cta-box,.note,.rv{opacity:1!important;animation:none;filter:none;transform:none;clip-path:none!important}
 </style></noscript>
 </head>
 <body class="dead">
@@ -304,7 +346,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
   <p class="score">Score: <b>0</b></p>
   <button class="mcb" id="respawn" disabled>Respawn in Texfinity</button>
   <button class="mcb" id="titleBtn" disabled>Title Screen</button>
-  <p class="tip">Tip: one app is easier than five</p>
+  <p class="tip">Tip: make texture packs in one app, not five</p>
 </div>
 
 <nav>
@@ -352,13 +394,21 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
     <div class="frame" id="frame"><img src="/feat-fx.jpg" width="1280" height="720" loading="lazy" alt="The Texfinity paint editor: a diamond sword on the canvas, the Enchant glint effect picked from a list of 130, and a 3D preview"></div>
     <p class="shot-note">The paint editor is free. Animated effects come with Pro.</p>
   </div>
-  <!-- real reviews from the Texfinity Discord (26–27 Nov 2026), word for word -->
+  <!-- reviews from the Texfinity Discord #pro-vouch channel, word for word -->
   <div class="quotes">
-    <div class="q rv"><i class="av" style="--c:#5ec4f0">N</i><div><div class="qh"><b style="color:#5ec4f0">NotSoTylerr</b><span class="score">5/5</span></div>genuine good app, love using it, very good to use, very easy, very simple and handy with great customizations for weapons. amazing</div></div>
+    <div class="q w rv"><i class="av" style="--c:#5fd38a">S</i><div><div class="qh"><b style="color:#7fd8ff">SlowPiece</b><span class="score">5/5</span></div>- The app is really useful for people like me. I have no pack creation skills, but I'm interested to create packs. This system helped me create packs with no real experience. Thanks Texfinity</div></div>
     <div class="q rv"><i class="av" style="--c:#f39a3c">F</i><div><div class="qh"><b style="color:#7fd8ff">Frixion</b><span class="score">5/5</span></div>no words it's just perfect, especially the presets those are AMAZING</div></div>
-    <div class="q rv"><i class="av" style="--c:#9b8cff">R</i><div><div class="qh"><b style="color:#7fd8ff">Ryzen</b><span class="score">15/1</span></div>deadass best</div></div>
-    <div class="q rv"><i class="av" style="--c:#6f9de8">M</i><div><div class="qh"><b style="color:#f6d56b">Minzz</b><span class="score">5/5</span></div>really easy to use</div></div>
+    <div class="q rv"><i class="av" style="--c:#f07a6a">H</i><div><div class="qh"><b style="color:#7fd8ff">Halolooo</b></div>vouch i got it verry quick and it works good 5/5</div></div>
+    <div class="q w rv"><i class="av" style="--c:#5ec4f0">N</i><div><div class="qh"><b style="color:#5ec4f0">NotSoTylerr</b><span class="score">5/5</span></div>genuine good app, love using it, very good to use, very easy, very simple and handy with great customizations for weapons. amazing</div></div>
+    <div class="q w rv"><i class="av" style="--c:#4fe3e0">I</i><div><div class="qh"><b style="color:#7fd8ff">Itzxxd</b><span class="score">5/5</span></div>already worked on a few packs definitely worth the €20 I paid would recommend</div></div>
     <div class="q rv"><i class="av" style="--c:#e05cc4">D</i><div><div class="qh"><b style="color:#7fd8ff">darealepik</b><span class="score">100/5</span></div>best texture pack making app EVER ^_^</div></div>
+    <div class="q rv"><i class="av" style="--c:#9b8cff">R</i><div><div class="qh"><b style="color:#7fd8ff">Ryzen</b><span class="score">15/1</span></div>deadass best</div></div>
+    <div class="q w rv"><i class="av" style="--c:#6f9de8">M</i><div><div class="qh"><b style="color:#f6d56b">Minzz</b><span class="score">5/5</span></div>really easy to use</div></div>
+  </div>
+  <div class="dc rv">
+    <img src="/discord-mark.png" alt="" width="44" height="34">
+    <p><b>These reviews came from #pro-vouch on our Discord.</b> Ask us anything, read more reviews and hear first when Mac and Linux versions are ready.</p>
+    <a class="btn discord" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a>
   </div>
 </section>
 
@@ -395,7 +445,22 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
       <div class="card s2 rv"><div class="tagf">FREE</div><h3>Test in game. <span>Opens Minecraft with your pack loaded.</span></h3>
         <div class="vis"><div class="tig"><div class="big2"><span class="tri">▶</span>Play</div><div class="rl">Reloading pack… F3+T</div><div class="bar2"><i></i></div></div></div></div>
     </div>
-    <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="/tiers">See Pro, €20 once</a><p class="pc">Open texfinity.app on your PC</p></div>
+  </div>
+</section>
+
+<!-- FREE vs PRO -->
+<section id="pro">
+  <div class="wrap">
+    <h2 class="big rv">Free to start.<br><span>€20 once for everything.</span></h2>
+    <div class="plans">
+      <div class="plan rv"><div class="tagf">FREE</div><p class="price">€0</p><p class="pd">Make and export packs for any Minecraft Java version.</p>
+        <ul class="ticks"><li>Paint editor with layers, masks and colours</li><li>Animated textures, .mcmeta written for you</li><li>Java 1.6 to the latest version</li><li>Test in game</li></ul>
+        <a class="btn ghost" href="/download">Download free</a><p class="pc">Open texfinity.app on your PC</p></div>
+      <div class="plan pro rv"><div class="tagf pro">PRO · ONE PAYMENT</div><p class="price">€20 <small>once</small></p><p class="pd">Everything in Free. Yours for good, with every future update.</p>
+        <ul class="ticks"><li>130 animated effects</li><li>3D model editor</li><li>Skyboxes and sounds</li><li>Plugins, Upscale and Showcase</li><li>The Pro role on our Discord</li></ul>
+        <a class="btn main" href="/store">Get Pro</a></div>
+    </div>
+    <p class="shot-note">Pay with Ko-fi and Pro unlocks automatically within a minute. <a href="/tiers">Compare every feature</a></p>
   </div>
 </section>
 
@@ -411,7 +476,6 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
         <div><i id="avA"></i><b>Efou</b><div class="mono" style="margin-top:4px">App + Design</div></div>
         <div><i id="avB"></i><b>Potter</b><div class="mono" style="margin-top:4px">Effects + Packs</div></div>
       </div>
-      <div class="q"><i class="av" style="--c:#c9a26b">P</i><div><div class="qh"><b>potter</b><span class="score">10/5</span></div>im the owner this app is the best app that was created 🤍</div></div>
     </div>
   </div>
 </section>
@@ -452,7 +516,16 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
   const behind=document.querySelectorAll('body>nav,body>main,body>footer');
   behind.forEach(e=>e.inert=true);
   const wake=()=>{b.classList.remove('dead');b.classList.add('alive');behind.forEach(e=>e.inert=false)};
-  const finish=()=>{navK.style.opacity=1;intro.remove();death.remove();removeEventListener('pointerdown',skip);removeEventListener('keydown',skip)};
+  const finish=()=>{navK.style.opacity=1;intro.remove();death.remove();removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);removeEventListener('keydown',keys)};
+  // Escape skips like Title Screen; Tab stays on the death screen's buttons until it's gone
+  function keys(e){
+    if(e.key==='Escape'&&pressAt===null){remember();enter();return}
+    if(e.key!=='Tab')return;
+    e.preventDefault();
+    if(r.disabled)return;
+    (document.activeElement===r?title:r).focus();
+  }
+  addEventListener('keydown',keys);
   // ---- the knot loader ----
   const NS='http://www.w3.org/2000/svg',D=window.KNOT_D;
   if(!D){wake();finish();return} // knot-path.js didn't load: go straight to the page
@@ -538,8 +611,9 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
     addEventListener('pointerdown',skip);addEventListener('keydown',skip);
   };
   // already respawned during this visit (e.g. coming back from the Tiers or Store page): skip the death screen
+  // and a direct link to a section (/#faq) goes straight there
   let seen=false;try{seen=sessionStorage.getItem('tfm_respawned')==='1'}catch{}
-  if(seen){wake();finish();if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}}
+  if(seen||location.hash){wake();finish();const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView()}
 })();
 </script>
 <script src="/site.js?v=9c2caf20"></script>
