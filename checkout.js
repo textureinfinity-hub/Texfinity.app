@@ -1,8 +1,7 @@
-// The checkout rules, without the page: store.js draws them, tests/checkout.test.mjs tests them.
+// The checkout rules (the price comes from price.js), without the page: store.js draws them, tests/checkout.test.mjs tests them.
 // Ko-fi takes the money and tells our account server, which unlocks Pro on that email by itself.
 // Before Ko-fi opens we save the Discord username with the email, so our bot can give the Pro role.
 (function(){
-  const PRICE=20;
   const DISCORD_NAME=/^(?!.*\.\.)[a-z0-9_.]{2,32}$/;
   const EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   const DISCORD_HINT='Use your Discord username (under your name in Discord, like efou_), not your display name.';
@@ -12,7 +11,7 @@
   globalThis.createCheckout=({cart,save})=>{
     let email='',discord='',roleSaved=false,busy=false,stage='details';
     return{
-      PRICE,
+      get PRICE(){return proPrice().price}, // read each time, so a sale that ends while the page is open ends here too
       get email(){return email},get discord(){return discord},get roleSaved(){return roleSaved},
       get busy(){return busy},get stage(){return stage},
       // what's wrong with a box while it's being filled in (an empty one is fine until Pay is pressed)
@@ -33,7 +32,7 @@
       },
       paid(){stage='paid'},
       restart(){stage='details'},
-      orderText(){return 'Texfinity Pro order\nEmail for the license: '+email+'\nDiscord: @'+discord+'\nItems: PRO\nTotal: €'+PRICE+'\nPaid with Ko-fi (receipt attached)'}
+      orderText(){const p=proPrice();return 'Texfinity Pro order\nEmail for the license: '+email+'\nDiscord: @'+discord+'\nItems: PRO\nTotal: '+p.eur(p.price)+'\nPaid with Ko-fi (receipt attached)'}
     };
   };
 

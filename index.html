@@ -29,7 +29,7 @@
 (function(){var m={shop:'/store',cart:'/store',account:'/store',features:'/features',download:'/download',contact:'/contact',answers:'/contact',privacy:'/privacy',terms:'/terms',tiers:'/tiers'};
 var h=location.hash.slice(1).toLowerCase();if(m[h])location.replace(m[h]);else if(h==='home')history.replaceState(null,'','/');})();
 </script>
-<link rel="stylesheet" href="/site.css?v=ced47598">
+<link rel="stylesheet" href="/site.css?v=7143d4eb">
 <style>
 /* only what the home page adds to, or does differently from, site.css */
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900}
@@ -340,7 +340,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
   <p class="sub"><b>Paint and export for free.</b><br>Pro adds effects, 3D models, skies&nbsp;and&nbsp;sounds.</p>
   <div class="cta-box">
     <a class="btn main" href="/download">Download free</a>
-    <a class="btn ghost" href="/tiers">See Pro, €20 once</a>
+    <a class="btn ghost" href="/tiers">See Pro, <span data-pro>€20</span> once</a>
     <p class="pc">Open texfinity.app on your PC</p>
   </div>
   <div class="note"><i></i>Free paint editor · Windows 10/11 · One-click install</div>
@@ -395,7 +395,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
       <div class="card s2 rv"><div class="tagf">FREE</div><h3>Test in game. <span>Opens Minecraft with your pack loaded.</span></h3>
         <div class="vis"><div class="tig"><div class="big2"><span class="tri">▶</span>Play</div><div class="rl">Reloading pack… F3+T</div><div class="bar2"><i></i></div></div></div></div>
     </div>
-    <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="/tiers">See Pro, €20 once</a><p class="pc">Open texfinity.app on your PC</p></div>
+    <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="/tiers">See Pro, <span data-pro>€20</span> once</a><p class="pc">Open texfinity.app on your PC</p></div>
   </div>
 </section>
 
@@ -420,7 +420,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
 <section id="faq">
   <h2 class="big rv">Frequent questions.</h2>
   <div class="faq">
-    <details class="rv"><summary>Is Texfinity free?</summary><p>Yes. The free version lets you make and export packs with the paint editor. <a href="/tiers">Pro</a> is one payment of €20 that unlocks everything else (effects, 3D models, skyboxes, sounds, plugins, Upscale, Showcase and more), with every future update.</p></details>
+    <details class="rv"><summary>Is Texfinity free?</summary><p>Yes. The free version lets you make and export packs with the paint editor. <a href="/tiers">Pro</a> is one payment of <span data-pro>€20</span> that unlocks everything else (effects, 3D models, skyboxes, sounds, plugins, Upscale, Showcase and more), with every future update.</p></details>
     <details class="rv"><summary>Which Minecraft versions work?</summary><p>Minecraft Java Edition, from 1.6 to the latest version. Texfinity sets the right pack format for you.</p></details>
     <details class="rv"><summary>How do I install it?</summary><p>Texfinity is a one-click installer for Windows 10 and 11: no admin rights needed, and it updates itself. <a href="/download">Download it here</a>.</p></details>
     <details class="rv"><summary>Why does Windows warn me when I open it?</summary><p>Texfinity is new and isn't signed with a paid certificate yet, so Windows SmartScreen may stop it the first time. Click "More info", then "Run anyway". You only do this once.</p></details>
@@ -431,7 +431,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
 
 <section class="final" id="join">
   <h2 class="big rv">Your next pack<br><span>starts here.</span></h2>
-  <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="/tiers">See Pro, €20 once</a><p class="pc">Open texfinity.app on your PC</p></div>
+  <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="/tiers">See Pro, <span data-pro>€20</span> once</a><p class="pc">Open texfinity.app on your PC</p></div>
   <p class="ask">Questions first? <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a></p>
 </section>
 </main>
@@ -542,7 +542,8 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
   if(seen){wake();finish();if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}}
 })();
 </script>
-<script src="/site.js?v=9c2caf20"></script>
+<script src="/price.js?v=b8f21f93"></script>
+<script src="/site.js?v=f94e1494"></script>
 <script>
 // seeded random numbers, so the stars are in the same places on every visit
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);

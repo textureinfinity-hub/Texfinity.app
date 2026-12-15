@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=ced47598">
+<link rel="stylesheet" href="/site.css?v=7143d4eb">
 <style>
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
 .plan{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
@@ -92,7 +92,8 @@
       <svg class="knot navknot" viewBox="140 730 1720 520" aria-hidden="true"><path fill="#b98cff" fill-rule="evenodd"/></svg>
       <span class="tier">ONE PAYMENT</span>
       <h2>Pro</h2>
-      <div class="price">€20<span>once</span></div>
+      <div class="price"><b data-pro>€20</b><span>once</span></div>
+      <small class="sale-end" data-pro-end hidden></small>
       <p>Everything in Free, plus 130 animated effects, 3D models, skyboxes, sounds, plugins, Upscale, Showcase and more. Yours for good, with every future update.</p>
       <button class="btn main" id="addPro" data-sfx="own">Add to cart</button>
     </div>
@@ -111,7 +112,8 @@
 
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=9c2caf20"></script>
+<script src="/price.js?v=b8f21f93"></script>
+<script src="/site.js?v=f94e1494"></script>
 <script>
 // the Free vs Pro list: [name, note, in Free, in Pro], or ['g', group title]
 const ROWS=[

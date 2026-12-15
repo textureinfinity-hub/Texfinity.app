@@ -5,20 +5,22 @@ const KOFI_URL='https://ko-fi.com/texfinity';
 const PRO_API=['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8787':'https://api.texfinity.app';
 const checkout=createCheckout({cart:Cart,save:accountServer(PRO_API)});
 // count the total up or down to its new value, with a little bump at the end
+const eur=proPrice().eur;
 let shown=null,countSfx=false; // countSfx: this count comes from pressing Add, so it ticks and levels up
 function countTo(v){
-  if(shown===null||matchMedia('(prefers-reduced-motion: reduce)').matches){shown=v;total.textContent='€'+v;return}
+  if(shown===null||matchMedia('(prefers-reduced-motion: reduce)').matches){shown=v;total.textContent=eur(v);return}
   if(v===shown)return;const from=shown,t0=performance.now();shown=v;
   const sfx=countSfx;countSfx=false;let last=from;
-  (function f(now){const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3),cur=Math.round(from+(v-from)*e);total.textContent='€'+cur;
+  (function f(now){const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3),cur=Math.round((from+(v-from)*e)*100)/100;total.textContent=eur(cur);
     if(sfx&&cur-last>=4){last=cur;Sfx.play('hat',{vol:.18,pitch:1+cur/30,jitter:0})}
     if(p<1)requestAnimationFrame(f);else{replay(total,'bump');if(sfx)Sfx.play('levelup',{vol:.4})}})(t0);
 }
 function render(){
   const inCart=Cart.has('pro');
   items.innerHTML=inCart
-    ?'<div class="item"><div class="mini">'+KNOT+'</div><div>Texfinity Pro<small>One payment · yours for good</small></div><div style="text-align:right">€'+checkout.PRICE+'<br><button class="rm" id="rm">Remove</button></div></div>'
+    ?'<div class="item"><div class="mini">'+KNOT+'</div><div>Texfinity Pro<small>One payment · yours for good</small></div><div style="text-align:right"><span data-pro></span><br><button class="rm" id="rm">Remove</button></div></div>'
     :'<div class="empty"><b>Your cart is empty</b>Add Pro to unlock everything.</div>';
+  drawPrices();
   countTo(inCart?checkout.PRICE:0);
   add.textContent=inCart?'In your cart':'Add to cart';add.disabled=inCart;
   syncPay();
@@ -73,4 +75,5 @@ $('copyOrder').onclick=()=>{copyOrder();Sfx.play('bundle',{vol:.6});const b=$('c
 $('newOrder').onclick=startOver;
 sfxHover(document.querySelector('.product'),'amethyst',.35);
 Sfx.preload(['orb','hat','levelup','villager_no','chest_open','wood_click','bundle','amethyst']);
+addEventListener('pricechange',render); // the sale ended while the page was open
 render();

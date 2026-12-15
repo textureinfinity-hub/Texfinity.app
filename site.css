@@ -48,6 +48,17 @@ main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:120px 24px 80px}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 40px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
 footer a{transition:color .1s}footer a:hover{color:var(--fg)}
 
+/* Pro sale (drawn by site.js from price.js): a struck-through full price, and one banner styled like a Minecraft item tooltip */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-pro] s{color:var(--dim);text-decoration-thickness:2px;margin-right:.2em}
+.sale-end:not([hidden]){display:block;margin-top:8px;font-size:12px;color:var(--gold)}
+.sale{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0 0 28px;padding:8px 14px 8px 10px;font-size:13px;line-height:1.4;color:var(--fg);background:rgba(16,0,16,.94);border:2px solid #5000ff;border-bottom-color:#28007f;box-shadow:0 0 0 2px rgba(16,0,16,.94),0 8px 24px rgba(0,0,0,.4);transition:transform .4s var(--spring),filter .1s}
+.sale b{font-weight:400;color:var(--gold);text-shadow:2px 2px #3d3111;letter-spacing:.08em;flex:none}
+.sale i{font-style:normal;color:var(--ame);transition:transform .3s var(--out-expo)}
+.sale:hover{filter:brightness(1.12)}.sale:hover i{transform:translateX(3px)}.sale:active{transform:scale(.98)}
+.hero .sale{margin:0 auto 22px;max-width:calc(100% - 36px)}
+.sale:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
 /* smooth page changes (Chrome and Edge 126+, Safari 18.2+): the old page fades out, the new one rises in,
    and the menu stays put as one piece instead of blinking. Other browsers just change page as normal. */
 @view-transition{navigation:auto}

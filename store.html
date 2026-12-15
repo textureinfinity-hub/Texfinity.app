@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=ced47598">
+<link rel="stylesheet" href="/site.css?v=7143d4eb">
 <style>
 .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:40px;align-items:start}
 .card{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:24px}
@@ -123,7 +123,8 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
         <div>
           <span class="tier">ONE PAYMENT</span>
           <h2>Texfinity Pro</h2>
-          <div class="price">€20<span>once</span></div>
+          <div class="price"><b data-pro>€20</b><span>once</span></div>
+          <small class="sale-end" data-pro-end hidden></small>
           <ul>
             <li>130 animated paint effects</li>
             <li>3D models, skyboxes and the sound editor</li>
@@ -160,7 +161,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
       </div>
       <div id="next" hidden>
         <ol class="next">
-          <li><b>Finish paying on Ko-fi</b><span>In the tab that just opened: <b>€20</b> or more, with the email below. Didn't open? <button type="button" class="linkish" id="kofiAgain">Open Ko-fi again</button></span></li>
+          <li><b>Finish paying on Ko-fi</b><span>In the tab that just opened: <b data-pro="plain">€20</b> or more, with the email below. Didn't open? <button type="button" class="linkish" id="kofiAgain">Open Ko-fi again</button></span></li>
           <li><b>Check your email</b><span>Within a minute you get "Your Texfinity Pro is active" with your license key.</span></li>
           <li><b>Open Texfinity</b><span>Log in (or sign up) with the email below. Pro unlocks by itself, no restart needed.</span></li>
         </ol>
@@ -177,7 +178,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
 <dialog class="kofi" id="kofi" aria-labelledby="kofiTitle">
   <h2 id="kofiTitle">How paying works</h2>
   <ol class="next">
-    <li><b>Pay on Ko-fi</b><span>Ko-fi opens in a new tab. Send <b>€20</b> or more; nothing is charged on this site.</span></li>
+    <li><b>Pay on Ko-fi</b><span>Ko-fi opens in a new tab. Send <b data-pro="plain">€20</b> or more; nothing is charged on this site.</span></li>
     <li><b>Use this email on Ko-fi</b><span><b id="kEmail"></b>. Pro is unlocked for the email Ko-fi receives, so it has to match your Texfinity login.</span></li>
     <li><b>Pro unlocks automatically</b><span>Within a minute: you get an email with your license key, and Texfinity unlocks when you're logged in with that email.</span></li>
     <li><b>The Pro role on Discord</b><span id="kRole"></span></li>
@@ -190,8 +191,9 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
 
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=9c2caf20"></script>
-<script src="/checkout.js?v=a07b667e"></script>
-<script src="/store.js?v=7f5fa631"></script>
+<script src="/price.js?v=b8f21f93"></script>
+<script src="/site.js?v=f94e1494"></script>
+<script src="/checkout.js?v=fb203a25"></script>
+<script src="/store.js?v=0bbae019"></script>
 </body>
 </html>

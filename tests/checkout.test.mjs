@@ -2,6 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
+import '../price.js';
 import '../checkout.js';
 
 const make=(save,has=()=>true)=>createCheckout({cart:{has},save});
@@ -28,7 +29,17 @@ test('a good order is cleaned up, saved and ready for Ko-fi',async()=>{
   assert.deepEqual(await p,{ready:true});
   assert.deepEqual(sent,{email:'a@b.co',discord:'efou_'});
   assert.equal(c.busy,false);assert.equal(c.roleSaved,true);
-  assert.equal(c.orderText(),'Texfinity Pro order\nEmail for the license: a@b.co\nDiscord: @efou_\nItems: PRO\nTotal: €20\nPaid with Ko-fi (receipt attached)');
+  assert.match(c.orderText(),/^Texfinity Pro order\nEmail for the license: a@b\.co\nDiscord: @efou_\nItems: PRO\nTotal: €(14\.99|20)\nPaid with Ko-fi \(receipt attached\)$/);
+});
+
+test('Pro is €14.99 until 1 January 2027 00:00 in Sofia, then €20 by itself',t=>{
+  const end=Date.parse('2026-12-31T22:00:00Z'),c=make(saved);
+  const order=total=>'Texfinity Pro order\nEmail for the license: \nDiscord: @\nItems: PRO\nTotal: '+total+'\nPaid with Ko-fi (receipt attached)';
+  t.mock.timers.enable({apis:['Date'],now:end-1});
+  assert.deepEqual([proPrice().sale,c.PRICE,c.orderText()],[true,14.99,order('€14.99')]);
+  assert.equal(proPrice().endText,'1 January 2027, 00:00 Bulgarian time');
+  t.mock.timers.setTime(end);
+  assert.deepEqual([proPrice().sale,c.PRICE,c.orderText()],[false,20,order('€20')]);
 });
 
 test('a refused name stops the order',async()=>{

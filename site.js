@@ -71,6 +71,26 @@ window.replay=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classLi
   };
   Cart.badge();
 
+  // Pro's price, from price.js: [data-pro] shows it (struck-through full price first during a sale),
+  // [data-pro="plain"] only the price to pay, [data-pro-end] when the sale ends. While a sale is on,
+  // one banner at the top of the page (above the home headline) links to the Store. It all redraws itself the moment the sale ends.
+  window.drawPrices=function(){
+    const p=proPrice(),now=p.eur(p.price),bar=document.querySelector('.sale'),main=document.querySelector('main');
+    if(bar&&!p.sale)bar.remove();
+    if(p.sale&&!bar&&main&&!/^\/store(\.html)?$/.test(location.pathname)){
+      const a=document.createElement('a');a.className='sale';a.href='/store';
+      a.innerHTML='<b>SALE</b><span>Pro is <span data-pro></span> until '+p.endText+'</span><i aria-hidden="true">→</i>';
+      const h=document.querySelector('.hero .h1');h?h.before(a):main.prepend(a);sfxHover(a,'amethyst',.3);
+    }
+    document.querySelectorAll('[data-pro]').forEach(el=>{
+      el.innerHTML=p.sale&&el.dataset.pro!=='plain'?'<s><span class="vh">was </span>'+p.eur(p.full)+'</s><span class="vh">, now</span> '+now:now;
+    });
+    document.querySelectorAll('[data-pro-end]').forEach(el=>{el.hidden=!p.sale;el.textContent='Sale price until '+p.endText});
+  };
+  drawPrices();
+  const left=proPrice().ends-Date.now();
+  if(proPrice().sale&&left<2**31-1)setTimeout(()=>{drawPrices();dispatchEvent(new Event('pricechange'))},left+50);
+
   // a Minecraft head from a 64x64 skin, cropped with CSS only (no canvas, so it also works
   // when the page is opened straight from the folder): the hat layer (40,8) drawn over the face (8,8)
   window.playerHead=(el,skin)=>{

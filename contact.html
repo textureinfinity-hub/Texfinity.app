@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lXYSwTdg6Evq8JL0LywdLdDPcdQXBxlwbTO7XKErsSw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Aa3AxBKDZH8ktMDO14LfzYAhI2gJWNRXy1yHVBt3zI8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · Texfinity</title>
@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=ced47598">
+<link rel="stylesheet" href="/site.css?v=7143d4eb">
 <style>
 .makers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
 .maker{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:8px}
@@ -132,7 +132,8 @@ textarea.field{min-height:130px;resize:vertical;font-family:system-ui,sans-serif
 
 
 <script src="/knot-path.js?v=95220919"></script>
-<script src="/site.js?v=9c2caf20"></script>
+<script src="/price.js?v=b8f21f93"></script>
+<script src="/site.js?v=f94e1494"></script>
 <script>
 playerHead(document.getElementById('hE'),'/skins/imefou.png');
 playerHead(document.getElementById('hP'),'/skins/2potter.png');
@@ -143,7 +144,7 @@ Sfx.preload(['chest_open','chest_close','hat','villager_no','villager_yes','bund
 // the answers people can search
 const FAQ=[
   ['Where do I download Texfinity?','On the Download page. It is a normal Windows installer and it updates itself after that, so you always have the newest version.'],
-  ['Is Texfinity free?','The paint editor is free, and so is making and exporting packs. Pro, one payment of €20, unlocks everything else: paint effects, block details, totem pop colours, the sound editor, the 3D model editor, the skybox generator, plugins, Upscale, Showcase, Bedrock import and export, and linked folders.'],
+  ['Is Texfinity free?','The paint editor is free, and so is making and exporting packs. Pro, one payment of '+(p=>p.sale?p.eur(p.price)+' until '+p.endText+' (then '+p.eur(p.full)+')':p.eur(p.price))(proPrice())+', unlocks everything else: paint effects, block details, totem pop colours, the sound editor, the 3D model editor, the skybox generator, plugins, Upscale, Showcase, Bedrock import and export, and linked folders.'],
   ['Which Minecraft versions does it make packs for?','Minecraft Java Edition, from 1.6 up to the latest releases. You pick the version when you make a pack, and you can change it later.'],
   ['Why does Windows warn me when I open it?','Texfinity is new and not signed with a paid certificate yet, so SmartScreen may stop it the first time. Click "More info", then "Run anyway". The Download page shows the two screens.'],
   ['How do I know my download is the real Texfinity?','Only download it from texfinity.app or our Discord. The Download page shows the SHA-256 checksum of the current version: in PowerShell, run Get-FileHash on the file and check it matches exactly. If it does not, delete it and tell us.'],
