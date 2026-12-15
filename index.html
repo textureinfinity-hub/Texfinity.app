@@ -50,10 +50,10 @@ nav b svg{opacity:0} /* the knot loader lands here and becomes the logo */
 #kLit path{fill:none;stroke-linecap:butt;stroke-linejoin:round}
 
 /* hero */
-.hero{position:relative;min-height:max(100vh,560px);display:flex;flex-direction:column;align-items:center;padding-bottom:7vh;overflow:hidden}
+.hero{position:relative;min-height:max(100vh,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:7vh;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg) 85%);pointer-events:none}
 /* the block gets whatever height the text leaves free, and sizes itself to fit (--c is its edge length) */
-.stage{position:relative;flex:1 0 270px;align-self:stretch;padding:72px 0 32px;container-type:size;display:flex;align-items:center;justify-content:center;perspective:1400px;touch-action:pan-y;opacity:0;animation:stageIn 2s ease-in-out .1s forwards}
+.stage{position:relative;flex:1 0 270px;align-self:stretch;max-height:560px;padding:72px 0 32px;container-type:size;display:flex;align-items:center;justify-content:center;perspective:1400px;touch-action:pan-y;opacity:0;animation:stageIn 2s ease-in-out .1s forwards}
 .stage>*{--c:clamp(96px,(100cqh - 14px)/1.6,220px)}
 @keyframes stageIn{to{opacity:1}}
 .floor{position:absolute;width:1200px;height:1200px;top:52vh;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;transform:rotateX(72deg);mask:radial-gradient(closest-side,#000 30%,transparent)}
