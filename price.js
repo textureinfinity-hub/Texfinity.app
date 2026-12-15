@@ -7,6 +7,6 @@
   const eur=v=>'€'+(Number.isInteger(v)?v:v.toFixed(2));
   globalThis.proPrice=(now=Date.now())=>{
     const sale=now<SALE_END;
-    return{price:sale?SALE:FULL,full:FULL,sale,ends:SALE_END,endText:END_TEXT+', 00:00 Bulgarian time',eur};
+    return{price:sale?SALE:FULL,full:FULL,sale,ends:SALE_END,endDate:END_TEXT,endText:END_TEXT+', 00:00 Bulgarian time',eur};
   };
 })();

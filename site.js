@@ -79,7 +79,8 @@ window.replay=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classLi
     if(bar&&!p.sale)bar.remove();
     if(p.sale&&!bar&&main&&!/^\/store(\.html)?$/.test(location.pathname)){
       const a=document.createElement('a');a.className='sale';a.href='/store';
-      a.innerHTML='<b>SALE</b><span>Pro is <span data-pro></span> until '+p.endText+'</span><i aria-hidden="true">→</i>';
+      a.innerHTML='<b>SALE</b><span>Pro <span data-pro></span> <small>until '+p.endDate+'</small></span>';
+      a.title='Sale ends '+p.endText;
       const h=document.querySelector('.hero .h1');h?h.before(a):main.prepend(a);sfxHover(a,'amethyst',.3);
     }
     document.querySelectorAll('[data-pro]').forEach(el=>{

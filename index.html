@@ -29,7 +29,7 @@
 (function(){var m={shop:'/store',cart:'/store',account:'/store',features:'/features',download:'/download',contact:'/contact',answers:'/contact',privacy:'/privacy',terms:'/terms',tiers:'/tiers'};
 var h=location.hash.slice(1).toLowerCase();if(m[h])location.replace(m[h]);else if(h==='home')history.replaceState(null,'','/');})();
 </script>
-<link rel="stylesheet" href="/site.css?v=e5a890d6">
+<link rel="stylesheet" href="/site.css?v=dbc73e84">
 <style>
 /* only what the home page adds to, or does differently from, site.css */
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900}
@@ -288,7 +288,7 @@ body.dead{overflow:hidden}
 body.alive .death{opacity:0;pointer-events:none}
 
 /* everything in the hero waits until you respawn, then plays in order */
-body.dead .stage,body.dead .h1 .w,body.dead .sub,body.dead .cta-box,body.dead .note,body.dead .chip{animation-play-state:paused}
+body.dead .stage,body.dead .h1 .w,body.dead .sub,body.dead .cta-box,body.dead .note,body.dead .chip,body.dead .sale,body.dead .sale::after{animation-play-state:paused}
 body.dead nav{opacity:0;transform:translate(-50%,-20px)}
 body.landing nav{opacity:1;transform:translateX(-50%)}
 
@@ -616,8 +616,8 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
   if(seen||location.hash){wake();finish();const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView()}
 })();
 </script>
-<script src="/price.js?v=b8f21f93"></script>
-<script src="/site.js?v=f94e1494"></script>
+<script src="/price.js?v=7f3dc99a"></script>
+<script src="/site.js?v=9e00a9a4"></script>
 <script>
 // seeded random numbers, so the stars are in the same places on every visit
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);

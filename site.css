@@ -53,12 +53,19 @@ footer a{transition:color .1s}footer a:hover{color:var(--fg)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [data-pro] s{color:var(--dim);text-decoration-thickness:2px;margin-right:.2em}
 .sale-end:not([hidden]){display:block;margin-top:8px;font-size:12px;color:var(--gold)}
-.sale{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0 0 28px;padding:8px 14px 8px 10px;font-size:13px;line-height:1.4;color:var(--fg);background:rgba(16,0,16,.94);border:2px solid #5000ff;border-bottom-color:#28007f;box-shadow:0 0 0 2px rgba(16,0,16,.94),0 8px 24px rgba(0,0,0,.4);transition:transform .4s var(--spring),filter .1s}
+.sale{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0 0 28px;padding:8px 14px 8px 10px;font-size:13px;line-height:1.4;color:var(--fg);background:rgba(16,0,16,.94);border:2px solid #5000ff;border-bottom-color:#28007f;box-shadow:0 0 0 2px rgba(16,0,16,.94),0 8px 24px rgba(0,0,0,.4);transition:transform 160ms var(--out-expo),filter .1s;
+  --d:.1s;animation:saleIn .6s var(--out-expo) var(--d) both}
 .sale b{font-weight:400;color:var(--gold);text-shadow:2px 2px #3d3111;letter-spacing:.08em;flex:none}
-.sale i{font-style:normal;color:var(--ame);transition:transform .3s var(--out-expo)}
-.sale:hover{filter:brightness(1.12)}.sale:hover i{transform:translateX(3px)}.sale:active{transform:scale(.98)}
-.hero .sale{margin:0 auto 22px;max-width:calc(100% - 36px)}
+.sale small{font-size:inherit;color:var(--dim);white-space:nowrap}
+/* the enchanted-item glint: one sweep after it lands, and again on each hover (a second keyframe name restarts it) */
+.sale::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(185,140,255,.32) 48%,rgba(255,255,255,.18) 52%,transparent 65%);transform:translateX(-100%);animation:glint 1.1s var(--out-quad) calc(var(--d) + .45s) both}
+@keyframes saleIn{from{opacity:0;transform:translateY(8px) scale(.97);filter:blur(4px)}}
+@keyframes glint{to{transform:translateX(100%)}}@keyframes glint2{to{transform:translateX(100%)}}
+@media (hover:hover) and (pointer:fine){.sale:hover{filter:brightness(1.12)}.sale:hover::after{animation:glint2 .8s var(--out-quad) both}}
+.sale:active{transform:scale(.97)}
+.hero .sale{margin:0 auto 22px;max-width:calc(100% - 36px);--d:.85s}
 .sale:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.sale::after{display:none}}
 
 /* smooth page changes (Chrome and Edge 126+, Safari 18.2+): the old page fades out, the new one rises in,
    and the menu stays put as one piece instead of blinking. Other browsers just change page as normal. */
