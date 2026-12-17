@@ -1,0 +1,57 @@
+/* Christmas look for the whole site. To end the season, delete the xmas.css line from every page
+   (and set the first hero label in index.html back to respawn_anchor_top.png). */
+:root{
+  --bg:#07100d;--panel:#0d1915;--panel-2:#14251f;--line:rgba(214,255,236,.11);--dim:#a3b5ac;--faint:#6b7f75;
+  --em:#74dd90;--em-rgb:116 221 144;--on-em:#06210f;--ame:#e0484a;
+  --berry:#c42d34;
+}
+::selection{background:var(--berry);color:#fff}
+nav{background:rgba(12,24,20,.78)}.mnav{background:rgba(12,24,20,.97)}
+.btn.main{background:var(--berry);color:#fff}
+
+/* snowfall: the game's own snow texture, behind everything */
+body::before,body::after{content:"";position:fixed;z-index:-1;inset:-1024px 0 0;pointer-events:none;background:url(/vanilla/snowfall.png) 0 0/256px 1024px;image-rendering:pixelated;opacity:.3}
+body::after{inset:-768px 0 0;background-size:192px 768px;background-position:90px 0;opacity:.16}
+body:has(.legal-body)::before,body:has(.legal-body)::after{display:none} /* long reading pages stay calm */
+@media (prefers-reduced-motion:no-preference){
+  body::before{animation:snowA 26s linear infinite}
+  body::after{animation:snowB 34s linear infinite}
+  html::after{animation:twinkle 3.2s ease-in-out infinite}
+}
+@keyframes snowA{to{transform:translateY(1024px)}}
+@keyframes snowB{to{transform:translateY(768px)}}
+
+/* a string of lights along the top of every page; the two layers light different bulbs and cross-fade */
+html::before,html::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:45px;pointer-events:none;background:url(/vanilla/lights_a.png) 50% 0/192px 45px repeat-x;image-rendering:pixelated}
+html::after{background-image:url(/vanilla/lights_b.png);opacity:0}
+@keyframes twinkle{0%,35%{opacity:0}50%,85%{opacity:1}}
+
+/* snow lying on the cards */
+.card:not(.cart),.plan,.maker{position:relative} /* .cart is sticky already */
+.card::before,.plan::before,.product::before,.maker::before,.box::before,.win:not(:has(.bar))::before{content:"";position:absolute;inset:0 0 auto;height:15px;pointer-events:none;border-radius:19px 19px 0 0;background:url(/vanilla/snow_cap.png) 0 0/48px 15px repeat-x;image-rendering:pixelated}
+.win:not(:has(.bar)){position:relative}
+
+/* sale banner: wrapping paper instead of an item tooltip */
+.sale{background:#5d1216;border-color:var(--gold);border-bottom-color:#9a7420;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.sale small,.sale [data-pro] s{color:#f0c9c4}
+
+/* home */
+.face.f-front,.face.f-back,.face.f-left,.face.f-right{--t:url(/vanilla/christmas_chest_side.png)}
+#cube .f-front{--t:url(/vanilla/christmas_chest_front.png)}
+#cube .f-top{--t:url(/vanilla/christmas_chest_top.png)}
+#cube .f-bottom{--t:url(/vanilla/christmas_chest_bottom.png)}
+#cube .face{background:var(--t) 0 0/100% 100%!important;animation:none}
+.glow{background:radial-gradient(rgba(224,72,74,.26),transparent 65%)}
+.death::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(/vanilla/powder_snow_outline.png) 0 0/100% 100%;image-rendering:pixelated;opacity:.85}
+.plan.pro{background-color:var(--panel)}
+#about{background:#0a1511!important}
+.plan.pro .ticks li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2374dd90' d='M0 2h1v1h1v1H1V3H0zM2 3h1v1H2zM3 2h1v1H3zM4 1h1v1H4zM5 0h1v1H5zM2 4h1v1H2z'/%3E%3C/svg%3E")}
+
+/* download: the grass block got snowed on */
+.win .cube i{background:url(/vanilla/grass_block_snow.png) 0 0/100% 100%}
+.win .cube .t{background:url(/vanilla/snow.png) 0 0/100% 100%;background-blend-mode:normal}
+.code code{color:#b9efc8}
+
+/* tiers: the faint knot on the Pro card and the level-up orb */
+.plan .knot path{fill:var(--em)}
+.lvl{background:var(--panel)}.lvl .orb{background:radial-gradient(circle at 35% 35%,#eafff0,#74dd90 55%,#1f7a3c)}

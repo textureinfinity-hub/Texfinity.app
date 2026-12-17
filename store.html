@@ -23,11 +23,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=dbc73e84">
+<link rel="stylesheet" href="/site.css?v=92932924">
 <style>
 .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:40px;align-items:start}
 .card{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:24px}
-.product{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;border-color:rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.10),transparent 55%),var(--panel);position:relative;overflow:hidden;transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
+.product{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;border-color:rgb(var(--em-rgb)/.45);background:linear-gradient(160deg,rgb(var(--em-rgb)/.10),transparent 55%),var(--panel);position:relative;overflow:hidden;transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
 .art{aspect-ratio:1;border-radius:16px;background:#0b0b0f;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .art svg{width:120%;filter:drop-shadow(0 0 14px rgba(255,255,255,.35))}
 .product .tier{font-size:12px;letter-spacing:.08em;color:var(--em)}
@@ -58,7 +58,7 @@
 .total b{display:inline-block;color:var(--fg);font-weight:400;font-size:24px}
 label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
 input{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);font:inherit;font-size:14px;outline:0;transition:border-color .15s}
-input:focus{border-color:rgba(185,140,255,.6)}
+input:focus{border-color:rgb(var(--em-rgb)/.6)}
 .err{color:var(--red);font-size:12px;min-height:16px;margin-top:6px;transition:opacity .2s,transform .3s cubic-bezier(.23,1,.32,1)}
 .cart .btn{width:100%}
 .pay-note{color:var(--faint);font-size:12px;line-height:1.5;margin-top:10px}
@@ -71,7 +71,7 @@ input.bad{border-color:rgba(255,90,79,.7);animation:shake .4s cubic-bezier(.36,.
 .err:empty{opacity:0;transform:translateY(-4px)}
 /* the Pro card: a shine sweeps across it on hover */
 .product::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);transform:translateX(-120%)}
-.product:hover{translate:0 -4px;box-shadow:0 20px 40px -14px rgba(185,140,255,.4)}
+.product:hover{translate:0 -4px;box-shadow:0 20px 40px -14px rgb(var(--em-rgb)/.4)}
 .product:hover::after{transform:translateX(120%);transition:transform .8s cubic-bezier(.23,1,.32,1)}
 /* checkout: the paying steps pop-up, and the "next steps" panel after Ko-fi opens */
 .linkish{background:none;border:0;padding:0;font:inherit;color:var(--em);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -82,7 +82,7 @@ input.bad{border-color:rgba(255,90,79,.7);animation:shake .4s cubic-bezier(.36,.
 .next li span{display:block;color:var(--dim);font-family:system-ui,sans-serif;font-size:13px;line-height:1.5;margin-top:3px}
 .next li span b{color:var(--fg);font-weight:600}
 .deliver{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--panel-2);margin-bottom:6px}
-.deliver .ava{width:36px;height:36px;border-radius:50%;background:var(--em);color:#1b0b33;display:grid;place-items:center;flex:none}
+.deliver .ava{width:36px;height:36px;border-radius:50%;background:var(--em);color:var(--on-em);display:grid;place-items:center;flex:none}
 .deliver small{display:block;color:var(--dim);font-size:11px}.deliver b{font-weight:400;word-break:break-all}
 .acts{display:flex;justify-content:space-between;margin-top:12px;font-size:13px}
 #next .btn{margin-top:12px}
@@ -100,6 +100,7 @@ dialog.kofi h2{font-size:24px;font-weight:400;margin-bottom:16px}
 .kacts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
 @media (max-width:820px){.grid{grid-template-columns:1fr}.cart{position:static}.product{grid-template-columns:1fr}.art{max-width:180px}}
 </style>
+<link rel="stylesheet" href="/xmas.css?v=9265938f">
 </head>
 <body>
 <nav>

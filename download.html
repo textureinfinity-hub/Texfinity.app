@@ -23,10 +23,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=dbc73e84">
+<link rel="stylesheet" href="/site.css?v=92932924">
 <style>
-.win{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin-top:40px;padding:26px;border-radius:22px;border:1px solid rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.09),transparent 55%),var(--panel)}
-.stage{aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 60%,rgba(185,140,255,.18),transparent 65%),#0b0b0f;display:grid;place-items:center;perspective:600px}
+.win{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin-top:40px;padding:26px;border-radius:22px;border:1px solid rgb(var(--em-rgb)/.45);background:linear-gradient(160deg,rgb(var(--em-rgb)/.09),transparent 55%),var(--panel)}
+.stage{aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 60%,rgb(var(--em-rgb)/.18),transparent 65%),#0b0b0f;display:grid;place-items:center;perspective:600px}
 .cube{width:80px;height:80px;position:relative;transform-style:preserve-3d;animation:spin 10s linear infinite}
 @keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
 .cube i{position:absolute;inset:0;background:url(/vanilla/grass_block_side.png) 0 0/100% 100%;image-rendering:pixelated}
@@ -50,7 +50,7 @@
 .copy:hover{background:#22222a}
 .copy span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .2s}
 .copy .b{transform:translateY(100%);opacity:0;color:var(--em)}
-.copy.done{border-color:rgba(185,140,255,.5)}
+.copy.done{border-color:rgb(var(--em-rgb)/.5)}
 .copy.done .a{transform:translateY(-100%);opacity:0}.copy.done .b{transform:none;opacity:1}
 .hash{font-family:ui-monospace,monospace;font-size:11px;color:var(--fg);word-break:break-all;background:#0b0b0f;border-radius:8px;padding:8px 10px;margin-top:6px;border:1px solid var(--line)}
 
@@ -71,6 +71,7 @@
 @media (max-width:820px){.win{grid-template-columns:1fr;padding:20px}.stage{max-width:200px}.two{grid-template-columns:1fr}}
 @media (max-width:520px){.dlgs{grid-template-columns:1fr;gap:18px}.side{display:block;margin:12px 0 0}.code{flex-wrap:wrap}.soon{flex-direction:column;align-items:flex-start}.soon>div:last-child{text-align:left}}
 </style>
+<link rel="stylesheet" href="/xmas.css?v=9265938f">
 </head>
 <body>
 <nav>

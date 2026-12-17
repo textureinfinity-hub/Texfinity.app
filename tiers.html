@@ -23,11 +23,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Texfinity, the Minecraft texture pack maker, free for Windows">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/site.css?v=dbc73e84">
+<link rel="stylesheet" href="/site.css?v=92932924">
 <style>
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
 .plan{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
-.plan.pro{border-color:rgba(185,140,255,.45);background:linear-gradient(160deg,rgba(185,140,255,.10),transparent 55%),var(--panel);transition:translate .35s cubic-bezier(.23,1,.32,1),scale .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
+.plan.pro{border-color:rgb(var(--em-rgb)/.45);background:linear-gradient(160deg,rgb(var(--em-rgb)/.10),transparent 55%),var(--panel);transition:translate .35s cubic-bezier(.23,1,.32,1),scale .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
 .plan .tier{font-size:12px;letter-spacing:.08em;color:var(--dim)}
 .plan.pro .tier{color:var(--em)}
 .plan h2{font-size:34px;font-weight:400}
@@ -41,20 +41,20 @@
 .mrow:hover{background:rgba(255,255,255,.025)}
 .mrow small{display:block;color:var(--faint);font-size:12px;margin-top:3px}
 .mhead{border-top:0;background:var(--panel);font-size:12px;letter-spacing:.08em;color:var(--dim)}
-.mgroup{padding:16px 20px 8px;font-size:11px;letter-spacing:.1em;color:var(--em);border-top:1px solid var(--line);background:rgba(185,140,255,.03)}
+.mgroup{padding:16px 20px 8px;font-size:11px;letter-spacing:.1em;color:var(--em);border-top:1px solid var(--line);background:rgb(var(--em-rgb)/.03)}
 .c{text-align:center}
 .yes{color:var(--em);font-size:16px}.no{color:var(--faint)}
 .note{margin-top:22px;color:var(--dim);font-size:13px;text-align:center}
 
 /* "level up" toast when Pro goes into the cart */
-.lvl{position:fixed;left:50%;bottom:32px;transform:translate(-50%,30px);opacity:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:14px;background:#111116;border:1px solid rgba(185,140,255,.35);pointer-events:none;transition:transform .5s var(--spring),opacity .25s}
+.lvl{position:fixed;left:50%;bottom:32px;transform:translate(-50%,30px);opacity:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:14px;background:#111116;border:1px solid rgb(var(--em-rgb)/.35);pointer-events:none;transition:transform .5s var(--spring),opacity .25s}
 .lvl.show{transform:translate(-50%,0);opacity:1}
-.lvl .orb{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3e9ff,#b98cff 55%,#5a2fa0);color:#1b0b33;display:grid;place-items:center;font-size:12px}
+.lvl .orb{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3e9ff,#b98cff 55%,#5a2fa0);color:var(--on-em);display:grid;place-items:center;font-size:12px}
 .lvl small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
 
 /* the Pro card rises and a shine sweeps across it on hover (translate/scale, so it never fights the entrance animation) */
 .plan.pro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);transform:translateX(-120%)}
-.plan.pro:hover{translate:0 -6px;scale:1.015;box-shadow:0 20px 40px -14px rgba(185,140,255,.45)}
+.plan.pro:hover{translate:0 -6px;scale:1.015;box-shadow:0 20px 40px -14px rgb(var(--em-rgb)/.45)}
 .plan.pro:hover::after{transform:translateX(120%);transition:transform .8s cubic-bezier(.23,1,.32,1)}
 /* the ✓ marks pop in one after another when the table scrolls into view */
 .matrix .yes{display:inline-block}
@@ -64,6 +64,7 @@
 @media (prefers-reduced-motion:reduce){.matrix:not(.go) .yes{opacity:1}}
 @media (max-width:760px){.plans{grid-template-columns:1fr}.mrow{grid-template-columns:1fr 64px 64px}}
 </style>
+<link rel="stylesheet" href="/xmas.css?v=9265938f">
 </head>
 <body>
 <nav>
