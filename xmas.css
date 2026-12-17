@@ -1,5 +1,6 @@
 /* Christmas look for the whole site. To end the season, delete the xmas.css line from every page
-   (and set the first hero label in index.html back to respawn_anchor_top.png). */
+   (and set the first hero label in index.html back to respawn_anchor_top.png,
+   and og:image on every page back to og-card.png, the normal link preview). */
 :root{
   --bg:#07100d;--panel:#0d1915;--panel-2:#14251f;--line:rgba(214,255,236,.11);--dim:#a3b5ac;--faint:#6b7f75;
   --em:#74dd90;--em-rgb:116 221 144;--on-em:#06210f;--ame:#e0484a;
