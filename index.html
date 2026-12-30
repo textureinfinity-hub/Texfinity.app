@@ -198,7 +198,7 @@ body.landing nav{opacity:1;transform:none}
 .pic>img{display:block;width:100%;height:auto;mask:linear-gradient(#000 62%,rgb(0 0 0/.25))}
 .cap{position:absolute;left:24px;right:24px;bottom:28px;max-width:780px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:12px;background:#0b0c0e;border:1px solid rgb(255 255 255/.16);box-shadow:0 20px 50px rgb(0 0 0/.5)}
 .cap .pix{width:32px;height:32px;flex:none}
-.cap div{flex:1;font-size:17px}
+.cap div{flex:1;font-size:17px}.cap span{color:var(--dim)}
 .cap p{margin-top:4px;font:15px/1.45 Archivo,system-ui,sans-serif;color:var(--dim)}
 
 /* facts */
@@ -401,7 +401,7 @@ body.landing nav{opacity:1;transform:none}
   .why .col{padding:88px 20px}
   .fh,.rest .col{padding:56px 20px 48px}.rest .col{padding-bottom:0}.plane{width:auto;margin-inline:-20px;--g:calc((100vw - 26px)/4);height:calc(var(--g)*4)}
   /* four columns: every block moves to where it fits */
-  .blk:nth-of-type(3){--x:2!important}.blk:nth-of-type(4){--x:3!important}.blk:nth-of-type(6){--x:1!important;--y:3!important}
+  .blk:nth-of-type(3){--x:2!important}.blk:nth-of-type(4){--x:3!important}.blk:nth-of-type(5){--x:1!important;--y:3!important}
   .blk{font-size:11px}.blk .pix{width:28px;height:28px}
   .st{height:360px}.pie:not(.k),.arr{display:none}.pie.k{width:min(var(--w),100%);max-height:none;translate:none}
   .strip{left:16px;bottom:24px;width:1000px}#p31 .pie{--w:236px!important}
@@ -426,7 +426,7 @@ body.landing nav{opacity:1;transform:none}
 </style>
 <noscript><style>
 .death,.knot-intro,.ws,.stage,.show [role=tablist]{display:none}
-[role=tabpanel][hidden]{display:block!important}
+[role=tabpanel][hidden]{display:block!important}.st:has(.pane){height:auto}.pane{height:460px}.pane[hidden]{display:flex!important}
 body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
 .h1 .w,.sub,.cta-box,.app,.big.rv{opacity:1!important;animation:none;filter:none;transform:none;clip-path:none!important}
 </style></noscript>
@@ -521,11 +521,11 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
       </div>
       <div class="pic" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
         <img src="/shots/model-app.webp" width="1440" height="782" loading="lazy" alt="The 3D model editor: a sword made of cubes with arrows to move the picked cube, tools on the left and its size and position on the right">
-        <div class="cap"><i class="pix" style="background-image:url(/vanilla/amethyst_block.png)"></i><div>3D models<p>Turn flat items into real models, cube by cube.</p></div><a class="btn ghost" href="/features#f1">See the model editor</a></div>
+        <div class="cap"><i class="pix" style="background-image:url(/vanilla/amethyst_block.png)"></i><div>3D models <span>Pro</span><p>Turn flat items into real models, cube by cube.</p></div><a class="btn ghost" href="/features#f1">See the model editor</a></div>
       </div>
       <div class="pic" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
         <img src="/shots/sky-app.webp" width="1406" height="866" loading="lazy" alt="The skybox generator showing an orange sunrise, with colour and motion settings and a row of other skies">
-        <div class="cap"><i class="pix" style="--n:5;background-image:url(/vanilla/sea_lantern.png)"></i><div>Skies<p>Over 100 animated skies, or one made from your own picture or video.</p></div><a class="btn ghost" href="/features#f2">See the sky generator</a></div>
+        <div class="cap"><i class="pix" style="--n:5;background-image:url(/vanilla/sea_lantern.png)"></i><div>Skies <span>Pro</span><p>Over 100 animated skies, or one made from your own picture or video.</p></div><a class="btn ghost" href="/features#f2">See the sky generator</a></div>
       </div>
     </div>
   </div>
@@ -681,6 +681,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
 <section class="s rest">
   <div class="col">
     <div class="txt">
+      <p class="eb"><i class="pix" style="background-image:url(/vanilla/oak_log.png)"></i>Smaller tools <span>Pro</span></p>
       <h2 class="big rv">And the small jobs in between</h2>
       <p class="copy">Give a block random variants, recolour the totem pop, bring a pack over from Bedrock or work straight in your own folder.</p>
       <a class="btn ghost" href="/tiers">Compare Free and Pro</a>
@@ -688,11 +689,10 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
     <div class="plane">
       <a class="blk" style="--x:1;--y:1" href="/tiers"><i class="pix" style="background-image:url(/vanilla/grass_block_side.png)"></i>Block details</a>
       <a class="blk" style="--x:3;--y:0" href="/tiers"><i class="pix" style="--n:3;background-image:url(/vanilla/magma.png)"></i>Totem pop colours</a>
-      <a class="blk" style="--x:4;--y:2" href="/tiers"><i class="pix" style="background-image:url(/vanilla/stone.png)"></i>Bedrock import</a>
+      <a class="blk" style="--x:4;--y:2" href="/tiers"><i class="pix" style="background-image:url(/vanilla/stone.png)"></i>Bedrock packs</a>
       <a class="blk" style="--x:2;--y:3" href="/tiers"><i class="pix" style="background-image:url(/vanilla/oak_log.png)"></i>Linked folders</a>
-      <a class="blk" style="--x:0;--y:2" href="/tiers"><i class="pix" style="--n:32;background-image:url(/vanilla/nether_portal.png)"></i>Test in game</a>
-      <a class="blk" style="--x:5;--y:1" href="/features#f7"><i class="pix" style="--n:4;background-image:url(/vanilla/sculk.png)"></i>Themes</a>
-      <i class="hole" style="--x:2;--y:1"></i><i class="hole" style="--x:4;--y:1"></i><i class="hole" style="--x:3;--y:2"></i><i class="hole" style="--x:5;--y:3"></i><i class="hole" style="--x:0;--y:4"></i><i class="hole" style="--x:6;--y:0"></i>
+      <a class="blk" style="--x:5;--y:1" href="/tiers"><i class="pix" style="background-image:url(/vanilla/oak_planks.png)"></i>Your name in the credits</a>
+      <i class="hole" style="--x:0;--y:2"></i><i class="hole" style="--x:2;--y:1"></i><i class="hole" style="--x:4;--y:1"></i><i class="hole" style="--x:3;--y:2"></i><i class="hole" style="--x:5;--y:3"></i><i class="hole" style="--x:0;--y:4"></i><i class="hole" style="--x:6;--y:0"></i>
     </div>
   </div>
 </section>
