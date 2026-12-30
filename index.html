@@ -29,7 +29,7 @@
 (function(){var m={shop:'/store',cart:'/store',account:'/store',features:'/features',download:'/download',contact:'/contact',answers:'/contact',privacy:'/privacy',terms:'/terms',tiers:'/tiers'};
 var h=location.hash.slice(1).toLowerCase();if(m[h])location.replace(m[h]);else if(h==='home')history.replaceState(null,'','/');})();
 </script>
-<link rel="stylesheet" href="/site.css?v=92932924">
+<link rel="stylesheet" href="/site.css?v=5d66f05d">
 <style>
 /* only what the home page adds to, or does differently from, site.css */
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900}
@@ -289,8 +289,8 @@ body.alive .death{opacity:0;pointer-events:none}
 
 /* everything in the hero waits until you respawn, then plays in order */
 body.dead .stage,body.dead .h1 .w,body.dead .sub,body.dead .cta-box,body.dead .note,body.dead .chip,body.dead .sale,body.dead .sale::after{animation-play-state:paused}
-body.dead nav{opacity:0;transform:translate(-50%,-20px)}
-body.landing nav{opacity:1;transform:translateX(-50%)}
+body.dead nav{opacity:0;transform:translateY(-20px)}
+body.landing nav{opacity:1;transform:none}
 
 @media (max-width:820px){.grid{grid-template-columns:1fr}.card,.card.s2,.card.s4{grid-column:auto}.creator{grid-template-columns:1fr}}
 
@@ -311,10 +311,10 @@ body.landing nav{opacity:1;transform:translateX(-50%)}
 </style>
 <noscript><style>
 .death,.knot-intro,.cube-wrap,.orbit,.hint{display:none}
-body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
+body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
 .stage,.sub,.cta-box,.note,.rv{opacity:1!important;animation:none;filter:none;transform:none;clip-path:none!important}
 </style></noscript>
-<link rel="stylesheet" href="/xmas.css?v=bfc15b1a">
+<link rel="stylesheet" href="/xmas.css?v=536fbcc0">
 </head>
 <body class="dead">
 
@@ -500,7 +500,15 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
   <p class="ask">Questions first? <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a></p>
 </section>
 </main>
-<footer><span>Texfinity · Made by Efou and Potter · Not affiliated with Mojang or Microsoft</span><span><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></span></footer>
+<footer>
+  <div class="f-cols">
+    <div><b>Texfinity</b><a href="/download">Download</a><a href="/tiers">Free and Pro</a><a href="/store">Store</a></div>
+    <div><b>Features</b><a href="/features#f0">Paint editor</a><a href="/features#f1">3D models</a><a href="/features#f2">Skyboxes</a><a href="/features#f3">Sounds</a><a href="/features">All features</a></div>
+    <div><b>Help</b><a href="/#faq">FAQ</a><a href="/contact">Contact</a><a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Discord</a></div>
+    <div><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+  <p class="f-end">Made by Efou and Potter. Not affiliated with Mojang or Microsoft.</p>
+</footer>
 
 <script src="/knot-path.js?v=95220919"></script>
 <script>
@@ -618,7 +626,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:translateX(-50%)}
 })();
 </script>
 <script src="/price.js?v=26b898e5"></script>
-<script src="/site.js?v=9e00a9a4"></script>
+<script src="/site.js?v=cfa4be66"></script>
 <script>
 // seeded random numbers, so the stars are in the same places on every visit
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);

@@ -7,7 +7,7 @@
   --berry:#c42d34;
 }
 ::selection{background:var(--berry);color:#fff}
-nav{background:rgba(12,24,20,.78)}.mnav{background:rgba(12,24,20,.97)}
+nav{background:rgba(12,24,20,.88)}.mnav{background:rgba(12,24,20,.97)}
 .btn.main{background:var(--berry);color:#fff}
 
 /* snowfall: the game's own snow texture, behind everything */
@@ -22,8 +22,8 @@ body:has(.legal-body)::before,body:has(.legal-body)::after{display:none} /* long
 @keyframes snowA{to{transform:translateY(1024px)}}
 @keyframes snowB{to{transform:translateY(768px)}}
 
-/* a string of lights along the top of every page; the two layers light different bulbs and cross-fade */
-html::before,html::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:45px;pointer-events:none;background:url(/vanilla/lights_a.png) 50% 0/192px 45px repeat-x;image-rendering:pixelated}
+/* a string of lights hanging from the menu bar on every page; the two layers light different bulbs and cross-fade */
+html::before,html::after{content:"";position:absolute;z-index:1;inset:60px 0 auto;height:45px;pointer-events:none;background:url(/vanilla/lights_a.png) 50% 0/192px 45px repeat-x;image-rendering:pixelated}
 html::after{background-image:url(/vanilla/lights_b.png);opacity:0}
 @keyframes twinkle{0%,35%{opacity:0}50%,85%{opacity:1}}
 
