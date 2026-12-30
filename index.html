@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-VQJ1fNDx5qnkpXVYwg/1BQ3QYsg51MEgcTOkUV+uTPE=' 'sha256-AS1sOXQIr69U8HHWo24aQHyKovCalPe+7oV+D64s8+M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-8AqgXmx8MsqmcC10cE6h8DfMk3L2gxV+rwd+EtFpSIc=' 'sha256-6XaGxrSzz2TylxeXKZt3zFHILmGiDlnuQzaphlDbhK8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Texfinity: the Minecraft texture pack maker</title>
@@ -33,7 +33,6 @@ var h=location.hash.slice(1).toLowerCase();if(m[h])location.replace(m[h]);else i
 <style>
 /* only what the home page adds to, or does differently from, site.css */
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900}
-:root{--dia:#4fe3e0}
 html{scroll-behavior:smooth}
 body{display:block;font-family:Minecraft,Archivo,system-ui,sans-serif;overflow-x:hidden}
 main{max-width:none;padding:0}
@@ -49,15 +48,6 @@ nav b svg{opacity:0} /* the knot loader lands here and becomes the logo */
 #kBase{fill:#fff;opacity:0}
 #kLit path{fill:none;stroke-linecap:butt;stroke-linejoin:round}
 
-/* hero */
-.hero{position:relative;min-height:max(100vh,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:7vh;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg) 85%);pointer-events:none}
-/* the block gets whatever height the text leaves free, and sizes itself to fit (--c is its edge length) */
-.stage{position:relative;flex:1 0 270px;align-self:stretch;max-height:560px;padding:72px 0 32px;container-type:size;display:flex;align-items:center;justify-content:center;perspective:1400px;touch-action:pan-y;opacity:0;animation:stageIn 2s ease-in-out .1s forwards}
-.stage>*{--c:clamp(96px,(100cqh - 14px)/1.6,220px)}
-@keyframes stageIn{to{opacity:1}}
-.floor{position:absolute;width:1200px;height:1200px;top:52vh;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;transform:rotateX(72deg);mask:radial-gradient(closest-side,#000 30%,transparent)}
-.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(rgb(var(--em-rgb)/.22),transparent 65%);animation:anchorGlow 3.2s ease-in-out infinite}
 .cube-wrap{position:absolute;transform-style:preserve-3d;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-14px)}}
 .cube{width:var(--c);height:var(--c);position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(38deg)}
@@ -74,74 +64,12 @@ nav b svg{opacity:0} /* the knot loader lands here and becomes the logo */
 .f-back{transform:rotateY(180deg) translateZ(calc(var(--c)/2))}
 .f-left{transform:rotateY(-90deg) translateZ(calc(var(--c)/2));filter:brightness(.6)}
 .f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--c)/2));filter:brightness(.4)}
-.orbit{position:absolute;width:var(--c);height:var(--c);pointer-events:none}
-.chip{position:absolute;padding:6px 10px;border-radius:8px;background:rgba(17,17,22,.85);border:1px solid var(--line);font-size:12px;display:flex;gap:6px;align-items:center;white-space:nowrap;opacity:0;animation:chipIn .9s var(--spring) forwards}
-.chip i{width:8px;height:8px;border-radius:2px;display:block}
-@keyframes chipIn{from{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.6)}to{opacity:1;transform:none}}
-.hint{position:absolute;top:calc(50% + 28px + var(--c)*.8);font-size:13px;letter-spacing:0;text-transform:none}
-
-.h1{position:relative;z-index:2;text-align:center;font-size:clamp(40px,4.6vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1;max-width:18em;text-wrap:balance}
-.h1 .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(20%);animation:wIn .9s var(--out-expo) forwards;animation-delay:calc(1s + var(--i)*70ms)}
-.h1:focus{outline:none}
-.h1 .em{color:var(--em)}
-@keyframes wIn{to{opacity:1;filter:none;transform:none}}
-.sub{position:relative;z-index:2;text-align:center;color:var(--dim);margin-top:18px;line-height:1.5;font-size:16px;opacity:0;animation:wIn .9s var(--out-expo) 1.7s forwards}
-.sub b{color:var(--fg);font-weight:600}
-
-.cta-box{position:relative;z-index:2;margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;opacity:0;animation:wIn .9s var(--out-expo) 1.85s forwards}
-/* phones and tablets can't run the installer */
-.cta-box .pc{display:none;margin-top:6px;flex-basis:100%;text-align:center;font-size:16px;color:var(--fg)}
-@media (hover:none) and (pointer:coarse){.cta-box .pc{display:block}}
-.note{position:relative;z-index:2;margin-top:14px;font-size:12px;color:var(--dim);display:flex;gap:8px;align-items:center;opacity:0;animation:wIn .9s var(--out-expo) 2s forwards}
-.note i{width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 0 0 rgb(var(--em-rgb)/.6);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px rgb(var(--em-rgb)/0)}100%{box-shadow:0 0 0 0 rgb(var(--em-rgb)/0)}}
-
-/* reveal helpers */
-.rv{opacity:0;transform:translateY(24px);animation:none;transition:opacity .8s var(--out-expo),transform .8s var(--out-expo)}
-.rv.in{opacity:1;transform:none}
-section{position:relative;padding:120px 24px}
-.wrap{max-width:1120px;margin:0 auto}
-
-/* demo app window (grows 95% -> 100% while scrolling) */
-.demo{padding-top:40px}
-.frame{border-radius:20px;border:1px solid var(--line);background:var(--panel);overflow:hidden;transform:scale(var(--s,.95));transform-origin:50% 0;box-shadow:0 40px 120px -40px rgb(var(--em-rgb)/.25)}
-.frame img{display:block;width:100%;height:auto}
 .shot-note{margin-top:16px;text-align:center;font-size:13px;color:var(--dim)}
-.quotes+.shot-note{margin-top:12px}
-
-/* quotes */
-.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1120px;margin:0 auto;padding:40px 24px 0}
 .q{display:flex;gap:12px;font-size:14px;line-height:1.5;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:opacity .8s var(--out-expo),transform .8s var(--out-expo),translate .3s cubic-bezier(.23,1,.32,1),border-color .2s,box-shadow .3s}
 .q .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-family:Minecraft,monospace;color:#08080a;background:var(--c)}
 .q .qh{display:flex;align-items:center;gap:8px;margin-bottom:3px;font-family:Minecraft,monospace}
 .q .qh b{font-weight:400;color:var(--fg)}
 .q .score{font-size:11px;padding:1px 7px;border-radius:99px;background:rgb(var(--em-rgb)/.12);color:var(--em)}
-.quotes .w{grid-column:span 2}
-@media (max-width:900px){.quotes{grid-template-columns:1fr}.quotes .w{grid-column:auto}}
-
-/* manifesto: words light up while scrolling */
-.manifesto{min-height:150vh}
-.manifesto .sticky{display:contents}
-.manifesto p{position:sticky;top:calc(50vh - 3em);font-size:clamp(28px,3.6vw,46px);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:980px;margin:0 auto}
-.manifesto .mw{color:#6f6f7c;transition:color .25s var(--out-quad)}
-.manifesto .mw.on{color:var(--fg)}
-.manifesto .mw.on.hl{color:var(--em)}
-
-/* feature cards */
-.big{font-size:clamp(40px,5vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1;text-align:center}
-.big span{color:var(--faint)}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:56px}
-.card{grid-column:span 3;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:24px;min-height:380px;display:flex;flex-direction:column;overflow:hidden;position:relative;transition:transform .16s var(--out-quad),filter .2s ease-out,border-color .2s}
-/* the heading's link covers the whole card, with a pixel arrow in the corner */
-.card h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10' shape-rendering='crispEdges'%3E%3Cpath fill='%239a9aa6' d='M0 4h8V0h1v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1H9v1H8V6H0z'/%3E%3C/svg%3E") no-repeat right 24px top 24px/21px}
-.card h3 a:focus-visible{outline:none}.card h3 a:focus-visible::after{outline:2px solid #fff;outline-offset:-2px}
-@media (hover:hover) and (pointer:fine){.card:has(h3 a):hover{transform:scale(1.02);filter:brightness(1.1);border-color:rgba(255,255,255,.16)}}
-.card:has(h3 a):active{transform:scale(.99);transition-duration:.1s}
-.card.s2{grid-column:span 2}.card.s4{grid-column:span 4}
-.card .tagf{font-size:20px;line-height:1;color:var(--dim);margin-bottom:10px}
-.card .tagf.pro{color:var(--em)}
-.card h3{text-wrap:balance;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.card h3 span{color:var(--dim)}
 .vis{flex:1;display:flex;align-items:center;justify-content:center;margin-top:20px;position:relative}
 /* effects tiles */
 .fx{display:grid;grid-template-columns:repeat(5,52px);gap:8px}
@@ -150,7 +78,6 @@ section{position:relative;padding:120px 24px}
 .mini{width:110px;height:110px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
 @keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
 .mini .face{box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
-.gizmo{position:absolute;left:30%;bottom:18%;width:70px;height:70px}
 /* sky */
 .sky{width:100%;height:200px;border-radius:12px;background:linear-gradient(#1a0f3d,#6d3fb0 55%,#f6a35b 80%,#2a1b4a);position:relative;overflow:hidden}
 .sky i{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 3s infinite}
@@ -197,7 +124,6 @@ section{position:relative;padding:120px 24px}
 .faq details.closing p{opacity:0;transform:translateY(-6px)}
 @keyframes ansIn{from{opacity:0;transform:translateY(-6px)}}
 
-/* ---------- small animations ---------- */
 /* review cards lift on hover (uses `translate`, so it never fights the scroll reveal's `transform`) */
 @media (hover:hover) and (pointer:fine){
 .q:hover{translate:0 -4px;border-color:rgb(var(--em-rgb)/.35);box-shadow:0 14px 30px -10px rgb(var(--em-rgb)/.35)}
@@ -205,30 +131,8 @@ section{position:relative;padding:120px 24px}
 .duo div:hover i{animation:nod .7s cubic-bezier(.45,0,.55,1)}
 }
 @keyframes nod{25%{transform:perspective(200px) rotateX(16deg)}55%{transform:perspective(200px) rotateX(-8deg) rotateY(10deg)}80%{transform:perspective(200px) rotateY(-6deg)}}
-/* "Test in game": the ▶ pulses; hovering the card shows Minecraft reloading the pack */
-.tig{text-align:center}
-.tig .big2{font-size:44px;color:var(--em);letter-spacing:-.02em;display:inline-flex;align-items:center;gap:12px}
-.tig .tri{display:inline-block;animation:triPulse 1.8s ease-in-out infinite}
-@keyframes triPulse{50%{transform:scale(1.18);filter:drop-shadow(0 0 8px rgb(var(--em-rgb)/.7))}}
-.tig .rl{margin-top:10px;font-size:12px;color:var(--dim);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .3s cubic-bezier(.23,1,.32,1)}
-.tig .bar2{width:170px;height:3px;border-radius:2px;background:#23232c;margin:8px auto 0;overflow:hidden}
-.tig .bar2 i{display:block;height:100%;width:0;background:var(--em)}
-@media (hover:hover) and (pointer:fine){
-.card:hover .tig .rl{opacity:1;transform:none}
-.card:hover .tig .bar2 i{animation:reload 1.4s cubic-bezier(.23,1,.32,1) both}
-}
-@keyframes reload{to{width:100%}}
-
-/* final */
-.final{text-align:center;padding:60px 24px 100px;background:radial-gradient(60% 50% at 50% 100%,rgb(var(--em-rgb)/.12),transparent)}
-.final .cta-box{margin:28px auto 0;opacity:1;animation:none}
-
-/* section headings load in block by block, like chunks (a stepped wipe instead of the generic fade) */
-.big.rv{transform:none;clip-path:inset(-.2em 100% -.2em 0);transition:clip-path .55s steps(9,end),opacity .15s}
-.big.rv.in{clip-path:inset(-.2em 0 -.2em 0)}
-
 /* Discord strip under the reviews: they come from there, so the invite sits right where the proof is */
-.dc{max-width:1072px;margin:14px auto 0;display:flex;align-items:center;gap:18px;padding:16px 16px 16px 22px;border-radius:16px;background:linear-gradient(90deg,rgba(88,101,242,.16),rgba(88,101,242,.04));border:1px solid rgba(88,101,242,.35)}
+.dc{margin-top:14px;display:flex;align-items:center;gap:18px;padding:16px 16px 16px 22px;border-radius:16px;background:linear-gradient(90deg,rgba(88,101,242,.16),rgba(88,101,242,.04));border:1px solid rgba(88,101,242,.35)}
 .dc img{flex:none;width:44px;height:auto;filter:brightness(0) invert(1)} /* the mark file is dark: show it white */
 .dc p{flex:1;font-size:14px;line-height:1.5;color:var(--dim)}
 .dc p b{color:var(--fg);font-weight:400}
@@ -236,7 +140,7 @@ section{position:relative;padding:120px 24px}
 /* the logo hops like a dropped item when you point at the strip */
 @media (hover:hover) and (pointer:fine){.dc:hover img{animation:hop .5s cubic-bezier(.3,0,.4,1)}}
 @keyframes hop{40%{transform:translateY(-7px)}70%{transform:translateY(1px)}}
-@media (max-width:700px){.dc{flex-wrap:wrap;margin:14px 24px 0;padding:18px}.dc p{flex-basis:calc(100% - 62px)}.dc .btn{flex:1}}
+@media (max-width:700px){.dc{flex-wrap:wrap;padding:18px}.dc p{flex-basis:calc(100% - 62px)}.dc .btn{flex:1}}
 
 /* Free vs Pro */
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:880px;margin:56px auto 0}
@@ -258,11 +162,8 @@ section{position:relative;padding:120px 24px}
   background-size:250% 100%;background-position:150% 0;animation:glint 5s cubic-bezier(.45,0,.55,1) 1s infinite}
 @keyframes glint{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
 #pro .shot-note a{color:var(--em)}
-#pro .big.rv{transition-delay:0s!important}#pro .plan.rv{transition-delay:80ms!important}#pro .plan.pro.rv{transition-delay:160ms!important}
 @media (max-width:820px){.plans{grid-template-columns:1fr}}
 .faq details p a,.ask a{color:var(--em)}
-.ask{margin-top:22px;font-size:14px;color:var(--dim)}
-
 /* ---------- death screen landing: comes in like the game, red first, then the title drops in, then the rest ---------- */
 .death{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:linear-gradient(to bottom,rgba(80,0,0,.38),rgba(160,0,0,.6)),#1a0505;
@@ -288,19 +189,186 @@ body.dead{overflow:hidden}
 body.alive .death{opacity:0;pointer-events:none}
 
 /* everything in the hero waits until you respawn, then plays in order */
-body.dead .stage,body.dead .h1 .w,body.dead .sub,body.dead .cta-box,body.dead .note,body.dead .chip,body.dead .sale,body.dead .sale::after{animation-play-state:paused}
+body.dead .h1 .w,body.dead .sub,body.dead .cta-box,body.dead .ws,body.dead .sale,body.dead .sale::after{animation-play-state:paused}
 body.dead nav{opacity:0;transform:translateY(-20px)}
 body.landing nav{opacity:1;transform:none}
 
-@media (max-width:820px){.grid{grid-template-columns:1fr}.card,.card.s2,.card.s4{grid-column:auto}.creator{grid-template-columns:1fr}}
 
+/* hero: the pitch on the left, then the app itself, playing a short demo you can take over */
+.hero{position:relative;max-width:1168px;margin:0 auto;padding:150px 24px 0}
+.h1{font-size:clamp(38px,5vw,64px);font-weight:400;letter-spacing:-.02em;line-height:1.06;max-width:17em;text-wrap:balance}
+.h1 .w{display:inline-block;opacity:0;transform:translateY(20%);animation:wIn .9s var(--out-expo) forwards;animation-delay:calc(.2s + var(--i)*50ms)}
+.h1:focus{outline:none}
+@keyframes wIn{to{opacity:1;transform:none}}
+.sub,.copy{font-family:Archivo,system-ui,sans-serif;color:var(--dim);font-size:18px;line-height:1.55}
+.sub{margin-top:18px;max-width:36em;opacity:0;animation:wIn .9s var(--out-expo) .7s forwards}
+.hero .sale{margin:0 0 22px;--d:.1s}
+.cta-box{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .cta-box{opacity:0;animation:wIn .9s var(--out-expo) .85s forwards}
+/* phones and tablets can't run the installer */
+.cta-box .pc{display:none;margin-top:6px;flex-basis:100%;font-size:16px;color:var(--fg)}
+@media (hover:none) and (pointer:coarse){.cta-box .pc{display:block}}
+
+/* the demo window */
+.ws{margin-top:56px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;font-family:Archivo,system-ui,sans-serif;font-size:14px;opacity:0;animation:wIn 1s var(--out-expo) 1s forwards;box-shadow:0 40px 120px -40px rgb(var(--em-rgb)/.25)}
+.ws button{font:inherit;color:inherit;cursor:pointer}
+.ws-top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.ws-top img{width:22px;height:22px}
+.ws-top .path{flex:1;text-align:center;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws-play{border:0;border-radius:8px;padding:9px 16px;background:var(--em)!important;color:var(--on-em)!important;font-weight:600!important;transition:transform .16s}
+.ws-play:active{transform:scale(.97)}
+.ws-body{display:grid;grid-template-columns:minmax(0,1fr) 280px;height:540px}
+.ws-view{position:relative;background:#101113;display:grid;place-items:center;overflow:hidden}
+.ws-view canvas{image-rendering:pixelated;display:block}
+#paint{width:min(88%,460px);aspect-ratio:1;cursor:crosshair;touch-action:pan-y;background:repeating-conic-gradient(#26282b 0 25%,#1d1f22 0 50%) 0 0/12.5% 12.5%}
+.ws-grid{position:absolute;width:min(88%,460px);aspect-ratio:1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 6.25%,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/6.25% 100%}
+.ws-cur{position:absolute;inset:0;margin:auto;width:min(88%,460px);aspect-ratio:1;pointer-events:none}
+.ws-cur i{position:absolute;width:6.25%;height:6.25%;outline:2px solid #fff;outline-offset:1px;left:calc(var(--x)*6.25%);top:calc(var(--y)*6.25%);transition:left .05s linear,top .05s linear}
+#game{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .25s}
+.ws.playing #game{opacity:1}
+.ws-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 12px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none}
+.ws-side{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.ws-side h3{font-size:13px;font-weight:600;color:var(--dim);margin-bottom:8px}
+.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.sw button{aspect-ratio:1;min-width:0;border:0;border-radius:5px;background:var(--c);padding:0}
+.sw button[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
+.ws .opt{border:1px solid var(--line);background:var(--panel-2);border-radius:8px;padding:8px 10px;text-align:left}
+.ws .opt[aria-pressed=true]{border-color:var(--em);color:var(--em)}
+.ws button:focus-visible,.tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fxs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ws-side .opt.wide{width:100%;margin-top:8px;text-align:center}
+.pv{flex:1;min-height:150px;border-radius:10px;background:#101113;display:grid;place-items:center;perspective:900px;overflow:hidden}
+.pv .cube{--c:96px;animation:spin 9s linear infinite}
+.pv .face{width:100%;height:100%}
+.ws-foot{padding:9px 14px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;display:flex;justify-content:space-between;gap:12px}
+.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;margin-top:26px;color:var(--dim);font-size:14px}
+
+section{position:relative;padding:120px 24px 0}
+.wrap{max-width:1120px;margin:0 auto}
+.big{font-size:clamp(32px,4.2vw,54px);font-weight:400;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+.copy{margin-top:16px;max-width:38em}
+.mid{text-align:center}.mid .copy{margin-inline:auto}
+.rv{opacity:0;transform:translateY(24px);animation:none;transition:opacity .8s var(--out-expo),transform .8s var(--out-expo)}
+.rv.in{opacity:1;transform:none}
+/* section headings load in block by block, like chunks */
+.big.rv{transform:none;clip-path:inset(-.2em 100% -.2em 0);transition:clip-path .55s steps(9,end),opacity .15s}
+.big.rv.in{clip-path:inset(-.2em 0 -.2em 0)}
+
+/* the problem, as a crafting recipe: five programs in, one app out */
+.recipe{display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,64px);margin-top:56px}
+.r-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,clamp(84px,13vw,132px));gap:6px}
+.r-grid li,.r-out{background:var(--panel-2);box-shadow:inset 4px 4px 0 #0b0b0f,inset -4px -4px 0 #4a4a56;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;font-size:clamp(12px,1.3vw,15px);line-height:1.2;padding:10px}
+.r-grid i{width:36px;height:36px}
+.r-arrow{width:clamp(36px,6vw,72px);fill:var(--em);flex:none}
+.r-out{width:clamp(130px,19vw,200px);font-size:18px}
+.r-out img{width:58%;height:auto}
+.pix{display:block;image-rendering:pixelated;background-size:100% calc(var(--n,1)*100%)}
+
+/* every tool: a grid of thin lines, with two tools shown large */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;grid-auto-flow:dense;gap:1px;margin-top:56px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tile{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:15px;text-align:center;padding:10px;transition:background .15s}
+.tile .pix{width:36px;height:36px}
+.tile small{font-size:12px;color:var(--dim)}
+.tile.lg{grid-area:span 2/span 2;justify-content:flex-end;align-items:flex-start;text-align:left;gap:4px;padding:0 0 18px;font-size:20px;overflow:hidden}
+.tile.lg img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 0;margin-bottom:12px}
+.tile.lg>span,.tile.lg>small{padding:0 18px}.tile.lg small{font-size:13px}
+.tile.a{grid-column:2/4;grid-row:1/3}.tile.b{grid-column:4/6;grid-row:2/4}
+@media (hover:hover) and (pointer:fine){.tile:hover{background:var(--panel-2)}}
+.tile:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+
+/* tabs: what each part of the app does and what it replaces */
+.tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:32px}
+.tabs button{font:inherit;font-size:15px;color:var(--dim);background:none;border:1px solid transparent;border-radius:10px;padding:11px 18px;cursor:pointer;transition:color .1s,background .1s}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected=true]{color:var(--fg);background:var(--panel-2);border-color:var(--line)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);margin-top:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.panel[hidden]{display:none}
+.panel>div{padding:32px;display:flex;flex-direction:column;align-items:flex-start}
+.panel h3{font-size:28px;font-weight:400;line-height:1.1}
+.panel p,.panel li{font-family:Archivo,system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--dim)}
+.panel p{margin-top:12px}
+.panel .rep{color:var(--fg)}.panel .rep s{color:var(--dim)}
+.panel ul{padding-left:18px;margin:18px 0 26px;display:grid;gap:8px}
+.panel .btn{margin-top:auto}
+.panel img{width:100%;height:100%;min-height:380px;object-fit:cover;object-position:50% 0;border-left:1px solid var(--line)}
+
+/* Pro: one raised slab holding the tools, the numbers and the price */
+#pro{padding-inline:20px}
+.slab{max-width:1400px;margin:0 auto;border-radius:32px;background:color-mix(in srgb,#000 62%,var(--bg));border:1px solid var(--line);padding:96px 24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
+.card{border-radius:16px;background:var(--panel);border:1px solid var(--line);padding:24px;min-height:360px;display:flex;flex-direction:column;overflow:hidden;position:relative;transition:border-color .2s}
+.card h3{font-size:21px;font-weight:400;line-height:1.2}
+.card p{font-family:Archivo,system-ui,sans-serif;color:var(--dim);line-height:1.5;margin-top:8px}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:16px}
+.card h3 a:focus-visible{outline:none}.card h3 a:focus-visible::after{outline:2px solid #fff;outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){.card:hover{border-color:rgb(var(--em-rgb)/.5)}}
+.card .craft{gap:16px}.card .craft svg{width:40px}.card .slot.in{width:72px;height:72px;font-size:20px}
+.up{display:flex;align-items:flex-end;gap:18px;font-size:14px;color:var(--dim);text-align:center}
+.up .pix{margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:72px 0 0;border-block:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding:28px 20px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats dd{margin:0;font-size:clamp(28px,3.4vw,42px);line-height:1;white-space:nowrap}
+.stats dd s{font-size:.55em}
+.stats dt{font-family:Archivo,system-ui,sans-serif;color:var(--dim);line-height:1.45}
+
+/* reviews */
+.quotes{columns:3;column-gap:14px;margin-top:48px}
+.q{break-inside:avoid;margin-bottom:14px}
+@media (min-width:981px){.q:nth-child(4),.q:nth-child(6){break-before:column}}
+
+/* installing: said plainly */
+.safe{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}
+.safe dl{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px;margin:0}
+.safe dt{font-size:19px;line-height:1.25}
+.safe dd{margin:8px 0 0;font-family:Archivo,system-ui,sans-serif;color:var(--dim);line-height:1.55}
+.safe .btn{margin-top:26px}
+
+#about{margin-top:120px;padding-bottom:120px;background:#0c0c10;border-block:1px solid var(--line)}
+
+/* last call: the block, the buttons, and the app rising from the bottom edge */
+.final{padding:120px 20px 96px}
+.last{max-width:1400px;margin:0 auto;border-radius:32px;overflow:hidden;text-align:center;padding:24px 24px 0;border:1px solid var(--line);background:radial-gradient(90% 80% at 50% 110%,rgb(var(--em-rgb)/.34),transparent),var(--panel)}
+.last .big{margin-top:14px}.last .cta-box{justify-content:center}
+.last>img{display:block;width:min(100%,980px);height:auto;aspect-ratio:16/7;object-fit:cover;object-position:50% 0;margin:48px auto 0;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}
+.stage{position:relative;height:300px;display:flex;align-items:center;justify-content:center;perspective:1400px;touch-action:pan-y;cursor:grab}
+.stage>*{--c:130px}
+.glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(rgb(var(--em-rgb)/.22),transparent 65%)}
+.hint{position:absolute;bottom:4px;font-size:13px;letter-spacing:0;text-transform:none}
+
+@media (max-width:980px){
+  .ws-body{grid-template-columns:minmax(0,1fr) 230px;height:460px}
+  .sw{grid-template-columns:repeat(4,1fr)}.pv{min-height:0}
+  .grid{grid-template-columns:1fr 1fr}.quotes{columns:2}
+  .tiles{grid-template-columns:repeat(4,1fr)}.tile.a{grid-column:1/3;grid-row:1/3}.tile.b{grid-column:3/5;grid-row:3/6}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .safe,.panel{grid-template-columns:1fr}.panel img{border:0;border-top:1px solid var(--line);min-height:0;aspect-ratio:16/9}
+}
+@media (max-width:640px){
+  section{padding:84px 18px 0}
+  .hero{padding:124px 18px 0}
+  .sub,.copy{font-size:16px}
+  .ws{margin-top:40px}
+  .ws-top .path{text-align:left;font-size:13px}
+  .ws-body{grid-template-columns:1fr;height:auto}
+  .ws-view{height:340px}#paint,.ws-grid,.ws-cur{width:300px}
+  .ws-side{border-left:0;border-top:1px solid var(--line)}
+  .sw{grid-template-columns:repeat(8,1fr)}
+  .pv{min-height:170px}
+  .recipe{flex-direction:column}.r-arrow{transform:rotate(90deg)}
+  .r-grid{grid-template-columns:repeat(3,minmax(0,104px))}
+  .tiles{grid-template-columns:1fr 1fr;grid-auto-rows:128px}.tile.a,.tile.b{grid-column:1/3;grid-row:auto/span 2}
+  .grid,.safe dl{grid-template-columns:1fr}.quotes{columns:1}
+  .panel>div{padding:24px}
+  #pro,.final{padding-inline:10px}.slab{padding:64px 14px;border-radius:24px}.last{border-radius:24px;padding-inline:14px}
+  .stats div{padding:22px 12px}
+}
+
+.plan h3{font-size:22px;font-weight:400;margin-bottom:12px}
+.creator{align-items:start}.creator p{font-family:Archivo,system-ui,sans-serif;font-size:17px;font-weight:400}
+.duo b{font-weight:400}.duo p{margin:4px 0 0!important;font-size:15px!important}
+@media (max-width:820px){.creator{grid-template-columns:1fr;gap:32px}}
 @media (max-width:600px){
-  /* hero: no floating labels, headline with breathing room */
-  .orbit,.hint{display:none}
-  .h1{font-size:34px;padding:0 18px}
-  .sub{font-size:14px;padding:0 18px}
-  section{padding:80px 18px}
-  .manifesto p{font-size:26px}
   .craft{gap:14px}.craft svg{width:32px}.craft ul{font-size:16px}.craft li{gap:10px}
   .slot{width:44px;height:44px}.slot.in{width:64px;height:64px;font-size:20px}
   /* death screen: the message keeps clear of the edges */
@@ -310,11 +378,11 @@ body.landing nav{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;clip-path:none!important}.plan.pro::after{display:none}}
 </style>
 <noscript><style>
-.death,.knot-intro,.cube-wrap,.orbit,.hint{display:none}
+.death,.knot-intro,.ws,.stage{display:none}
 body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
-.stage,.sub,.cta-box,.note,.rv{opacity:1!important;animation:none;filter:none;transform:none;clip-path:none!important}
+.h1 .w,.sub,.cta-box,.rv{opacity:1!important;animation:none;filter:none;transform:none;clip-path:none!important}
 </style></noscript>
-<link rel="stylesheet" href="/xmas.css?v=536fbcc0">
+<link rel="stylesheet" href="/xmas.css?v=77932807">
 </head>
 <body class="dead">
 
@@ -361,143 +429,199 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
 </nav>
 
 <main>
-<!-- HERO: the 3D block fades in over 2s -->
 <header class="hero">
-  <div class="stage" id="stage">
-    <div class="glow"></div>
-    <div class="floor"></div>
-    <div class="cube-wrap"><div class="cube" id="cube">
-      <div class="face f-front"></div><div class="face f-right"></div><div class="face f-top"></div>
-      <div class="face f-back"></div><div class="face f-left"></div><div class="face f-bottom"></div>
-    </div></div>
-    <div class="orbit">
-      <div class="chip" style="left:-190px;top:20px;--fx:150px;--fy:60px;animation-delay:1.2s"><i style="background:var(--em)"></i>christmas.png</div>
-      <div class="chip" style="right:-170px;top:70px;--fx:-150px;--fy:20px;animation-delay:1.35s"><i style="background:var(--ame)"></i>Effect: Shimmer</div>
-      <div class="chip" style="left:-140px;bottom:10px;--fx:120px;--fy:-40px;animation-delay:1.5s"><i style="background:var(--gold)"></i>16×16 · 4 layers</div>
-      <div class="chip" style="right:-190px;bottom:-10px;--fx:-170px;--fy:-30px;animation-delay:1.65s"><i style="background:var(--dia)"></i>Java 1.6 to latest</div>
-    </div>
-    <div class="hint mono">Drag to turn the block</div>
-  </div>
-
-  <h1 class="h1" id="h1" tabindex="-1">The Minecraft texture pack maker that replaces <span class="em">five programs</span>.</h1>
-  <p class="sub"><b>Paint and export for free.</b><br>Pro adds effects, 3D models, skies&nbsp;and&nbsp;sounds.</p>
+  <h1 class="h1" id="h1" tabindex="-1">The Minecraft texture pack maker that replaces five programs.</h1>
+  <p class="sub">Paint a block, see it in 3D as you go, then open it in the game. The paint editor is free, and Pro adds effects, 3D models, skies and sounds.</p>
   <div class="cta-box">
     <a class="btn main" href="/download">Download free</a>
     <a class="btn ghost" href="/tiers">See Pro, <span data-pro>€20</span> once</a>
     <p class="pc">Open texfinity.app on your PC</p>
   </div>
-  <div class="note"><i></i>Free paint editor · Windows 10/11 · One-click install</div>
+
+  <!-- a small version of the app: it plays by itself until someone paints or presses something -->
+  <div class="ws" id="ws" role="group" aria-label="Paint demo: a small version of the Texfinity editor">
+    <div class="ws-top"><img src="/texfinity-icon-192.png" alt="" width="22" height="22"><span class="path">textures/block/diamond_ore.png</span><button type="button" class="ws-play" id="wsPlay">Test in game</button></div>
+    <div class="ws-body">
+      <div class="ws-view">
+        <canvas id="paint" width="16" height="16" role="img" aria-label="A 16 by 16 pixel ore texture you can draw on"></canvas>
+        <div class="ws-grid"></div><div class="ws-cur"><i id="wsCur" hidden></i></div>
+        <canvas id="game" width="320" height="180" aria-hidden="true"></canvas>
+        <div class="ws-hint" id="wsHint">Draw on it, it's yours</div>
+      </div>
+      <div class="ws-side">
+        <div><h3>Colour</h3><div class="sw" id="wsSw"></div><button type="button" class="opt wide" id="wsTint">Recolour the ore</button></div>
+        <div><h3>Effect (Pro)</h3><div class="fxs" id="wsFx"></div></div>
+        <div class="pv" aria-hidden="true"><div class="cube" id="wsCube"></div></div>
+      </div>
+    </div>
+    <div class="ws-foot"><span id="wsMsg">Layer 1</span><span>16×16</span></div>
+  </div>
+  <ul class="facts"><li>Java Edition 1.6 to the latest</li><li>Windows 10 and 11</li><li>One-click install, no admin rights</li><li>Updates itself</li></ul>
 </header>
 
-<!-- DEMO: app window grows 95% -> 100% as you scroll -->
-<section class="demo">
+<section class="mid">
   <div class="wrap">
-    <div class="frame" id="frame"><img src="/feat-fx.jpg" width="1280" height="720" loading="lazy" alt="The Texfinity paint editor: a diamond sword on the canvas, the Enchant glint effect picked from a list of 130, and a 3D preview"></div>
-    <p class="shot-note">The paint editor is free. Animated effects come with Pro.</p>
+    <h2 class="big rv">One pack used to take five programs</h2>
+    <p class="copy">An image editor, a model tool, a sound editor, a folder full of PNGs and a pile of JSON. Then a restart to find out what you got wrong.</p>
+    <div class="recipe">
+      <ul class="r-grid">
+        <li><i class="pix" style="background-image:url(/vanilla/amethyst_block.png)"></i>Image editor</li><li aria-hidden="true"></li><li><i class="pix" style="background-image:url(/vanilla/diamond_ore.png)"></i>Model tool</li>
+        <li aria-hidden="true"></li><li><i class="pix" style="background-image:url(/vanilla/grass_block_side.png)"></i>PNG folder</li><li aria-hidden="true"></li>
+        <li><i class="pix" style="background-image:url(/vanilla/oak_planks.png)"></i>Sound editor</li><li aria-hidden="true"></li><li><i class="pix" style="--n:4;background-image:url(/vanilla/command_block_front.png)"></i>JSON files</li>
+      </ul>
+      <svg class="r-arrow" viewBox="0 0 14 10" shape-rendering="crispEdges" role="img" aria-label="become"><path d="M0 4h8V0h1v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1H9v1H8V6H0z"/></svg>
+      <div class="r-out"><img src="/texfinity-icon-192.png" alt="" width="192" height="192" loading="lazy">Texfinity</div>
+    </div>
   </div>
+</section>
+
+<section class="mid">
+  <div class="wrap">
+    <h2 class="big rv">Every tool for a pack, in one app</h2>
+    <p class="copy">Painting and exporting are free. The tools marked Pro come with one payment.</p>
+    <div class="tiles">
+      <a class="tile lg a" href="/features#f0"><img src="/feat-fx.jpg" width="1280" height="720" loading="lazy" alt=""><span>Paint editor</span><small>Free, with layers and masks</small></a>
+      <a class="tile lg b" href="/features#f2"><img src="/feat-sky.jpg" width="1280" height="720" loading="lazy" alt=""><span>Skybox generator</span><small>Pro, over 100 animated skies</small></a>
+      <a class="tile" href="/features#f1"><i class="pix" style="background-image:url(/vanilla/diamond_ore.png)"></i>3D models<small>Pro</small></a>
+      <a class="tile" href="/features#f3"><i class="pix" style="background-image:url(/vanilla/oak_planks.png)"></i>Sounds<small>Pro</small></a>
+      <a class="tile" href="/features#f4"><i class="pix" style="--n:4;background-image:url(/vanilla/command_block_front.png)"></i>Plugins<small>Pro</small></a>
+      <a class="tile" href="/features#f5"><i class="pix" style="background-image:url(/vanilla/amethyst_block.png)"></i>Upscale<small>Pro</small></a>
+      <a class="tile" href="/features#f6"><i class="pix" style="--n:5;background-image:url(/vanilla/crimson_stem.png)"></i>Showcase<small>Pro</small></a>
+      <a class="tile" href="/features#f7"><i class="pix" style="--n:5;background-image:url(/vanilla/sea_lantern.png)"></i>Themes</a>
+      <a class="tile" href="/tiers"><i class="pix" style="background-image:url(/vanilla/grass_block_side.png)"></i>Block details<small>Pro</small></a>
+      <a class="tile" href="/tiers"><i class="pix" style="--n:3;background-image:url(/vanilla/magma.png)"></i>Totem pop colours<small>Pro</small></a>
+      <a class="tile" href="/tiers"><i class="pix" style="background-image:url(/vanilla/stone.png)"></i>Bedrock import<small>Pro</small></a>
+      <a class="tile" href="/tiers"><i class="pix" style="background-image:url(/vanilla/oak_log.png)"></i>Linked folders<small>Pro</small></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="mid"><h2 class="big rv">What are you making?</h2></div>
+    <div class="tabs" role="tablist" aria-label="Parts of a pack">
+      <button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Textures</button>
+      <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Models</button>
+      <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Skies</button>
+      <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Sounds</button>
+      <button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Your own tools</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0"><div><h3>A pixel editor made for Minecraft</h3><p class="rep">Replaces your image editor</p><p>Recolour a texture without losing its shading, and watch the block update in 3D while you paint.</p><ul><li>Layers with masks, opacity and colour adjustments</li><li>Animated textures, with the .mcmeta written for you</li><li>Unsaved work comes back if the app closes</li></ul><a class="btn main" href="/download">Download free</a></div><img src="/feat-fx.jpg" width="1280" height="720" loading="lazy" alt="The paint editor with a diamond sword on the canvas and the effects list open"></div>
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div><h3>Flat items become real 3D models</h3><p class="rep">Replaces your model tool</p><p>Start from the item as it is in the game, shape it cube by cube and paint straight onto it.</p><ul><li>Start from the game's item or one empty cube</li><li>Saved where Minecraft looks for it</li><li>Works in plain Minecraft, no mods</li></ul><a class="btn ghost" href="/features#f1">See the model editor</a></div><img src="/feat-model.jpg" width="1280" height="720" loading="lazy" alt="The model editor showing a diamond sword built from 84 cubes"></div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div><h3>Your own sky in a few clicks</h3><p class="rep">Replaces hand-cut skybox images</p><p>Pick one of over 100 animated skies, or use your own picture or video clip, and look around it in 3D.</p><ul><li>Stars, auroras, nebulas, clouds and planets</li><li>Works with OptiFine</li><li>On Fabric, works with Skyboxify and Animatica</li></ul><a class="btn ghost" href="/features#f2">See the sky generator</a></div><img src="/feat-sky.jpg" width="1280" height="720" loading="lazy" alt="The skybox generator previewing an orange sunrise above a list of skies"></div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div><h3>Change how the game sounds</h3><p class="rep">Replaces your sound editor</p><p>Arrange clips on tracks, add effects and hear them the way Minecraft plays them.</p><ul><li>Echo, cave, 8-bit, underwater, radio and more</li><li>Record from your microphone</li><li>Plays with the game's random pitch</li></ul><a class="btn ghost" href="/features#f3">See the sound editor</a></div><img src="/feat-sound.jpg" width="1280" height="720" loading="lazy" alt="The sound editor with clips arranged on tracks"></div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div><h3>Missing something? Add it</h3><p class="rep">Written in Python</p><p>Plugins are small Python programs that add buttons, pack-wide tools and new paint effects.</p><ul><li>Install from a .zip or .py file</li><li>Anyone can write one</li><li>Only install plugins from people you trust</li></ul><a class="btn ghost" href="/features#f4">See plugins</a></div><img src="/feat-plugins.jpg" width="1180" height="560" loading="lazy" alt="The plugins screen in Texfinity"></div>
+  </div>
+</section>
+
+<section id="pro">
+  <div class="slab"><div class="wrap">
+    <div class="mid"><h2 class="big rv">Pro adds the rest of the pack</h2><p class="copy">Pay once and every tool below is yours for good, with every future update.</p></div>
+    <div class="grid">
+      <div class="card"><h3><a href="/features#f0">130 animated effects</a></h3><p>Shimmer, flow and pulse, with a live preview.</p><div class="vis"><div class="fx" id="fx"></div></div></div>
+      <div class="card"><h3><a href="/features#f1">3D model editor</a></h3><p>Turn flat items into models, cube by cube.</p><div class="vis"><div class="mini" id="mini">
+          <div class="face f-front" style="transform:translateZ(55px)"></div><div class="face f-right" style="transform:rotateY(90deg) translateZ(55px)"></div><div class="face f-top" style="transform:rotateX(90deg) translateZ(55px)"></div>
+          <div class="face f-back" style="transform:rotateY(180deg) translateZ(55px)"></div><div class="face f-left" style="transform:rotateY(-90deg) translateZ(55px)"></div>
+        </div></div></div>
+      <div class="card"><h3><a href="/features#f2">Skyboxes</a></h3><p>Over 100 animated skies to start from.</p><div class="vis"><div class="sky" id="sky"></div></div></div>
+      <div class="card"><h3><a href="/features#f3">Sounds</a></h3><p>Trim, layer and record.</p><div class="vis"><div class="wave" id="wave"></div></div></div>
+      <div class="card"><h3><a href="/features#f4">Plugins</a></h3><p>One Python file in, your own tools out.</p><div class="vis"><div class="craft">
+          <div class="slot in">.py</div>
+          <svg viewBox="0 0 14 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h8V0h1v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1H9v1H8V6H0z"/></svg>
+          <ul><li><span class="slot"><i class="b"></i></span>Buttons</li><li><span class="slot"><i class="p"></i></span>Tools</li><li><span class="slot"><i class="e"></i></span>Effects</li></ul>
+        </div></div></div>
+      <div class="card"><h3><a href="/features#f5">Upscale</a></h3><p>Take a 16x pack to 32x, 64x or higher in one go.</p><div class="vis"><div class="up"><span><i class="pix" style="width:48px;height:48px;background-image:url(/vanilla/amethyst_block.png)"></i>16x</span><span><i class="pix" style="width:96px;height:96px;background-image:url(/vanilla/amethyst_block.png)"></i>32x</span></div></div></div>
+    </div>
+
+    <dl class="stats">
+      <div><dt>animated paint effects</dt><dd>130</dd></div>
+      <div><dt>animated skies to start from</dt><dd>100+</dd></div>
+      <div><dt>is the oldest Java version you can export for</dt><dd>1.6</dd></div>
+      <div><dt>once, with every future update</dt><dd data-pro>€20</dd></div>
+    </dl>
+
+    <div class="plans">
+      <div class="plan"><h3>Free</h3><p class="price">€0</p><p class="pd">Make and export packs for any Minecraft Java version.</p>
+        <ul class="ticks"><li>Paint editor with layers, masks and colours</li><li>Animated textures, .mcmeta written for you</li><li>Java 1.6 to the latest version</li><li>Test in game</li></ul>
+        <a class="btn ghost" href="/download">Download free</a><p class="pc">Open texfinity.app on your PC</p></div>
+      <div class="plan pro"><h3>Pro</h3><p class="price"><span data-pro>€20</span> <small>once</small></p><small class="sale-end" data-pro-end hidden></small><p class="pd">Everything in Free. Yours for good, with every future update.</p>
+        <ul class="ticks"><li>130 animated effects</li><li>3D model editor</li><li>Skyboxes and sounds</li><li>Plugins, Upscale and Showcase</li><li>The Pro role on our Discord</li></ul>
+        <a class="btn main" href="/store">Get Pro</a></div>
+    </div>
+    <p class="shot-note">Pay with Ko-fi and Pro unlocks automatically within a minute. All sales are final, so try the free version first. <a href="/tiers">Compare every feature</a></p>
+  </div></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="big rv">What pack makers say</h2>
   <!-- reviews from the Texfinity Discord #pro-vouch channel, word for word -->
   <div class="quotes">
-    <div class="q w rv"><i class="av" style="--c:#5fd38a">S</i><div><div class="qh"><b style="color:#7fd8ff">SlowPiece</b><span class="score">5/5</span></div>- The app is really useful for people like me. I have no pack creation skills, but I'm interested to create packs. This system helped me create packs with no real experience. Thanks Texfinity</div></div>
-    <div class="q rv"><i class="av" style="--c:#f39a3c">F</i><div><div class="qh"><b style="color:#7fd8ff">Frixion</b><span class="score">5/5</span></div>no words it's just perfect, especially the presets those are AMAZING</div></div>
-    <div class="q rv"><i class="av" style="--c:#f07a6a">H</i><div><div class="qh"><b style="color:#7fd8ff">Halolooo</b></div>vouch i got it verry quick and it works good 5/5</div></div>
-    <div class="q w rv"><i class="av" style="--c:#5ec4f0">N</i><div><div class="qh"><b style="color:#5ec4f0">NotSoTylerr</b><span class="score">5/5</span></div>genuine good app, love using it, very good to use, very easy, very simple and handy with great customizations for weapons. amazing</div></div>
-    <div class="q w rv"><i class="av" style="--c:#4fe3e0">I</i><div><div class="qh"><b style="color:#7fd8ff">Itzxxd</b><span class="score">5/5</span></div>already worked on a few packs definitely worth the €20 I paid would recommend</div></div>
-    <div class="q rv"><i class="av" style="--c:#e05cc4">D</i><div><div class="qh"><b style="color:#7fd8ff">darealepik</b><span class="score">100/5</span></div>best texture pack making app EVER ^_^</div></div>
-    <div class="q rv"><i class="av" style="--c:#9b8cff">R</i><div><div class="qh"><b style="color:#7fd8ff">Ryzen</b><span class="score">15/1</span></div>deadass best</div></div>
-    <div class="q w rv"><i class="av" style="--c:#6f9de8">M</i><div><div class="qh"><b style="color:#f6d56b">Minzz</b><span class="score">5/5</span></div>really easy to use</div></div>
+    <div class="q"><i class="av" style="--c:#5fd38a">S</i><div><div class="qh"><b style="color:#7fd8ff">SlowPiece</b><span class="score">5/5</span></div>- The app is really useful for people like me. I have no pack creation skills, but I'm interested to create packs. This system helped me create packs with no real experience. Thanks Texfinity</div></div>
+    <div class="q"><i class="av" style="--c:#f39a3c">F</i><div><div class="qh"><b style="color:#7fd8ff">Frixion</b><span class="score">5/5</span></div>no words it's just perfect, especially the presets those are AMAZING</div></div>
+    <div class="q"><i class="av" style="--c:#f07a6a">H</i><div><div class="qh"><b style="color:#7fd8ff">Halolooo</b></div>vouch i got it verry quick and it works good 5/5</div></div>
+    <div class="q"><i class="av" style="--c:#5ec4f0">N</i><div><div class="qh"><b style="color:#5ec4f0">NotSoTylerr</b><span class="score">5/5</span></div>genuine good app, love using it, very good to use, very easy, very simple and handy with great customizations for weapons. amazing</div></div>
+    <div class="q"><i class="av" style="--c:#4fe3e0">I</i><div><div class="qh"><b style="color:#7fd8ff">Itzxxd</b><span class="score">5/5</span></div>already worked on a few packs definitely worth the €20 I paid would recommend</div></div>
+    <div class="q"><i class="av" style="--c:#e05cc4">D</i><div><div class="qh"><b style="color:#7fd8ff">darealepik</b><span class="score">100/5</span></div>best texture pack making app EVER ^_^</div></div>
+    <div class="q"><i class="av" style="--c:#9b8cff">R</i><div><div class="qh"><b style="color:#7fd8ff">Ryzen</b><span class="score">15/1</span></div>deadass best</div></div>
+    <div class="q"><i class="av" style="--c:#6f9de8">M</i><div><div class="qh"><b style="color:#f6d56b">Minzz</b><span class="score">5/5</span></div>really easy to use</div></div>
   </div>
-  <div class="dc rv">
+  <div class="dc">
     <img src="/discord-mark.png" alt="" width="44" height="34">
     <p><b>These reviews came from #pro-vouch on our Discord.</b> Ask us anything, read more reviews and hear first when Mac and Linux versions are ready.</p>
     <a class="btn discord" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a>
   </div>
-</section>
-
-<!-- MANIFESTO: words light up as you scroll -->
-<section class="manifesto">
-  <div class="sticky"><p id="mani">Making a texture pack used to mean five programs, a folder full of PNGs and a lot of guessing. So we built one app where you paint, animate, model, test and ship, and see how it looks in game as you go.</p></div>
-</section>
-
-<!-- FEATURE CARDS -->
-<section id="features">
-  <div class="wrap">
-    <h2 class="big rv">Paint faster.<br><span>Ship sooner.</span></h2>
-    <div class="grid">
-      <div class="card rv"><div class="tagf">FREE</div><h3><a href="/features#f0">Pixel paint editor.</a> <span>Layers, recolour and a colour picker built for 16×16.</span></h3>
-        <div class="vis"><div class="art" id="art2" style="width:180px;height:180px;image-rendering:pixelated;background-size:100% 100%;border-radius:8px"></div></div></div>
-      <div class="card rv"><div class="tagf pro">PRO</div><h3><a href="/features#f0">130 animated effects.</a> <span>Shimmer, flow, pulse. One click.</span></h3>
-        <div class="vis"><div class="fx" id="fx"></div></div></div>
-      <div class="card s2 rv"><div class="tagf pro">PRO</div><h3><a href="/features#f1">3D model editor.</a> <span>Turn flat items into real 3D models.</span></h3>
-        <div class="vis"><div class="mini" id="mini">
-          <div class="face f-front" style="transform:translateZ(55px)"></div><div class="face f-right" style="transform:rotateY(90deg) translateZ(55px)"></div><div class="face f-top" style="transform:rotateX(90deg) translateZ(55px)"></div>
-          <div class="face f-back" style="transform:rotateY(180deg) translateZ(55px)"></div><div class="face f-left" style="transform:rotateY(-90deg) translateZ(55px)"></div>
-        </div>
-        <svg class="gizmo" viewBox="0 0 70 70"><path d="M10 60V12" stroke="#4fe3e0" stroke-width="3"/><path d="M10 60h48" stroke="#ff5a4f" stroke-width="3"/><path d="M10 60l26-18" stroke="#b98cff" stroke-width="3"/><circle cx="10" cy="60" r="4" fill="#fff"/></svg></div></div>
-      <div class="card s2 rv"><div class="tagf pro">PRO</div><h3><a href="/features#f2">Skyboxes.</a> <span>Paint the sky itself.</span></h3>
-        <div class="vis"><div class="sky" id="sky"></div></div></div>
-      <div class="card s2 rv"><div class="tagf pro">PRO</div><h3><a href="/features#f3">Sounds.</a> <span>Trim, layer, add effects.</span></h3>
-        <div class="vis"><div class="wave" id="wave"></div></div></div>
-      <div class="card s4 rv"><div class="tagf pro">PRO</div><h3><a href="/features#f4">Plugins.</a> <span>Add your own tools, written in Python.</span></h3>
-        <div class="vis"><div class="craft">
-          <div class="slot in">.py</div>
-          <svg viewBox="0 0 14 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h8V0h1v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1H9v1H8V6H0z"/></svg>
-          <ul><li><span class="slot"><i class="b"></i></span>New buttons</li><li><span class="slot"><i class="p"></i></span>Pack-wide tools</li><li><span class="slot"><i class="e"></i></span>Paint effects</li></ul>
-        </div></div></div>
-      <div class="card s2 rv"><div class="tagf">FREE</div><h3>Test in game. <span>Opens Minecraft with your pack loaded.</span></h3>
-        <div class="vis"><div class="tig"><div class="big2"><span class="tri">▶</span>Play</div><div class="rl">Reloading pack… F3+T</div><div class="bar2"><i></i></div></div></div></div>
-    </div>
   </div>
 </section>
 
-<!-- FREE vs PRO -->
-<section id="pro">
-  <div class="wrap">
-    <h2 class="big rv">Free to start.<br><span><span data-pro>€20</span> once for everything.</span></h2>
-    <div class="plans">
-      <div class="plan rv"><div class="tagf">FREE</div><p class="price">€0</p><p class="pd">Make and export packs for any Minecraft Java version.</p>
-        <ul class="ticks"><li>Paint editor with layers, masks and colours</li><li>Animated textures, .mcmeta written for you</li><li>Java 1.6 to the latest version</li><li>Test in game</li></ul>
-        <a class="btn ghost" href="/download">Download free</a><p class="pc">Open texfinity.app on your PC</p></div>
-      <div class="plan pro rv"><div class="tagf pro">PRO · ONE PAYMENT</div><p class="price"><span data-pro>€20</span> <small>once</small></p><small class="sale-end" data-pro-end hidden></small><p class="pd">Everything in Free. Yours for good, with every future update.</p>
-        <ul class="ticks"><li>130 animated effects</li><li>3D model editor</li><li>Skyboxes and sounds</li><li>Plugins, Upscale and Showcase</li><li>The Pro role on our Discord</li></ul>
-        <a class="btn main" href="/store">Get Pro</a></div>
-    </div>
-    <p class="shot-note">Pay with Ko-fi and Pro unlocks automatically within a minute. <a href="/tiers">Compare every feature</a></p>
+<section>
+  <div class="wrap safe">
+    <div><h2 class="big rv">What to expect when you install it</h2><a class="btn ghost" href="/download">Go to the download page</a></div>
+    <dl>
+      <div><dt>Windows may warn you</dt><dd>Texfinity isn't signed with a paid certificate yet, so SmartScreen can stop it the first time. Click "More info", then "Run anyway".</dd></div>
+      <div><dt>You can check the file</dt><dd>The download page lists the installer's SHA-256 checksum, so you can confirm you got the real one.</dd></div>
+      <div><dt>No admin rights</dt><dd>It installs in one click and updates itself after that.</dd></div>
+      <div><dt>This website doesn't track you</dt><dd>No cookies, no analytics and no ads. The <a href="/privacy">privacy policy</a> says what the app and the store use.</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- CREATORS -->
-<section id="about" style="background:#0c0c10;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="about">
   <div class="wrap creator">
-    <h2 class="big rv" style="text-align:left">Made by two<br>pack makers.</h2>
-    <div class="rv">
-      <p>Hey there,</p>
+    <h2 class="big rv">Made by two pack makers</h2>
+    <div>
       <p>We're <b>Efou</b> and <b>Potter</b>. We've been making Minecraft packs for years and got tired of juggling an image editor, a model tool, a sound editor and a folder of JSON.</p>
-      <p>Texfinity is the app we wanted: <b>everything for a pack in one place</b>, with a preview that looks like the real game.</p>
+      <p>Texfinity is the app we wanted: everything for a pack in one place, with a preview that looks like the real game.</p>
       <div class="duo">
-        <div><i id="avA"></i><b>Efou</b><div class="mono" style="margin-top:4px">App + Design</div></div>
-        <div><i id="avB"></i><b>Potter</b><div class="mono" style="margin-top:4px">Effects + Packs</div></div>
+        <div><i id="avA"></i><b>Efou</b><p>App and design</p></div>
+        <div><i id="avB"></i><b>Potter</b><p>Effects and packs</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
 <section id="faq">
-  <h2 class="big rv">Frequent questions.</h2>
+  <h2 class="big rv mid">Frequent questions</h2>
   <div class="faq">
-    <details class="rv"><summary>Is Texfinity free?</summary><p>Yes. The free version lets you make and export packs with the paint editor. <a href="/tiers">Pro</a> is one payment of <span data-pro>€20</span> that unlocks everything else (effects, 3D models, skyboxes, sounds, plugins, Upscale, Showcase and more), with every future update.</p></details>
-    <details class="rv"><summary>Which Minecraft versions work?</summary><p>Minecraft Java Edition, from 1.6 to the latest version. Texfinity sets the right pack format for you.</p></details>
-    <details class="rv"><summary>How do I install it?</summary><p>Texfinity is a one-click installer for Windows 10 and 11: no admin rights needed, and it updates itself. <a href="/download">Download it here</a>.</p></details>
-    <details class="rv"><summary>Why does Windows warn me when I open it?</summary><p>Texfinity is new and isn't signed with a paid certificate yet, so Windows SmartScreen may stop it the first time. Click "More info", then "Run anyway". You only do this once.</p></details>
-    <details class="rv"><summary>How do I get Pro?</summary><p>Add Pro in the <a href="/store">store</a> and pay with Ko-fi, using the same email you log in to Texfinity with. Pro unlocks automatically within a minute, you get your license key by email, and our bot gives you the Pro role on Discord. All sales are final, so try the free version first.</p></details>
-    <details class="rv"><summary>Mac or Linux?</summary><p>Not yet: Texfinity is Windows only for now. Join the Discord to hear first when other versions are ready.</p></details>
+    <details><summary>Is Texfinity free?</summary><p>Yes. The free version lets you make and export packs with the paint editor. <a href="/tiers">Pro</a> is one payment of <span data-pro>€20</span> that unlocks everything else (effects, 3D models, skyboxes, sounds, plugins, Upscale, Showcase and more), with every future update.</p></details>
+    <details><summary>Which Minecraft versions work?</summary><p>Minecraft Java Edition, from 1.6 to the latest version. Texfinity sets the right pack format for you.</p></details>
+    <details><summary>How do I install it?</summary><p>Texfinity is a one-click installer for Windows 10 and 11: no admin rights needed, and it updates itself. <a href="/download">Download it here</a>.</p></details>
+    <details><summary>Why does Windows warn me when I open it?</summary><p>Texfinity is new and isn't signed with a paid certificate yet, so Windows SmartScreen may stop it the first time. Click "More info", then "Run anyway". You only do this once.</p></details>
+    <details><summary>How do I get Pro?</summary><p>Add Pro in the <a href="/store">store</a> and pay with Ko-fi, using the same email you log in to Texfinity with. Pro unlocks automatically within a minute, you get your license key by email, and our bot gives you the Pro role on Discord. All sales are final, so try the free version first.</p></details>
+    <details><summary>Mac or Linux?</summary><p>Not yet: Texfinity is Windows only for now. Join the Discord to hear first when other versions are ready.</p></details>
   </div>
 </section>
 
 <section class="final" id="join">
-  <h2 class="big rv">Your next pack<br><span>starts here.</span></h2>
-  <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="/tiers">See Pro, <span data-pro>€20</span> once</a><p class="pc">Open texfinity.app on your PC</p></div>
-  <p class="ask">Questions first? <a href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a></p>
+  <div class="last">
+    <div class="stage" id="stage"><div class="glow"></div><div class="cube-wrap"><div class="cube" id="cube">
+      <div class="face f-front"></div><div class="face f-right"></div><div class="face f-top"></div>
+      <div class="face f-back"></div><div class="face f-left"></div><div class="face f-bottom"></div>
+    </div></div><div class="hint mono">Drag to turn the block</div></div>
+    <h2 class="big rv">Start your next pack</h2>
+    <div class="cta-box"><a class="btn main" href="/download">Download free</a><a class="btn ghost" href="https://discord.gg/texfinity" target="_blank" rel="noopener">Join the Discord</a><p class="pc">Open texfinity.app on your PC</p></div>
+    <img src="/feat-model.jpg" width="1280" height="720" loading="lazy" alt="">
+  </div>
 </section>
 </main>
 <footer>
@@ -611,7 +735,7 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
   const enter=()=>{wake();finish();h1.focus({preventScroll:true})};
   title.onclick=()=>{remember();enter()}; // straight to the page, without the knot
   r.onclick=()=>{
-    if(window.Sfx)Sfx.play('respawn',{vol:.6,delay:.05}); // setting your spawn on a respawn anchor, the hero block
+    if(window.Sfx)Sfx.play('respawn',{vol:.6,delay:.05}); // setting your spawn on a respawn anchor
     r.disabled=title.disabled=true;
     remember();
     if(reduce){enter();return}
@@ -632,14 +756,13 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
 // real vanilla Minecraft textures
 const png=n=>'url(/vanilla/'+n+'.png)';
-// the hero block: a fully charged respawn anchor (sides at charge 4), with its glowing top playing its animation
+// the block at the end of the page: a fully charged respawn anchor (sides at charge 4), with its glowing top playing its animation
 const faces=document.querySelectorAll('#cube .face');
 faces.forEach((f,i)=>{
   if(i==2){f.classList.add('anchor-top');f.style.backgroundImage=png('respawn_anchor_top')} // 32-frame strip, played by CSS
   else f.style.backgroundImage=png(i==5?'respawn_anchor_bottom':'respawn_anchor_side4');
 });
 document.querySelectorAll('#mini .face').forEach(f=>f.style.backgroundImage=png('diamond_ore'));
-document.getElementById('art2').style.backgroundImage=png('amethyst_block');
 // the makers' real Minecraft heads: face (8×8 at 8,8) plus the hat layer on top (8×8 at 40,8) from each skin
 // (playerHead comes from /site.js: CSS-only cropping, so it works even when opened from the folder)
 playerHead(document.getElementById('avA'),'/skins/imefou.png');  // Efou: Minecraft player imefou
@@ -662,7 +785,7 @@ document.getElementById('wave').innerHTML=Array.from({length:28},(_,i)=>'<i styl
 // headline: split into words, so they can blur in one by one
 (function(){const h=document.getElementById('h1');let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(h)})();
 
-// drag to turn the hero block, eases back to an idle spin
+// drag to turn the block, eases back to an idle spin
 (function(){const c=document.getElementById('cube');let ry=38,rx=-24,vy=.15,drag=false,lx=0,ly=0;
 const stage=document.getElementById('stage');
 stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
@@ -671,27 +794,80 @@ stage.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-lx)*.4;ry
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function f(){if(!drag){vy+=(.15-vy)*.04;ry+=reduce?0:vy;rx+=(-24-rx)*.03}c.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';requestAnimationFrame(f)})();})();
 
-// manifesto words
-const m=document.getElementById('mani');const words=m.textContent.split(' ');const hl=['paint,','animate,','model,','test','ship,'];
-m.innerHTML=words.map(w=>'<span class="mw'+(hl.includes(w)?' hl':'')+'">'+w+'</span>').join(' ');
-const mws=[...m.querySelectorAll('.mw')];const manSec=document.querySelector('.manifesto');
-
-function onScroll(){
-  const vh=innerHeight;
-  // frame 0.95 -> 1
-  const fr=document.getElementById('frame').getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,(vh-fr.top)/(vh*.8)));document.getElementById('frame').style.setProperty('--s',(.95+.05*p).toFixed(4));
-  // manifesto
-  const r=manSec.getBoundingClientRect();const mp=Math.min(1,Math.max(0,-r.top/(r.height-vh)));const n=Math.round(mp*mws.length*1.1);
-  mws.forEach((w,i)=>w.classList.toggle('on',i<n));
-}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-
 // reveals
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-// (review cards list five transitions: only the reveal ones wait, so the hover lift answers at once)
-document.querySelectorAll('.rv').forEach((el,i)=>{const d=(i%3)*80+'ms';el.style.transitionDelay=el.classList.contains('q')?d+','+d+',0s,0s,0s':d;io.observe(el)});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
+// the hero demo: paints an ore, recolours it, adds an effect and opens it "in game", on a loop.
+// The first time a visitor draws or presses something it stops and the editor is theirs.
+(function(){
+  const $=id=>document.getElementById(id),ws=$('ws'),cv=$('paint'),ctx=cv.getContext('2d'),game=$('game').getContext('2d'),cur=$('wsCur'),msg=$('wsMsg');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLORS=['#4fe3e0','#74dd90','#f6c445','#ff7a3d','#e0484a','#e05cc4','#b98cff','#f3f3f6'];
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  let color=COLORS[6],effect='None',auto=!still,seen=true,t=0,last=0,drawn=0,drew=false,stone,ore,oreData,px;
+  const img=n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='/vanilla/'+n+'.png'});
+  const read=i=>{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,16,16).data};
+  const painted=i=>px[i]!==stone[i]||px[i+1]!==stone[i+1]||px[i+2]!==stone[i+2]; // a pixel that isn't plain stone any more
+  const tint=()=>{const c=rgb(color);for(let i=0;i<1024;i+=4)if(painted(i)){const l=Math.max(px[i],px[i+1],px[i+2])/255;for(let k=0;k<3;k++)px[i+k]=c[k]*l}};
+
+  const button=(box,label,on)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{takeOver();on()};box.append(b);return b};
+  const sw=COLORS.map((c,i)=>{const b=button($('wsSw'),c,()=>pick(c));b.style.setProperty('--c',c);b.setAttribute('aria-label',['Cyan','Green','Gold','Orange','Red','Pink','Purple','White'][i]);return b});
+  const names=['None','Shimmer','Pulse','Enchant glint'];
+  const fx=names.map(n=>{const b=button($('wsFx'),n,()=>setFx(n));b.className='opt';b.textContent=n;return b});
+  const pick=c=>{color=c;sw.forEach((b,i)=>b.setAttribute('aria-pressed',String(COLORS[i]===c)))};
+  const setFx=n=>{effect=n;fx.forEach((b,i)=>b.setAttribute('aria-pressed',String(names[i]===n)));msg.textContent=n==='None'?'Layer 1':'Effect: '+n};
+  const play=on=>{ws.classList.toggle('playing',on);$('wsPlay').textContent=on?'Back to painting':'Test in game';$('wsHint').hidden=on||drew};
+  $('wsPlay').onclick=()=>{const on=!ws.classList.contains('playing');takeOver();play(on)};
+  $('wsTint').onclick=()=>{takeOver();if(px)tint()};
+  // finish whatever the demo was in the middle of, then leave it alone
+  function takeOver(){if(!auto)return;auto=false;if(px)while(drawn<ore.length)dot();cur.hidden=true}
+  function dot(){const i=ore[drawn++];for(let k=0;k<4;k++)px[i+k]=oreData[i+k];cur.hidden=false;cur.style.setProperty('--x',i/4%16);cur.style.setProperty('--y',i/64|0)}
+  const restart=()=>{px=new Uint8ClampedArray(stone);drawn=0;t=0;setFx('None');pick(COLORS[0]);play(false);msg.textContent='Painting the ore'};
+
+  // drawing: a line between two pointer positions, so quick strokes have no gaps
+  let from=null;
+  const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*16,(e.clientY-r.top)/r.height*16]};
+  const stroke=e=>{const to=at(e),a=from||to,n=Math.max(1,Math.ceil(Math.hypot(to[0]-a[0],to[1]-a[1])*2)),c=rgb(color);
+    for(let s=0;s<=n;s++){const x=Math.floor(a[0]+(to[0]-a[0])*s/n),y=Math.floor(a[1]+(to[1]-a[1])*s/n);if(x>=0&&y>=0&&x<16&&y<16)px.set([...c,255],(y*16+x)*4)}from=to};
+  cv.addEventListener('pointerdown',e=>{if(!px||ws.classList.contains('playing'))return;takeOver();cv.setPointerCapture(e.pointerId);from=null;stroke(e);drew=$('wsHint').hidden=true;msg.textContent='Layer 1'});
+  cv.addEventListener('pointermove',e=>{if(from)stroke(e)});
+  ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>from=null));
+
+  // the 3D preview: six little canvases showing the same texture
+  const faces=['front','right','top','back','left','bottom'].map(n=>{const c=document.createElement('canvas');c.width=c.height=16;c.className='face f-'+n;$('wsCube').append(c);return c.getContext('2d')});
+  const frame=now=>{const d=new Uint8ClampedArray(px);
+    if(effect!=='None')for(let i=0;i<1024;i+=4){if(!painted(i))continue;const x=i/4%16,y=i/64|0;
+      if(effect==='Pulse'){const m=.8+.35*Math.sin(now/350);for(let k=0;k<3;k++)d[i+k]*=m}
+      else{const b=Math.max(0,1-Math.abs((x+y-now/(effect==='Shimmer'?45:90))%24+(effect==='Shimmer'?12:10))/4),c=effect==='Shimmer'?[150,150,150]:[130,40,220];for(let k=0;k<3;k++)d[i+k]+=c[k]*b}}
+    return new ImageData(d,16,16)};
+  let tiles;
+  const world=()=>{game.imageSmoothingEnabled=false;const g=game.createLinearGradient(0,0,0,80);g.addColorStop(0,'#78a7ff');g.addColorStop(1,'#c0d8ff');game.fillStyle=g;game.fillRect(0,0,320,180);
+    const ores=['2,5','3,5','3,6','9,6','10,6','10,7','9,7','16,5','15,6','16,6','6,9','7,9','13,9','18,9'];
+    for(let x=0;x<20;x++){const top=x<6?2:x<13?3:2;for(let y=top;y<12;y++)game.drawImage(ores.includes(x+','+y)?cv:y===top?tiles.grass:y<top+2?tiles.dirt:tiles.stone,x*16,y*16,16,16)}};
+
+  // the script: [from ms, what happens]
+  const SCRIPT=[[4200,()=>{cur.hidden=true;pick(COLORS[6]);tint();msg.textContent='Recoloured the ore'}],[5800,()=>setFx('Shimmer')],[8400,()=>{play(true);msg.textContent='Testing in game'}],[13500,restart]];
+  function step(dt){const before=t;t+=dt;if(t<4000)while(drawn<ore.length&&drawn<t/3600*ore.length)dot();for(const[at,run]of SCRIPT)if(before<at&&t>=at){run();if(at===13500)return}}
+
+  Promise.all(['stone','diamond_ore','dirt','grass_block_side'].map(img)).then(([s,o,d,g])=>{
+    tiles={stone:s,dirt:d,grass:g};stone=read(s);oreData=read(o);
+    ore=[];for(let i=0;i<1024;i+=4){const c=oreData.slice(i,i+3);if(Math.max(...c)-Math.min(...c)>20)ore.push(i);else stone.set(c,i)} // the coloured pixels are the ore, the grey ones its stone
+    restart();
+    if(still){while(drawn<ore.length)dot();cur.hidden=true;pick(COLORS[6]);tint();msg.textContent='Layer 1'}
+    new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(ws);
+    (function loop(now){requestAnimationFrame(loop);
+      if(!seen||document.body.classList.contains('dead')||now-last<50)return; // one game tick
+      const dt=Math.min(100,now-last);last=now;if(auto)step(dt);
+      const f=frame(still?0:now);ctx.putImageData(f,0,0);faces.forEach(c=>c.putImageData(f,0,0));if(ws.classList.contains('playing'))world();
+    })(0);
+  }).catch(()=>ws.remove()); // the textures didn't load: the page works without the demo
+})();
+
+// tabs: click, or arrow keys, Home and End
+(function(){const tabs=[...document.querySelectorAll('[role=tab]')];
+  const show=(i,focus)=>tabs.forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()});
+  tabs.forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=e=>{const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(n===undefined)return;e.preventDefault();show((n+tabs.length)%tabs.length,true)}})})();
 </script>
 </body>
 </html>
