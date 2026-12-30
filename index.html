@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-8AqgXmx8MsqmcC10cE6h8DfMk3L2gxV+rwd+EtFpSIc=' 'sha256-6XaGxrSzz2TylxeXKZt3zFHILmGiDlnuQzaphlDbhK8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ClAI0IYGZwbm4FAVADZJjbGHULIaPY7B8jq/20T4I=' 'sha256-8AqgXmx8MsqmcC10cE6h8DfMk3L2gxV+rwd+EtFpSIc=' 'sha256-UeNaGkz3xxyShFX2VsxSYJ7xBjSRl6tKkF280mwfIO8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.texfinity.app https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Texfinity: the Minecraft texture pack maker</title>
@@ -291,6 +291,7 @@ section{position:relative;padding:120px 24px 0}
 .panel ul{padding-left:18px;margin:18px 0 26px;display:grid;gap:8px}
 .panel .btn{margin-top:auto}
 .panel img{width:100%;height:100%;min-height:380px;object-fit:cover;object-position:50% 0;border-left:1px solid var(--line)}
+#p4 img{object-position:0 100%}
 
 /* Pro: one raised slab holding the tools, the numbers and the price */
 #pro{padding-inline:20px}
@@ -509,8 +510,8 @@ body.dead{overflow:auto}body.dead nav{opacity:1;transform:none}
     <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0"><div><h3>A pixel editor made for Minecraft</h3><p class="rep">Replaces your image editor</p><p>Recolour a texture without losing its shading, and watch the block update in 3D while you paint.</p><ul><li>Layers with masks, opacity and colour adjustments</li><li>Animated textures, with the .mcmeta written for you</li><li>Unsaved work comes back if the app closes</li></ul><a class="btn main" href="/download">Download free</a></div><img src="/feat-fx.jpg" width="1280" height="720" loading="lazy" alt="The paint editor with a diamond sword on the canvas and the effects list open"></div>
     <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div><h3>Flat items become real 3D models</h3><p class="rep">Replaces your model tool</p><p>Start from the item as it is in the game, shape it cube by cube and paint straight onto it.</p><ul><li>Start from the game's item or one empty cube</li><li>Saved where Minecraft looks for it</li><li>Works in plain Minecraft, no mods</li></ul><a class="btn ghost" href="/features#f1">See the model editor</a></div><img src="/feat-model.jpg" width="1280" height="720" loading="lazy" alt="The model editor showing a diamond sword built from 84 cubes"></div>
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div><h3>Your own sky in a few clicks</h3><p class="rep">Replaces hand-cut skybox images</p><p>Pick one of over 100 animated skies, or use your own picture or video clip, and look around it in 3D.</p><ul><li>Stars, auroras, nebulas, clouds and planets</li><li>Works with OptiFine</li><li>On Fabric, works with Skyboxify and Animatica</li></ul><a class="btn ghost" href="/features#f2">See the sky generator</a></div><img src="/feat-sky.jpg" width="1280" height="720" loading="lazy" alt="The skybox generator previewing an orange sunrise above a list of skies"></div>
-    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div><h3>Change how the game sounds</h3><p class="rep">Replaces your sound editor</p><p>Arrange clips on tracks, add effects and hear them the way Minecraft plays them.</p><ul><li>Echo, cave, 8-bit, underwater, radio and more</li><li>Record from your microphone</li><li>Plays with the game's random pitch</li></ul><a class="btn ghost" href="/features#f3">See the sound editor</a></div><img src="/feat-sound.jpg" width="1280" height="720" loading="lazy" alt="The sound editor with clips arranged on tracks"></div>
-    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div><h3>Missing something? Add it</h3><p class="rep">Written in Python</p><p>Plugins are small Python programs that add buttons, pack-wide tools and new paint effects.</p><ul><li>Install from a .zip or .py file</li><li>Anyone can write one</li><li>Only install plugins from people you trust</li></ul><a class="btn ghost" href="/features#f4">See plugins</a></div><img src="/feat-plugins.jpg" width="1180" height="560" loading="lazy" alt="The plugins screen in Texfinity"></div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div><h3>Change how the game sounds</h3><p class="rep">Replaces your sound editor</p><p>Arrange clips on tracks, add effects and hear them the way Minecraft plays them.</p><ul><li>Echo, cave, 8-bit, underwater, radio and more</li><li>Record from your microphone</li><li>Plays with the game's random pitch</li></ul><a class="btn ghost" href="/features#f3">See the sound editor</a></div><img src="/feat-sound.jpg" width="1280" height="720" loading="lazy" alt="The sound editor with a clip on the first of two tracks and a list of effects"></div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div><h3>Missing something? Add it</h3><p class="rep">Written in Python</p><p>Plugins are small Python programs that add buttons, pack-wide tools and new paint effects.</p><ul><li>Install from a .zip or .py file</li><li>Anyone can write one</li><li>Only install plugins from people you trust</li></ul><a class="btn ghost" href="/features#f4">See plugins</a></div><img src="/feat-plugins.jpg" width="1180" height="560" loading="lazy" alt="The plugins settings, with buttons to install a plugin and open the plugin folder"></div>
   </div>
 </section>
 
@@ -830,9 +831,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*16,(e.clientY-r.top)/r.height*16]};
   const stroke=e=>{const to=at(e),a=from||to,n=Math.max(1,Math.ceil(Math.hypot(to[0]-a[0],to[1]-a[1])*2)),c=rgb(color);
     for(let s=0;s<=n;s++){const x=Math.floor(a[0]+(to[0]-a[0])*s/n),y=Math.floor(a[1]+(to[1]-a[1])*s/n);if(x>=0&&y>=0&&x<16&&y<16)px.set([...c,255],(y*16+x)*4)}from=to};
-  cv.addEventListener('pointerdown',e=>{if(!px||ws.classList.contains('playing'))return;takeOver();cv.setPointerCapture(e.pointerId);from=null;stroke(e);drew=$('wsHint').hidden=true;msg.textContent='Layer 1'});
-  cv.addEventListener('pointermove',e=>{if(from)stroke(e)});
-  ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>from=null));
+  const draw=e=>{takeOver();stroke(e);drew=$('wsHint').hidden=true;msg.textContent='Layer 1'};
+  // a finger may only be scrolling past, so touch waits for a move or a tap (the browser cancels the pointer when it scrolls)
+  cv.addEventListener('pointerdown',e=>{if(!px||ws.classList.contains('playing'))return;cv.setPointerCapture(e.pointerId);from=at(e);if(e.pointerType!=='touch')draw(e)});
+  cv.addEventListener('pointermove',e=>{if(from)draw(e)});
+  cv.addEventListener('pointerup',e=>{if(from)draw(e);from=null});
+  cv.addEventListener('pointercancel',()=>from=null);
 
   // the 3D preview: six little canvases showing the same texture
   const faces=['front','right','top','back','left','bottom'].map(n=>{const c=document.createElement('canvas');c.width=c.height=16;c.className='face f-'+n;$('wsCube').append(c);return c.getContext('2d')});
