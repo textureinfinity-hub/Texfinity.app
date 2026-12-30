@@ -45,6 +45,8 @@ html::after{background-image:url(/vanilla/lights_b.png);opacity:0}
 .death::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(/vanilla/powder_snow_outline.png) 0 0/100% 100%;image-rendering:pixelated;opacity:.85}
 .plan.pro{background-color:var(--panel)}
 #about{background:#0a1511!important}
+/* the snow falls dimmer behind the home page's column, so the text on it stays easy to read */
+.s:not(.show,.rest,.num,.end)>.col{background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .plan.pro .ticks li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2374dd90' d='M0 2h1v1h1v1H1V3H0zM2 3h1v1H2zM3 2h1v1H3zM4 1h1v1H4zM5 0h1v1H5zM2 4h1v1H2z'/%3E%3C/svg%3E")}
 
 /* download: the grass block got snowed on */
