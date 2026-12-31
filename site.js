@@ -59,20 +59,6 @@ window.replay=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classLi
     document.addEventListener('click',e=>{if(document.body.classList.contains('menu-open')&&!e.target.closest('nav,.mnav'))set(false)});
   }
 
-  // computers: the Features link opens a menu with every tool (hover, or the down arrow key). Without it the link still works.
-  const fl=nav&&nav.querySelector('a.l[href="/features"]');
-  if(fl&&matchMedia('(hover: hover) and (pointer: fine)').matches){
-    const m=document.createElement('div');m.className='mega';
-    m.innerHTML=[['Paint editor','Free, effects with Pro'],['3D models','Built cube by cube'],['Skyboxes','Over 100 animated skies'],['Sounds','Trim, layer and record'],['Plugins','Your own tools, in Python'],['Upscale','16x to 32x, 64x or higher'],['Showcase','Boards as PNG, GIF or video'],['Themes','Make the app yours']].map(([n,d],i)=>'<a href="/features#f'+i+'">'+n+'<small>'+d+'</small></a>').join('');
-    fl.after(m);
-    let wait;const open=(on,ms)=>{clearTimeout(wait);wait=setTimeout(()=>m.classList.toggle('open',on),ms)};
-    [fl,m].forEach(e=>{e.addEventListener('mouseenter',()=>open(true,80));e.addEventListener('mouseleave',()=>open(false,160))});
-    fl.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();clearTimeout(wait);m.classList.add('open');m.firstChild.focus()}});
-    m.addEventListener('keydown',e=>{if(e.key==='Escape'){fl.focus();open(false,0)}});
-    m.addEventListener('focusout',e=>{if(!m.contains(e.relatedTarget))open(false,0)});
-    m.addEventListener('click',()=>open(false,0));
-  }
-
   // cart: kept in this browser only, one Pro at a time
   const KEY='tfm_cart';
   window.Cart={
