@@ -32,12 +32,12 @@ test('a good order is cleaned up, saved and ready for Ko-fi',async()=>{
   assert.match(c.orderText(),/^Texfinity Pro order\nEmail for the license: a@b\.co\nDiscord: @efou_\nItems: PRO\nTotal: €(14\.99|20)\nPaid with Ko-fi \(receipt attached\)$/);
 });
 
-test('Pro is €14.99 until 1 January 2027 12:00 in Sofia, then €20 by itself',t=>{
-  const end=Date.parse('2027-01-01T10:00:00Z'),c=make(saved);
+test('Pro is €14.99 until 3 January 2027 12:30 in Sofia, then €20 by itself',t=>{
+  const end=Date.parse('2027-01-03T10:30:00Z'),c=make(saved);
   const order=total=>'Texfinity Pro order\nEmail for the license: \nDiscord: @\nItems: PRO\nTotal: '+total+'\nPaid with Ko-fi (receipt attached)';
   t.mock.timers.enable({apis:['Date'],now:end-1});
   assert.deepEqual([proPrice().sale,c.PRICE,c.orderText()],[true,14.99,order('€14.99')]);
-  assert.equal(proPrice().endText,'1 January 2027, 12:00 Bulgarian time');
+  assert.equal(proPrice().endText,'3 January 2027, 12:30 Bulgarian time');
   t.mock.timers.setTime(end);
   assert.deepEqual([proPrice().sale,c.PRICE,c.orderText()],[false,20,order('€20')]);
 });
